@@ -3,7 +3,7 @@ title: Quantum Hall Effect
 type: concept
 areas: [condensed-matter-connections, confinement-duality]
 aliases: [QHE, integer quantum Hall effect, fractional quantum Hall effect, IQHE, FQHE, Hall conductance, Hall conductivity, quantum anomalous Hall effect, Laughlin state, filling fraction]
-modified: 2026-10-04
+modified: 2026-12-02
 ---
 
 ## Definition
@@ -26,6 +26,10 @@ Three complementary explanations:
   - TKNN (1982): the Hall conductance is the Chern number of the filled bands. Avron–Seiler–Simon (1983).
   - Rigorous quantization for interacting gapped systems (Hastings–Michalakis 2015).
   - Rational indices with denominator bounded by the torus degeneracy (Bachmann–Bols–De Roeck–Fraas 2021).
+  - **Noncommutative geometry** (Bellissard 1986; Bellissard–van Elst–Schulz-Baldes 1994).
+    - With disorder there is no Brillouin zone. Its replacement is a noncommutative one: the crossed product of the disorder hull by the magnetic translations, which is the noncommutative torus $A_\theta$ in the clean case.
+    - The Hall conductance is Connes' Chern character, the pairing of the Fermi projection with a cyclic 2-cocycle. It stays an integer as long as the Fermi level lies in a region of localized states, which explains the plateaus.
+    - Prodan–Schulz-Baldes (2016) extend the approach to topological insulators. *Spectral Frontiers* points to this line in its epilogue ([[2026-connes-spectral-frontiers]]).
 - **Wavefunctions.** Laughlin (1983): $\Psi=\prod_{i<j}(z_i-z_j)^m e^{-\sum|z_i|^2/4}$ at $\nu=1/m$, with quasiparticle charge $e/m$. Moore–Read (1991): conformal blocks and the Pfaffian, the non-abelian candidate for $\nu=5/2$.
 
 **Bulk and edge.**
@@ -50,6 +54,7 @@ Three complementary explanations:
 - [[spt-phases]]: the integer effect is invertible but not an SPT (see Notes).
 - [[weyl-operators]]: the edge current generates a Weyl algebra with symplectic form proportional to $\nu$.
 - [[julia-toulouse-mechanism]]: the composite-boson condensation picture (Zhang–Hansson–Kivelson; Read) is a defect-condensation derivation of the emergent Chern–Simons field.
+- [[spectral-triples]]: the noncommutative torus is the algebra of the clean magnetic Bloch problem; Bellissard's Hall conductance is a pairing of cyclic cohomology with K-theory on it.
 
 ## Papers
 
@@ -65,6 +70,9 @@ Three complementary explanations:
 - S. Bachmann, A. Bols, W. De Roeck, M. Fraas, J. Math. Phys. 62 (2021) 011901 [arXiv:2001.06458].
 - H. Park et al., Nature 622 (2023) 74 [arXiv:2308.02657].
 - [[2026-witten-chern-simons-quantum-hall]]. The effective-action derivation.
+- J. Bellissard, A. van Elst, H. Schulz-Baldes, JMP 35 (1994) 5373. The noncommutative-geometry derivation, with disorder.
+- E. Prodan, H. Schulz-Baldes, *Bulk and Boundary Invariants for Complex Topological Insulators* (Springer, 2016).
+- [[2026-connes-spectral-frontiers]]. The noncommutative torus (Ch. 14) and pointers to the solid-state applications (epilogue).
 
 ## Notes
 

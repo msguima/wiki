@@ -2,7 +2,7 @@
 title: Bell Inequalities and Quantum Information in Quantum Field Theory
 type: area
 status: active
-modified: 2026-10-15
+modified: 2026-12-02
 ---
 
 ## Overview
@@ -58,6 +58,7 @@ The line connects directly to the [[relative-entropy-qft|relative entropy progra
 | Bell-CHSH review in relativistic QFT | Rev. Phys. 13 | 2025 | — |
 | Cat states and Bell-CHSH violation | Phys. Rev. D 113, 065008 | 2026 | — |
 | [[2025-liu-lectures-entanglement-vna\|Lectures on entanglement, von Neumann algebras, and emergence of spacetime]] (review) | preprint (arXiv:2510.07017) | 2025 | — |
+| [[2026-connes-spectral-frontiers\|Spectral Frontiers]] (Connes–Khalkhali, book; type III classification, Connes embedding problem) | preprint (arXiv:2612.00194) | 2026 | — |
 
 ## Connections
 
@@ -67,6 +68,7 @@ The line connects directly to the [[relative-entropy-qft|relative entropy progra
 - **[[entanglement-probes-of-phases]]**: The broader program of using entanglement measures as probes of quantum phase transitions, including confinement.
 - **[[condensed-matter-qft-bridge]]**: Shared mathematical structures (modular theory, type III algebras, operator algebraic entanglement) appear in both relativistic QFT and many-body condensed matter systems.
 - **[[wormholes-and-quantum-information-qft]]**: Because the Minkowski vacuum on two complementary wedges is a [[thermofield-double-state|thermofield double]], the Bell-CHSH toolkit is a calculable model of the holographic wormhole's boundary data. Opens the sharp question [[bell-chsh-across-traversable-wormhole|whether traversability degrades the Tsirelson violation]] (from [[2021-kundu-wormholes-holography|Kundu's review]]).
+- **[[spectral-geometry-meets-modular-theory]]**: [[2026-connes-spectral-frontiers|Connes–Khalkhali's book]] records how the [[connes-embedding-problem]] is equivalent to Tsirelson's problem and was refuted by $\mathrm{MIP}^*=\mathrm{RE}$. Because local QFT algebras are hyperfinite, the wiki argues that vacuum Bell correlations stay in the closure of finite-dimensional ones (see [[tsirelson-problem-vacuum-bell-chsh]]). The real structure $J$ of spectral triples is modelled on the modular conjugation the group uses to build Bob's observables.
 - **[[gravity-qi-open-problems]]**: [[2026-goto-rethinking-qi-gravity-fields|Goto et al.'s]] gravity/QI open-problems agenda flags the **Tsirelson problem** (tensor vs. commuting-operator correlations) as the infinite-dimensional obstruction behind nonlocal games — exactly the commuting-wedge-algebra setting of [[bell-in-type-iii-project]] and the ceiling on [[long-range-bell-decay|vacuum Bell-CHSH]].
 
 ### Collaborators

@@ -2,7 +2,7 @@
 title: Araki-Uhlmann Relative Entropy in Quantum Field Theory
 type: area
 status: active
-modified: 2026-10-15
+modified: 2026-12-02
 ---
 
 ## Overview
@@ -53,6 +53,7 @@ This is an active and rapidly developing line, with clear open directions toward
 | Relative entropy between two coherent states | Eur. Phys. J. C 85 | 2508.17165 | 2025 |
 | Mass dependence of relative entropy across dimensions | preprint | 2511.20244 | 2025 |
 | [[2025-liu-lectures-entanglement-vna\|Lectures on entanglement, von Neumann algebras, and emergence of spacetime]] (review) | preprint | 2510.07017 | 2025 |
+| [[2026-connes-spectral-frontiers\|Spectral Frontiers]] (Connes–Khalkhali, book; Araki relative entropy via the Connes cocycle, entropy as spectral action) | preprint | 2612.00194 | 2026 |
 
 *General reference:* xiyin-qft-monograph — Vols I (AQFT axioms), X (KMS/thermal states), and XII (Unruh effect, locally covariant QFT, Hadamard states) for the modular-theory background.
 
@@ -63,6 +64,7 @@ This is an active and rapidly developing line, with clear open directions toward
 - **[[entanglement-probes-of-phases]]**: Relative entropy is a natural candidate probe of quantum phase transitions, including the confinement/deconfinement transition in gauge theories. See [[entanglement-as-confinement-probe]].
 - **[[condensed-matter-qft-bridge]]**: Araki-Uhlmann relative entropy has appeared in the many-body and condensed matter literature as well (e.g., in the context of quantum thermodynamics and resource theories), providing a bridge to [[condensed-matter-connections]].
 - **[[wormholes-and-quantum-information-qft]]**: The Gao–Jafferis–Wall coupling that opens a [[traversable-wormholes|traversable wormhole]] is a Connes-cocycle perturbation of the [[thermofield-double-state|TFD]] — the same object computed here — making [[relative-entropy-wormhole-opening|the relative entropy of wormhole opening]] a directly tractable extension of the program (motivated by [[2021-kundu-wormholes-holography|Kundu's review]]).
+- **[[spectral-geometry-meets-modular-theory]]**: [[2026-connes-spectral-frontiers|Connes–Khalkhali's book]] writes the relative entropy as the derivative of the Connes cocycle. It also shows that the entropy of a KMS quasi-free state is a [[spectral-action-principle|spectral action]]. That raises two new questions: [[relative-entropy-as-spectral-action|whether relative entropies of quasi-free states are spectral actions]], and [[thermal-time-of-wedge-excitations|what the full cocycle (thermal time) of the group's excited states is]].
 - **[[gravity-qi-open-problems]]**: [[2026-goto-rethinking-qi-gravity-fields|Goto et al.]] call for "quantum information theory in infinite-dimensional Hilbert spaces" (their Theme 4); the finite Araki-Uhlmann relative entropy computed here — well-defined precisely where von Neumann entropy diverges — is a concrete piece of exactly that program.
 
 ### Collaborators

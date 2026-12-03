@@ -3,7 +3,7 @@ title: "Type III₁ von Neumann Algebras as the Common Thread"
 type: connection
 areas: [bell-inequalities-qft, relative-entropy-qft, gauge-gravity-duality]
 maturity: speculative
-modified: 2026-10-15
+modified: 2026-12-02
 ---
 
 ## The Link
@@ -25,6 +25,13 @@ A **fourth vertex — [[magic-nonstabilizerness|magic]] (nonstabilizerness)** �
 - **Relative entropy program** (Nucl. Phys. B 1018, 2025; Eur. Phys. J. C 85, 2025): The Araki-Uhlmann relative entropy computations for coherent, squeezed, and cat states all rely on the type III₁ structure — they compute S(ω_state‖ω_vacuum) using the modular operator, which is computable for free fields via the two-point function.
 - **Cat states and Bell-CHSH** (Phys. Rev. D 113, 065008; 2026): The same cat states that appear in the relative entropy program also produce Bell violations with qualitatively new features. This is a direct instance of the two programs sharing the same objects.
 - **Magic in local QFT** ([[2026-benedetti-magic-in-qft]]; arXiv:2607.16403): An external group (Benedetti, Dabholkar, Dalmonte) proves that the type III₁ + Bisognano–Wichmann structure forbids the flat entanglement spectrum of a stabilizer state, so every physical QFT state is magical. This is independent confirmation that type III₁ is a *resource-generating* structure, and it hands the group a new, directly-computable resource (anti-flatness) on the very states — coherent, squeezed, cat — its relative-entropy and Bell programs already treat.
+- **Connes' own account** ([[2026-connes-spectral-frontiers]], Ch. 11–12). *Spectral Frontiers* tells first-hand how the structure used here was found:
+  - the April 1972 cocycle theorem, which makes the modular flow canonical in $\mathrm{Out}(\mathcal M)$, "noncommutative spaces generate their own time";
+  - the invariants $S$ and $T$ and the subtypes III$_\lambda$;
+  - Takesaki's crossed-product description of III$_1$;
+  - Araki's relative entropy written as the derivative of the Connes cocycle.
+
+  Two of its threads add vertices beyond the triangle above. The [[thermal-time-hypothesis]] reads the same modular flow as physical time. The [[connes-embedding-problem]] links hyperfiniteness of the local algebras to the Tsirelson question for Bell tests. Both are collected, with the spectral-geometry side, in [[spectral-geometry-meets-modular-theory]].
 - **Embezzlement PhD theses**: two theses in progress — one on entanglement embezzlement in type III₁ algebras, one on von Neumann algebras, embezzlement and many-body theory — address this common mathematical structure from different angles.
 - **Haag duality**: The fundamental result that M(O)' = M(O') (the commutant of the algebra of O equals the algebra of the causal complement O') is what makes J a proper modular conjugation mapping between complementary wedge algebras. This is the algebraic reason the Bell test and the modular entropy formula are both possible.
 - **Bisognano-Wichmann theorem**: Establishes that for Rindler wedge algebras in relativistic QFT, the modular Hamiltonian equals 2π times the boost generator. This gives explicit access to the modular operator Δ = e^{−2π K} and makes both the Bell-CHSH construction and the relative entropy formula computationally tractable.
@@ -67,6 +74,7 @@ The speculative element of this connection is not the mathematics — the type I
 - [[bell-meets-gribov]]
 - [[entanglement-probes-of-phases]]
 - [[condensed-matter-qft-bridge]]
+- [[spectral-geometry-meets-modular-theory]]
 
 ### Concepts
 - [[type-iii-von-neumann-algebras]]
@@ -84,6 +92,9 @@ The speculative element of this connection is not the mathematics — the type I
 - [[coherent-states]]
 - [[squeezed-states]]
 - [[cat-states]]
+- [[kms-condition]]
+- [[thermal-time-hypothesis]]
+- [[connes-embedding-problem]]
 
 ### Questions
 - [[embezzlement-cost-relative-entropy]]
@@ -99,7 +110,9 @@ The speculative element of this connection is not the mathematics — the type I
 ### Papers
 - [[2025-liu-lectures-entanglement-vna]]
 - [[2026-benedetti-magic-in-qft]]
+- [[2026-connes-spectral-frontiers]]
 
 ### Entities
 - [[silvio-paolo-sorella]]
 - [[hong-liu]]
+- [[alain-connes]]

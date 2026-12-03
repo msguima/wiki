@@ -2,8 +2,8 @@
 title: Tomita-Takesaki Modular Theory
 type: concept
 areas: [bell-inequalities-qft, relative-entropy-qft]
-aliases: [modular theory, Tomita-Takesaki theory, modular automorphism group]
-modified: 2026-10-15
+aliases: [modular theory, Tomita-Takesaki theory, modular automorphism group, Connes cocycle]
+modified: 2026-12-02
 ---
 
 ## Definition
@@ -47,10 +47,13 @@ The JHEP 2024 paper bridging Unruh-De Witt detectors with Tomita-Takesaki theory
 - [[rindler-wedges]] — the Bisognano-Wichmann theorem identifies the modular flow of the Rindler wedge algebra with the geometric boost; this gives the Unruh effect its algebraic underpinning
 - [[causal-diamonds]] — modular theory also applies to diamond algebras; the modular Hamiltonian is known explicitly for conformal field theories
 - [[bell-chsh-inequality]] — the modular conjugation $J$ provides the systematic construction of Bob's operators from Alice's in QFT Bell tests
+- [[kms-condition]] — a faithful normal state is KMS for its own (reversed) modular flow (Takesaki 1970)
+- [[thermal-time-hypothesis]] — reads the modular flow of the state as physical time (Connes–Rovelli)
+- [[spectral-triples]] — the real structure of a spectral triple is modelled on the modular conjugation
 
 ## Papers
 
-See [[bell-inequalities-qft]] and [[relative-entropy-qft]] for full paper lists.
+See [[bell-inequalities-qft]] and [[relative-entropy-qft]] for full paper lists. A first-hand history of the theory and of Connes' cocycle theorem is in [[2026-connes-spectral-frontiers]], Ch. 11.
 
 ## Notes
 
@@ -59,4 +62,12 @@ See [[bell-inequalities-qft]] and [[relative-entropy-qft]] for full paper lists.
 - **Entangled spin example** ([[2025-liu-lectures-entanglement-vna]]): Liu constructs a pedagogically valuable example of an $N$-spin entangled chain where, as $N \to \infty$, the local algebra transitions from type I (where $\Delta$ has discrete spectrum) through type III$_\lambda$ to type III$_1$ (where $\log\Delta$ has continuous full-line spectrum). This makes the abstract modular theory tangible by showing how the modular operator evolves from a finite-dimensional object to the full-blown type III$_1$ modular structure in a physically transparent limit.
 - Modular theory is the appropriate generalization of the density-matrix formalism to type III algebras, where density matrices do not exist.
 - Common confusion: the modular automorphism group depends on the reference state $\Omega$, but not freely. By Connes' cocycle theorem the flows of two faithful normal states differ by an inner perturbation, so the flow modulo inner automorphisms is state-independent — which is what makes the type classification well defined in the first place.
+- **Connes cocycle, explicitly** (Takesaki's convention $\sigma_t=\mathrm{Ad}\,\Delta^{it}$, as on this page and in [[2026-connes-spectral-frontiers]]).
+  - Definition: $(D\varphi:D\omega)_t=\Delta_{\Phi,\Omega}^{it}\Delta_\Omega^{-it}\in\mathcal M$.
+  - Properties: it intertwines the flows, $\sigma^\varphi_t=\mathrm{Ad}\big((D\varphi:D\omega)_t\big)\circ\sigma^\omega_t$, and satisfies $u_{s+t}=u_s\,\sigma^\omega_s(u_t)$.
+  - In finite dimensions it is $\rho_\varphi^{it}\rho_\omega^{-it}$.
+  - The relative entropy is its derivative: $S(\omega\|\varphi)=i\,\frac{d}{dt}\,\omega\big((D\varphi:D\omega)_t\big)\big|_{t=0}$ ([[araki-uhlmann-relative-entropy]]).
+  - The algebraic-QFT course notes (Weeks 5–7) use the opposite convention $\mathrm{Ad}\,\Delta^{-it}$, where $(D\omega/D\phi)_t=\Delta_{\omega,\phi}^{-it}\Delta_\phi^{it}$.
+- **Sign of the KMS flow** ([[2026-connes-spectral-frontiers]], Ch. 11). In Takesaki's convention the state is KMS at $\beta=1$ for $\sigma_{-t}$, the same statement as the $\beta=-1$ form above. Read as physical time, this flow is the [[thermal-time-hypothesis|thermal time]] of the state; see also [[kms-condition]].
+- **Two $J$s.** The real structure $J$ of a [[spectral-triples|spectral triple]] satisfies the order-zero condition $[a,Jb^*J^{-1}]=0$, the same commutant-producing algebra as $J\mathcal MJ=\mathcal M'$. Connes modelled it on Tomita's $J$; see [[spectral-geometry-meets-modular-theory]].
 - The [[crossed-product-construction|crossed product construction]] $\hat{\mathcal{M}} = \mathcal{M} \rtimes_\sigma \mathbb{R}$ uses the modular automorphism group $\sigma_t$ to promote a type III$_1$ algebra to type II$_\infty$, restoring a trace and making entropy well-defined. This construction, reviewed in detail in [[2025-liu-lectures-entanglement-vna]], is central to gravitational entropy and to quantifying [[entanglement-embezzlement|embezzlement]] cost.

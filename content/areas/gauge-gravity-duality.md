@@ -2,7 +2,7 @@
 title: Gauge/Gravity Duality
 type: area
 status: exploratory
-modified: 2026-10-01
+modified: 2026-12-02
 ---
 
 ## Overview
@@ -57,6 +57,8 @@ This area page is the home of a two-semester graduate course, [[courses/ads-cft-
 - [[2021-kundu-wormholes-holography]] — Kundu, *Wormholes & Holography: An Introduction* (arXiv:2110.14958; EPJC 82, 447, 2022). 89-page pedagogical review of Euclidean and traversable wormholes, the TFD/eternal-black-hole picture, replica wormholes, and GJW/Maldacena–Qi traversability.
 - [[2026-goto-rethinking-qi-gravity-fields]] — Goto et al., *Rethinking quantum information in gravity and fields* (arXiv:2606.30853, 2026). Nine-author open-problems agenda at the gravity/QI interface (operational characterization, observers, QEC, infinite-dimensional Hilbert spaces); its type II–III / operational-characterization themes map directly onto the group's programs — see [[gravity-qi-open-problems]].
 
+- [[2026-connes-spectral-frontiers]] — Connes, Khalkhali, *Spectral Frontiers* (arXiv:2612.00194, 2026). A 591-page book on the spectral point of view. For this area it supplies the [[thermal-time-hypothesis]] (time from the modular flow of the state), Takesaki's crossed-product description of type III$_1$ (the origin of the [[crossed-product-construction]]), the [[spectral-action-principle]] for gravity coupled to the Standard Model, and a conjecture that geometry emerges by symmetry breaking from a high-temperature [[kms-condition|KMS state]].
+
 Paper-page candidates (to be ingested as the course is taught — see the [[course-reading-map|course reading map]] and the older catalogue `wiki/courses/ads-cft-course/appendices/bibliography-and-paper-map.md`):
 
 - Maldacena 1997 — *The large-N limit of superconformal field theories and supergravity* (arXiv:hep-th/9711200).
@@ -81,5 +83,6 @@ Paper-page candidates (to be ingested as the course is taught — see the [[cour
 - [[holographic-bell-program]] (new) — speculative connection asking what specifically the Bell-CHSH machinery says about boundary subalgebras at large $N$.
 - [[crossed-product-and-island-formula]] (new) — both involve dressing/regulating a type III₁ algebra; one ends in a generalized entropy, the other in an island.
 - [[wormholes-and-quantum-information-qft]] (new) — the wormhole/traversability story of [[2021-kundu-wormholes-holography|Kundu's review]] mapped onto the group's flat-space Bell-CHSH, relative-entropy, and embezzlement programs via the TFD = two-wedge identification.
+- [[spectral-geometry-meets-modular-theory]] (new) — noncommutative geometry and modular theory side by side: thermal time, entropy as a spectral action, the two $J$s, and the embedding problem, from [[2026-connes-spectral-frontiers|Connes–Khalkhali's book]].
 - [[gravity-qi-open-problems]] (new) — [[2026-goto-rethinking-qi-gravity-fields|Goto et al.'s]] gravity/QI open-problems agenda mapped onto the group's OQP roadmap and toolkit; an independent, holography-side confirmation that operational characterization and QI in infinite dimensions are the live frontiers.
 - 2026 Algebraic-QFT course ([[courses/2026-algebraic-qft-course/syllabus|Estrutura Algébrica da Teoria Quântica de Campos]]) — Semester II of the AQFT course covers Witten 2022 / CPW / AAJ, which use exactly the large-$N$ type III₁ structure of this area as their starting point.
