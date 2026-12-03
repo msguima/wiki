@@ -3,7 +3,7 @@ title: Connes Embedding Problem
 type: concept
 areas: [bell-inequalities-qft, relative-entropy-qft]
 aliases: [Connes embedding conjecture, CEP, QWEP conjecture, Kirchberg's conjecture, MIP* = RE, commuting-operator correlations]
-modified: 2026-12-02
+modified: 2026-12-03
 ---
 
 ## Definition
@@ -32,13 +32,14 @@ A finer distinction. The set $C_q$ of exactly finite-dimensional correlations is
 ## Role in Research
 
 - **The question.** Bell tests in QFT live on the commuting-operator side. Alice's and Bob's observables lie in commuting local algebras $\mathcal M(O_A)$, $\mathcal M(O_B)$ on one Hilbert space, with no tensor factorization. Could the vacuum correlations then fall in $C_{qc}\setminus C_{qa}$, out of reach of any finite-dimensional model? This is the content of [[tsirelson-problem-vacuum-bell-chsh]].
-- **The wiki's answer for hyperfinite algebras.** If either local algebra is hyperfinite, the answer is no. Hyperfinite means injective; by Connes' 1976 theorem that means semidiscrete; and for semidiscrete $\mathcal M$ the product map $\mathcal M\odot\mathcal M'\to B(\mathcal H)$ is continuous for the minimal tensor norm (Effros–Lance 1977). So the correlations come from a state on a minimal tensor product, and those are exactly the points of $C_{qa}$.
-- **Who it covers.** Local algebras of free fields are hyperfinite type III$_1$ factors. Buchholz, D'Antoni and Fredenhagen (1987) obtain the same universal structure under general conditions: the split property and an assumption on scaling limits. The argument needs only one hyperfinite algebra, so it applies even to complementary wedges, where the split property fails.
+- **The answer for hyperfinite algebras: no gap.** van Luijk, Schwonnek, Stottmeister and Werner prove that POVMs taken from hyperfinite local algebras of spacelike separated regions, in a locally normal state, give only correlations in $C_{qa}$ (CMP 405 (2024) 152, Prop. 53 of arXiv:2307.11619v1). Scholz and Werner (2008) had noted it without proof.
+- **A second route.** It needs only one hyperfinite algebra and allows any state. A hyperfinite algebra is injective, hence semidiscrete (Connes 1976 and Choi–Effros). For semidiscrete $\mathcal M$ the binormal and minimal norms agree on $\mathcal M\odot\mathcal N$ (Effros–Lance 1977, Thm 4.1), so the product map $\mathcal M\odot\mathcal M'\to B(\mathcal H)$ is continuous for the minimal norm. States on the minimal tensor product of the measurement algebras give exactly $C_{qa}$.
+- **Who it covers.** Local algebras of free fields are hyperfinite type III$_1$ factors. Buchholz, D'Antoni and Fredenhagen (1987) obtain the same universal structure under general conditions: the split property and an assumption on scaling limits. Complementary wedges are spacelike separated, so the result covers them, although the split property fails there.
 - **What is left.** The $\mathrm{MIP}^*=\mathrm{RE}$ separation therefore cannot appear in the group's free-field Bell tests. What remains open is quantitative: how fast finite-dimensional models approximate the vacuum correlations, which is a question about the type III$_1$ structure.
 
 ## Relations
 
-- [[bell-chsh-inequality]]: CHSH itself cannot see the gap, since every correlation set gives the same maximal CHSH value $2\sqrt2$. The separation needs larger games.
+- [[bell-chsh-inequality]]: in the CHSH scenario the two correlation sets coincide outright, because two projections generate a nuclear C*-algebra. For correlators of $\pm1$-valued observables the frameworks agree for any number of settings (Tsirelson). The separation needs larger games.
 - [[type-iii-von-neumann-algebras]]: the hyperfiniteness of local algebras is what keeps QFT correlations inside $C_{qa}$.
 - [[tomita-takesaki-modular-theory]]: the commutant $\mathcal M'$ that hosts Bob's observables is $J\mathcal MJ$.
 - [[entanglement-embezzlement]]: another infinite-dimensional phenomenon that finite-dimensional strategies only approximate.
@@ -53,9 +54,13 @@ A finer distinction. The set $C_q$ of exactly finite-dimensional correlations is
 - Z. Ji, A. Natarajan, T. Vidick, J. Wright, H. Yuen, *MIP\* = RE* [arXiv:2001.04383].
 - E. G. Effros, E. C. Lance, *Tensor products of operator algebras*, Adv. Math. 25 (1977) 1–34.
 - D. Buchholz, C. D'Antoni, K. Fredenhagen, *The universal structure of local algebras*, CMP 111 (1987) 123.
+- V. B. Scholz, R. F. Werner, *Tsirelson's problem* [arXiv:0812.4305].
+- L. van Luijk, R. Schwonnek, A. Stottmeister, R. F. Werner, *The Schmidt rank for the commuting operator framework*, CMP 405 (2024) 152 [arXiv:2307.11619].
+- A. Cabello, M. T. Quintino, M. Kleinmann, *Logical possibilities for physics after MIP\*=RE* [arXiv:2307.02920].
+- B. Tsirelson, *Bell inequalities and operator algebras*, Problem 33 of the open quantum problems list (begun in Braunschweig, now at IQOQI Vienna).
 - [[2026-connes-spectral-frontiers]], Chapter 11.
 
 ## Notes
 
-- **The wiki's own synthesis.** The hyperfiniteness argument in Role in Research was put together here from standard ingredients, so check it against the literature before citing it. For background see V. B. Scholz and R. F. Werner, *Tsirelson's problem* (arXiv:0812.4305).
+- **Status of the hyperfiniteness argument (checked 2026-12-03).** The result is in the literature: Proposition 53 of van Luijk et al. (2024), after a remark of Scholz and Werner (2008). The second route in Role in Research is the wiki's own variant. Its ingredients are standard: Connes 1976 and Choi–Effros for injective implies semidiscrete, Effros–Lance 1977 (Thm 4.1) for binormal equals minimal, and the description of $C_{qa}$ by the minimal tensor product (Fritz 2012; van Luijk et al. 2024, Thm 27).
 - **Common confusion.** The negative answer does not mean that some *physical* QFT correlation is non-approximable. It means the commuting-operator framework, in general, allows correlations that no limit of finite-dimensional ones reaches. Hyperfinite local algebras do not.

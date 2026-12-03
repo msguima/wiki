@@ -3,7 +3,7 @@ title: Type III₁ von Neumann Algebras
 type: concept
 areas: [bell-inequalities-qft, relative-entropy-qft]
 aliases: [type III algebras, type III₁ factor, local algebras in QFT]
-modified: 2026-12-02
+modified: 2026-12-03
 ---
 
 ## Definition
@@ -72,7 +72,7 @@ See [[bell-inequalities-qft]] and [[relative-entropy-qft]] for full paper lists.
   - Takesaki then obtained every III$_1$ factor as a crossed product of a II$_\infty$ factor by $\mathbb R_+^*$ acting with trace-scaling. This is the duality behind the [[crossed-product-construction]].
   - Injective (hyperfinite) factors were classified by Connes (1976) except III$_1$, whose uniqueness Haagerup proved (1987).
   - The Anosov foliation of the unit tangent bundle of a hyperbolic surface gives the hyperfinite III$_1$ factor geometrically.
-  - Hyperfiniteness also matters for Bell tests: it keeps correlations between local algebras inside the closure of finite-dimensional ones ([[connes-embedding-problem]]).
+  - Hyperfiniteness also matters for Bell tests: it keeps correlations between local algebras inside the closure of finite-dimensional ones (van Luijk, Schwonnek, Stottmeister, Werner 2024; [[connes-embedding-problem]]).
 - **Entangled spin example** ([[2025-liu-lectures-entanglement-vna]]): Liu provides a concrete and pedagogically valuable demonstration of how type III emerges dynamically. An entangled $N$-spin chain has a type I local algebra at finite $N$. As $N \to \infty$, the algebra transitions through type III$_\lambda$ (with $\lambda$ depending on the entanglement structure) to type III$_1$ in the thermodynamic limit. This makes the classification physically tangible: the "type" of the algebra is determined by the entanglement structure of the state, and the type III$_1$ limit corresponds to infinite long-range entanglement.
 - Common confusion: "type III" does not mean the algebra is pathological or unphysical. Type III₁ algebras are the mathematical home of all local observables in standard relativistic QFT, including QED and the Standard Model.
 - The recent work of Chandrasekaran, Penington, and Witten (2022-2023) on gravitational algebras suggests that in quantum gravity the local algebras may be type II (with a gravitational contribution providing a trace), which would make entanglement entropy well-defined. This is an active conceptual frontier. Liu's review ([[2025-liu-lectures-entanglement-vna]]) provides a detailed account of how the [[crossed-product-construction|crossed product construction]] $\hat{\mathcal{M}} = \mathcal{M} \rtimes_\sigma \mathbb{R}$ achieves this type III$_1$ $\to$ type II$_\infty$ promotion, recovering the Bekenstein-Hawking entropy for black holes and the Gibbons-Hawking entropy for de Sitter space.

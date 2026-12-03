@@ -2,7 +2,7 @@
 titulo: wiki
 area: conhecimento
 fase: em uso
-revisado_em: 2026-12-02
+revisado_em: 2026-12-03
 ---
 
 ## Notas
@@ -17,3 +17,5 @@ Em 2026-10-15 saíram do site os nomes dos pesquisadores juniores e entrou o enu
 Ainda em 2026-10-15 entrou a terceira passagem da revisão: 22 páginas de conceito de abril corrigidas, a duplicada do thermofield double absorvida pela outra, e a página `bf-theory` criada, que seis páginas citavam sem existir. Os consertos maiores são de Gribov–Zwanziger e RGZ, do programa de Bell e das álgebras. A construção local ficou **sem nenhum aviso**: o único que havia, um § dentro de `\text{}` na Semana 13 do curso de AQFT, foi corrigido. A checagem de privacidade segue limpa, e os links com pipe escapado não quebram no site.
 
 Em 2026-12-02 entrou, do vault 6651ee5, a ingestão do livro *Spectral Frontiers*, de Connes e Khalkhali (arXiv:2612.00194): dez páginas novas (o livro, Connes, cinco conceitos, duas perguntas e uma conexão) e dez atualizadas, entre elas as correções do produto cruzado e da definição de S(M). A construção local não acusou aviso nem erro de fórmula, e a checagem de privacidade em content/ e public/ segue limpa.
+
+Em 2026-12-03 entrou, do vault c801ed7, a conferência do argumento de Tsirelson: o resultado já estava provado (van Luijk, Schwonnek, Stottmeister e Werner, CMP 2024), e nove páginas passaram a citá-lo. A construção local e a checagem de privacidade seguem limpas.

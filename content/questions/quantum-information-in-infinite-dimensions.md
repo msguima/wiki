@@ -20,13 +20,13 @@ This is, almost verbatim, the algebraic frontier the group's whole current progr
 - Local algebras in QFT are hyperfinite type III₁; individual entropies are UV-divergent but *differences* (relative entropy, mutual information) are finite and well-defined (Araki, Uhlmann; the group's 2025 papers compute them explicitly for coherent/squeezed/cat states).
 - The crossed product regularizes III₁ to type II, restoring a (renormalized) trace and a finite generalized entropy (Witten 2022, CPW, CLPW).
 - Embezzlement of entanglement is possible on type III₁ with vanishing standard-monotone cost (van Luijk–Stottmeister–Werner–Wilming 2024; the group's embezzlement line).
-- The [[bell-chsh-inequality|Bell-CHSH]] / Tsirelson story in infinite dimensions carries genuine subtleties (commuting-operator vs. tensor models) — see the Tsirelson thread below.
+- The [[bell-chsh-inequality|Bell-CHSH]] / Tsirelson story in infinite dimensions carries genuine subtleties (commuting-operator vs. tensor models) — see the Tsirelson thread below. For finite Bell scenarios between hyperfinite local algebras they change no correlation (van Luijk, Schwonnek, Stottmeister, Werner 2024).
 
 ## Possible Approaches
 
 - Frame the group's existing finite-quantity results (relative entropy across dimensions, squeezed/cat states, embezzlement rate) as a coherent contribution to this program — see [[relative-entropy-embezzlement-as-infinite-dim-qi]].
 - Push one-shot / smooth-entropy and resource-theoretic tools (Tomamichel-style) onto type II crossed-product windows — the tooling already flagged in [[embezzlement-capacity-lower-bound]].
-- Isolate where the tensor-factorization failure genuinely changes an operational number — see [[tsirelson-problem-vacuum-bell-chsh]].
+- Isolate where the tensor-factorization failure genuinely changes an operational number. It does not in finite Bell scenarios between hyperfinite local algebras ([[tsirelson-problem-vacuum-bell-chsh]]); what remains are the exact reproduction of a whole state, which fails for the wedge vacuum, and approximation rates.
 
 ## Related Questions
 

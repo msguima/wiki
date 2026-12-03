@@ -136,8 +136,8 @@ Most results are stated with references rather than proved. For this wiki the co
 
 **Bell-CHSH program.**
 - Key Result 5 ties the commuting-operator setting of QFT Bell tests to the Connes embedding problem.
-- A short argument places correlations between hyperfinite local algebras inside the closure of finite-dimensional correlations. It uses Connes' theorem that injective factors are semidiscrete, plus a result of Effros and Lance.
-- So the $\mathrm{MIP}^*=\mathrm{RE}$ gap cannot appear in vacuum Bell tests of free fields. The argument and its caveats are in [[tsirelson-problem-vacuum-bell-chsh]].
+- Correlations between hyperfinite local algebras lie in the closure of finite-dimensional correlations. van Luijk, Schwonnek, Stottmeister and Werner prove it (CMP 405 (2024) 152, Prop. 53), after a remark of Scholz and Werner (2008). A second route goes through Connes' theorem that injective factors are semidiscrete and a result of Effros and Lance.
+- So the $\mathrm{MIP}^*=\mathrm{RE}$ gap cannot appear in vacuum Bell tests of free fields. Details in [[tsirelson-problem-vacuum-bell-chsh]].
 - The order-zero condition of real spectral triples is the same algebra as $J\mathcal MJ=\mathcal M'$, the relation the group uses to build Bob's observables from Alice's.
 
 **Type III$_1$ structure and embezzlement.**
@@ -161,7 +161,7 @@ Most results are stated with references rather than proved. For this wiki the co
 
 1. Is the relative entropy between quasi-free (Gaussian) states a spectral action, as the entropy of a KMS state is? If so, does the heat expansion organize its dependence on mass and region size? → [[relative-entropy-as-spectral-action]]
 2. What is the thermal time of coherent, squeezed and cat states on a Rindler wedge, and how far does their modular flow depart from the boost? → [[thermal-time-of-wedge-excitations]]
-3. Does the gap behind the Connes embedding and Tsirelson problems reach QFT Bell tests? For hyperfinite local algebras the wiki's argument says no. → [[tsirelson-problem-vacuum-bell-chsh]]
+3. Does the gap behind the Connes embedding and Tsirelson problems reach QFT Bell tests? For hyperfinite local algebras, no: van Luijk et al. (2024) prove it. → [[tsirelson-problem-vacuum-bell-chsh]]
 4. Can a real spectral triple be built on a wedge algebra, or on its one-particle space, with the vacuum modular conjugation as its real structure? → [[spectral-geometry-meets-modular-theory]]
 5. How does Connes' spectral distance between states compare with relative entropy, as a piece of quantum information theory in infinite dimensions? → [[quantum-information-in-infinite-dimensions]]
 
