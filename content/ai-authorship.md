@@ -53,10 +53,10 @@ none. The counts therefore understate the earliest work.
 | Holography through Quantum Information and Operator Algebras<br>`ads-cft-course` | GPT Astra 6 (redesign, 32 notes); Claude Opus 5.5 (Lectures 8–32 rewritten, with independent audits) | 2026-09-29 → 2026-10-01 |
 | Generalized Symmetries and Topological Matter<br>`generalized-symmetries-course` | Claude Opus 5.5 (15 commits in the `courses` repository: Semester I rewritten, Semester II written, the review's corrections and the 111 figures drawn by script, with independent verification passes); GPT Astra 6 (review of 2026-10-04, which led to the corrections and to the redrawn figures) | 2026-09-28 → 2026-10-05 |
 | Geometric QCD: a critical course on Migdal's IAS lectures<br>`geometric-qcd-course` | GPT Astra 6 (edition 2.0: the 35 notes revised, with 140 problems, eight figures and scripted model checks); the first edition has no authorship record | 2026-10-04 → 2026-10-05 |
-| Statistical Physics of Neural Networks and Language Models<br>`neural-networks-llms-course` | Claude Opus 5 (initial wiki draft); Codex (OpenAI, pedagogical revision) | 2026-09-19 → |
+| Statistical Physics and Field Theory of Neural Networks and Language Models<br>`neural-networks-llms-course` | Generated from the lecture notes in the `courses` repository, written by Codex (OpenAI), Claude (Anthropic) and Gemini (Google); the script that generates the pages was written by Claude Opus 5.5 | 2026-12-17 → |
 | Research notes<br>`concepts`, `areas`, `connections`, `papers`, `projects`, `questions`, `entities` | Claude Opus 4.8 (7 commits), Claude Opus 5 (2), Claude Opus 4.6 (2), Claude Fable 5 (1) | 2026-04-06 → 2026-09-19 |
 
-The Claude models are from Anthropic; Codex is from OpenAI. Where a course draws on material prepared
+The Claude models are from Anthropic; Codex is from OpenAI; Gemini is from Google. Where a course draws on material prepared
 outside this wiki, the outside material carries its own disclosure; see the
 next section.
 
@@ -100,20 +100,17 @@ Claude Opus 5.5 confirmed against the lecture slides on 2026-10-05 before
 carrying the course here. The first edition, which the revision replaced and
 the dossier preserves, has no authorship record.
 
-The neural-networks course has both a wiki reading route and printable lecture
-notes maintained in Marcelo's `courses` repository. The printable notes were
-written by **Codex (OpenAI)** and **Claude (Anthropic)** under the same
-supervision, with their disclosure on the title page and in the preface.
-Their revision records identify the assistants involved.
-
-The wiki's pedagogical revision of 2026-09-19 was carried out by **Codex
-(OpenAI)** at Marcelo's request. The wiki now includes local definitions,
-essential calculations and answered checkpoints so it can be read on its own.
-The book supplies longer treatments and exercises. Differences between the
-formats require checking the argument and recording the correction; neither
-format settles correctness by authority. The revised pages remain drafts
-pending the instructor's review. See [[nn-llm-start-here]] and
-[[nn-llm-resources]].
+The neural-networks course is carried from Marcelo's `courses` repository since
+2026-12-17. Its pages are generated from the LaTeX source of the lecture notes by
+`scripts/carry-neural-networks-course.py`, written by Claude Opus 5.5, so that
+the wiki and the PDF have the same text and the same numbers; only the syllabus
+and the glossary are written here. The notes were written and revised by
+**Codex (OpenAI)**, **Claude (Anthropic)** and **Gemini (Google)** under the
+same supervision, with their disclosure on the title page and in the preface,
+and the revision records in that repository say which model carried out each
+revision. They replaced the earlier wiki version of the course, fifteen weekly
+notes written by Claude Opus 5 and revised by Codex (OpenAI) on 2026-09-19,
+which remains in the repository history.
 
 ---
 

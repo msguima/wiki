@@ -2,7 +2,7 @@
 titulo: wiki
 area: conhecimento
 fase: em uso
-revisado_em: 2026-12-03
+revisado_em: 2026-12-17
 ---
 
 ## Notas
@@ -10,7 +10,7 @@ Entre 2026-09-29 e 2026-10-05 o site recebeu, sempre depois da checagem de priva
 
 A Semana 14 do Semestre II de simetrias generalizadas, que segue em detalhe o manuscrito do grupo ainda não submetido, e as suas cinco figuras estão no EXCLUDE do `sync-wiki.sh` até o manuscrito ser público. O padrão das aulas de Geometric QCD fica no vault, e o guia do instrutor, com as avaliações, no dossiê. Em 2026-10-04 o `~/Projects/physics-wiki` local foi posto em dia com o GitHub, e o `sync-wiki.sh` sem argumento voltou a sincronizar a versão atual.
 
-Em 2026-10-14 o cluster do Julia–Toulouse foi corrigido no vault e sincronizado para `content/`: a página do conceito, que descrevia o mecanismo errado (condensado blindando carga elétrica, fase condensada como BF topológico puro e sem a mudança de rank), foi reescrita a partir da Semana 11 §7 do curso de simetrias generalizadas, de Quevedo–Trugenberger (1997) e da série do grupo de 2009–2013, citada paper a paper, mais a pergunta, a conexão, a área e uma relação da página de Chern–Simons. A revisão que motivou o conserto cobriu as 53 páginas de conceitos, e a checagem de privacidade confirmou o achado dela: os nomes dos pesquisadores juniores estavam publicados em dezoito páginas, com a bolsa do pós-doc numa delas.
+Em 2026-10-14 a página do mecanismo de Julia–Toulouse, que descrevia o mecanismo errado, foi reescrita a partir da Semana 11 §7 do curso de simetrias generalizadas e da série do grupo de 2009–2013, com a pergunta, a conexão e a área do cluster; a revisão que motivou o conserto cobriu as 53 páginas de conceitos.
 
 Em 2026-10-15 saíram do site os nomes dos pesquisadores juniores e entrou o enunciado certo do embezzlement, os dois achados que a revisão de 14/10 tinha deixado abertos. Pela decisão do pesquisador as páginas públicas dão o papel e não a pessoa ("two PhD students", "a postdoc"), sem financiador nem vigência de bolsa, e ex-alunos com tese defendida mantêm o nome; o vazamento vinha da prosa escrita à mão e dos links culled, e o pior caso era `entities/uerj.md`. Em dez páginas, a afirmação de que o embezzlement em tipo III₁ é exato e grátis deu lugar ao teorema de van Luijk, Stottmeister, Werner e Wilming — embezzlers universais com precisão arbitrária, erro ótimo igual a zero como ínfimo, e nada em álgebras semifinitas. Vinte e duas páginas sincronizadas do vault a377422; a construção local não acusou erro novo e a checagem de privacidade em content/ e public/ não acha mais nenhum dos três nomes nem detalhe de bolsa de junior.
 
@@ -19,3 +19,5 @@ Ainda em 2026-10-15 entrou a terceira passagem da revisão: 22 páginas de conce
 Em 2026-12-02 entrou, do vault 6651ee5, a ingestão do livro *Spectral Frontiers*, de Connes e Khalkhali (arXiv:2612.00194): dez páginas novas (o livro, Connes, cinco conceitos, duas perguntas e uma conexão) e dez atualizadas, entre elas as correções do produto cruzado e da definição de S(M). A construção local não acusou aviso nem erro de fórmula, e a checagem de privacidade em content/ e public/ segue limpa.
 
 Em 2026-12-03 entrou, do vault c801ed7, a conferência do argumento de Tsirelson: o resultado já estava provado (van Luijk, Schwonnek, Stottmeister e Werner, CMP 2024), e nove páginas passaram a citá-lo. A construção local e a checagem de privacidade seguem limpas.
+
+Em 2026-12-17 entrou, do vault bd43ad9, o curso de redes neurais refeito a partir das notas de aula em LaTeX: prefácio, nove capítulos com os números do PDF, referências, figuras, programa e glossário. As quinze notas semanais antigas saíram, e os endereços delas redirecionam para os capítulos. A construção local ficou sem erro de fórmula, e a checagem de privacidade, limpa.

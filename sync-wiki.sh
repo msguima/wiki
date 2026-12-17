@@ -54,18 +54,24 @@ PUBLISH=(
   courses/generalized-symmetries-course/assets
   courses/generalized-symmetries-course/syllabus.md
   courses/generalized-symmetries-course/conventions.md
-  # The neural-networks/LLM course prefixes its files nn-llm- and carries
-  # reader-facing navigation the older courses lack (start here, week map,
-  # glossary, resources), plus the first figures on the site in assets/.
-  courses/neural-networks-llms-course/notes
-  courses/neural-networks-llms-course/appendices
+  # The neural-networks/LLM course prefixes its files nn-llm-. Its preface,
+  # chapters, references and figures are generated in the vault from the
+  # LaTeX notes by scripts/carry-neural-networks-course.py; the syllabus and
+  # the glossary are written there by hand. The master's project stays private.
   courses/neural-networks-llms-course/assets
   courses/neural-networks-llms-course/nn-llm-syllabus.md
-  courses/neural-networks-llms-course/nn-llm-conventions.md
-  courses/neural-networks-llms-course/nn-llm-start-here.md
-  courses/neural-networks-llms-course/nn-llm-week-map.md
+  courses/neural-networks-llms-course/nn-llm-preface.md
+  courses/neural-networks-llms-course/nn-llm-chapter-1-prediction-and-loss.md
+  courses/neural-networks-llms-course/nn-llm-chapter-2-memory-and-attention.md
+  courses/neural-networks-llms-course/nn-llm-chapter-3-transformer-block.md
+  courses/neural-networks-llms-course/nn-llm-chapter-4-weights-and-circuits.md
+  courses/neural-networks-llms-course/nn-llm-chapter-5-training-and-generation.md
+  courses/neural-networks-llms-course/nn-llm-chapter-6-capacity-and-replicas.md
+  courses/neural-networks-llms-course/nn-llm-chapter-7-wide-networks.md
+  courses/neural-networks-llms-course/nn-llm-chapter-8-spins-and-free-energy.md
+  courses/neural-networks-llms-course/nn-llm-chapter-9-diffusion.md
+  courses/neural-networks-llms-course/nn-llm-references.md
   courses/neural-networks-llms-course/nn-llm-glossary.md
-  courses/neural-networks-llms-course/nn-llm-resources.md
   # Geometric QCD, a critical course on Migdal's IAS lectures: the guide, the
   # five modules with their 35 lectures, the reference pages and the figures
   # in assets/, prefixed geometric-qcd-. The lecture standard stays in the

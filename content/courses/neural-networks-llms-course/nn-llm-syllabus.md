@@ -1,332 +1,102 @@
 ---
-title: "Statistical Physics of Neural Networks and Language Models"
+title: "Statistical Physics and Field Theory of Neural Networks and Language Models"
 type: course
 instructor: Marcelo S. Guimarães
 institution: UERJ — Departamento de Física Teórica
-duration: one semester (15 weeks, 60 hours)
-audience: M.Sc. and Ph.D. students; open to final-year undergraduates
-prerequisites: Statistical mechanics (ensembles, partition functions, transfer matrices); mathematical methods (linear algebra, Gaussian integrals, saddle point)
-not assumed: neural networks, machine learning, Python, or any programming background
-language: lectures in Portuguese; written materials in English
-modified: 2026-09-19
+duration: one semester, 2027.1, in three parts of 30 class hours
+audience: M.Sc. and Ph.D. students; open to undergraduates close to the end of their degree
+prerequisites: Statistical Mechanics; Mathematical Methods of Physics
+language: lectures in Portuguese; written material in English
+aliases:
+  - courses/neural-networks-llms-course/nn-llm-week-map
+  - courses/neural-networks-llms-course/nn-llm-resources
+  - courses/neural-networks-llms-course/notes/week-15-seminars-and-projects
+modified: 2026-12-17
 ---
 
-# Statistical Physics of Neural Networks and Language Models
+# Statistical Physics and Field Theory of Neural Networks and Language Models
 
 *Written by AI assistants under the scientific and pedagogical supervision of Marcelo S. Guimarães; see [[ai-authorship]] for the division of labour and the models involved.*
 
-A one-semester topics course that uses a physicist's training in statistical
-mechanics as the way into neural networks and language models. The student
-arrives knowing ensembles, partition functions and collective phenomena, and
-very possibly knowing nothing about tokens, gradients or attention. The aim is to understand the concepts that support an LLM architecture:
-how text becomes vectors, how attention combines them, how a decoder predicts
-probabilities and how training adjusts its parameters. Physical models provide
-mechanisms and calculable examples along that route; computing terminology is
-defined where it is needed.
-
-**Begin with [[nn-llm-start-here|one complete small prediction]].** Then use
-[[nn-llm-week-map]] for the semester sequence. [[nn-llm-resources]] opens the
-companion PDF, the five browser experiments and the related wiki courses;
-[[nn-llm-glossary]] is an optional lookup page.
-
-The inheritance is real and not decorative. Hopfield's model predates the
-field of deep learning; Gardner's capacity calculation is a replica
-calculation; diffusion generative models were constructed explicitly from
-non-equilibrium thermodynamics; and a memory update with keys equal to values
-has the mathematical form of attention and admits a log-sum-exp energy. A
-physics student can therefore reach the attention rule *from the inside*, by
-deriving it, instead of accepting it as a definition.
-
----
-
-## 1. Course architecture
-
-| | Single semester — 15 weeks |
-|---|---|
-| **Format** | Lectures + practical sessions, in the same weekly block |
-| **Hours/week** | 2 hr lectures + 2 hr practical (guided calculation or laboratory) |
-| **Total** | 28 hr lectures + 28 hr practical + 4 hr project seminars = 60 hr |
-| **Mode** | Instructor-led, with a student-led final week |
-| **Anchor** | Inference on a two-state system → perceptron capacity → associative memory → attention → the full decoder → observables of trained models → diffusion |
-
-The wiki and the printable notes provide two ways to study the same course.
-Weekly pages contain definitions, essential derivations, worked examples and
-answered checkpoints. The book offers longer treatments and exercise sets.
-Neither programming nor constant switching between the two formats is a
-prerequisite for understanding the main wiki argument. See §10.
-
----
-
-## 2. Learning outcomes
-
-By the end of the course a student should be able to:
-
-1. Define tokens, context and conditional probabilities, derive the training
-   loss from likelihood, and distinguish finite-sample loss from expected loss.
-2. Calculate the output and gradient of a neuron, and explain backpropagation
-   as the chain rule through intermediate representations.
-3. Follow a supplied sequence through embeddings, position information,
-   attention, residual sums, normalization, a feed-forward map and the
-   vocabulary readout; compute a small example by hand.
-4. Explain the difference between processing a layer, repeating an internal
-   update, generating a token and changing parameters during training.
-5. Reproduce Cover's count and follow Gardner's calculation, stating the
-   replica continuation, symmetry ansatz and zero-margin check.
-6. Explain Hopfield recall, its success criterion, and the fixed-memory energy
-   construction whose update has the form of attention.
-7. Define and measure observables of a trained model, and derive the central
-   noise-to-score relation of a diffusion model using a Gaussian example.
-8. Use these foundations to assess research claims and carry out a small
-   calculation or measurement with an explicit model, protocol and scope.
-
----
-
-## 3. Audience and prerequisites
-
-The intended student has a graduate physicist's statistical mechanics and
-mathematical methods, and may be meeting neural networks for the first time.
-**No programming background is assumed.** The computational work is an
-instrument for investigating models whose equations the student already
-understands, and syntax instruction is kept out of the conceptual path.
-
-Recommended but not required: a course in critical phenomena or quantum field
-theory, for familiarity with saddle points and the thermodynamic limit; and
-computational physics, for comfort with numerical experiment.
-
-Class size is limited to 8–20 by the computational infrastructure.
-
----
-
-## 4. Materials
-
-**Primary text.** *Statistical Physics of Neural Networks and Language
-Models: From the transfer matrix to the attention mechanism* — the
-instructor's own lecture notes, in English, supplying every derivation in
-full, with worked examples, checkpoints, exercises and answers. Available through [[nn-llm-resources|the reading and experiments page]];
-see [[ai-authorship]] for its authorship disclosure.
-
-**Statistical-mechanical background.**
-- Engel and Van den Broeck, *Statistical Mechanics of Learning* — the reference for the perceptron capacity calculation, and the source of the $H(v)$ notation used in Week 4.
-- Mézard, Parisi and Virasoro, *Spin Glass Theory and Beyond* — replica method.
-- Bahri and collaborators, *Statistical Mechanics of Deep Learning* (Annu. Rev. Condens. Matter Phys. 11, 2020) — the survey that maps the territory.
-
-**Machine-learning background, for the vocabulary.**
-- Mehta and collaborators, *A high-bias, low-variance introduction to machine learning for physicists*.
-- Prince, *Understanding Deep Learning*.
-
-**Primary literature.** Assembled week by week in
-[[nn-llm-bibliography|the course bibliography and paper map]]; the syllabus
-never cites an arXiv identifier from memory.
+A graduate course at UERJ planned for the first semester of 2027. These pages are its lecture notes, one page for each chapter. They come from the same source as the [PDF of the notes](https://msguima.github.io/cursos/redes-neurais-llms/notas/neural-networks-language-models-2027.pdf) and have the same numbers, so that an equation or an exercise can be found in either. The [page of the course](https://msguima.github.io/cursos/redes-neurais-llms/) has the program in English and in Portuguese, and the [browser demonstrations](https://msguima.github.io/redes-neurais-llms/) show some of the examples of Chapters 1, 2 and 5.
 
-**Executable material.** Five small browser experiments accompany the text and
-run without installation; open them through [[nn-llm-resources]]. The full
-laboratories remain separate protocols requiring implementation and testing.
+## Two questions
 
----
+The course has two questions. How does a language model use what it has already read to predict the next word? And what can we learn about a physical system when we try to describe it with one of these models?
 
-## 5. Assessment
+For the first question we take the model apart, with examples that are small enough to be calculated by hand. In the first class we follow a prediction, from the text to the probabilities of the next letter, and ask how the numbers that it uses could be found from a text. This leads to maximum likelihood, to the Gibbs distribution and to the transfer matrix. Attention appears as a step that decreases an energy when the memories are fixed, and with it we build a complete block of the Transformer. Then we study what the network keeps in its weights, how it learns, and how many patterns fit in its memory.
 
-| Instrument | Weight |
-|---|---|
-| Laboratory reports 1–8 (best 7 of 8) | 40% |
-| Seminar on one paper from the bibliography | 20% |
-| Final project: paper-format report plus presentation | 40% |
+For the second question we use a system that every student of physics knows, a ring of four Ising spins. In the open chain without a field, it is enough to know the third spin to predict the fourth. But in the ring we also need the first. We return to this example whenever the network becomes more complete, and at the end of the course we build an attention head that writes the four spins with the exact probabilities.
 
-The laboratories pose questions and specify controls; they do not prescribe
-which curve must appear. A null result, a smooth trend where a threshold was
-expected, or a protocol-dependent answer is an admissible outcome, and saying
-so clearly is worth more than forcing a plot.
+The two questions meet in field theory. A network with random parameters is a random field, and its connected four-point function tells us which number has to be large for the field to be free.
 
----
+We assume that the reader knows statistical mechanics, calculus and linear algebra, and is perhaps seeing a neural network for the first time. No activity of the course needs programming.
 
-## 6. The fifteen weeks
-
-Weeks 1–14 each have one 2-hour lecture and one 2-hour practical session;
-Week 15 has four hours of seminars. Weekly
-notes are catalogued in [[nn-llm-week-map|the week map]]; block-level plans
-live in `skeletons/`.
-
-### Unit 0 — The object, before the analogy (Weeks 1–2)
-
-| Week | Lecture | Practical |
-|---|---|---|
-| 1 | Fitting a two-state system; why a loss is minimized; text, context and conditional probabilities | Small calculation and guided experiment, no programming prerequisite |
-| 2 | Transfer matrix; correlation length; mutual information and power-law claims in text | Laboratory 1 |
-
-### Unit 1 — Networks as many-body systems (Weeks 3–6)
-
-| Week | Lecture | Practical |
-|---|---|---|
-| 3 | The perceptron and the space of interactions; Cover's counting | Replica calculation, part I |
-| 4 | Gardner's capacity calculation | Replica calculation, part II |
-| 5 | Hopfield dynamics; Amit–Gutfreund–Sompolinsky | Laboratory 2 |
-| 6 | Dense associative memory; the attention rule derived from a log-sum-exp energy | Laboratory 3 |
-
-### Unit 2 — Building the transformer (Weeks 7–10)
-
-| Week | Lecture | Practical |
-|---|---|---|
-| 7 | Representations; positional encoding; relative position as a phase difference | Inspect provided blocks and predict their effects |
-| 8 | Multi-head attention, normalization, the complete block, a forward pass by hand | Laboratory 4, part I |
-| 9 | Residual flow, the continuous-depth limit, recurrence with controlled inputs | Laboratory 4, part II |
-| 10 | The adjoint method; the diffusion approximation to stochastic gradient descent; sampling and temperature | Laboratory 4, part III |
-
-### Unit 3 — Physics of what emerged (Weeks 11–13)
-
-| Week | Lecture | Practical |
-|---|---|---|
-| 11 | Interacting particles on a sphere; rank collapse; the Kuramoto reduction | Laboratory 5 |
-| 12 | Generalized Potts and the inverse problem; the positional–semantic transition in a solvable model | Laboratory 6 |
-| 13 | Attention measurements, scaling laws, grokking and transition claims | Laboratory 7 |
-
-### Unit 4 — Diffusion and non-equilibrium thermodynamics (Week 14)
-
-| Week | Lecture | Practical |
-|---|---|---|
-| 14 | Gaussian corruption, the reverse conditional, score estimation, the reverse stochastic equation; the Ornstein–Uhlenbeck example and the reach of the thermal reading | Laboratory 8 and project supervision |
-
-### Unit 5 — Projects (Week 15)
-
-| Week | Activity |
-|---|---|
-| 15 | Student project presentations and the paper seminars (4 hr) |
-
-### Material carried outside the lecture hours
-
-Two substantial pieces sit in the text without lecture time assigned in the
-current syllabus version:
-
-- **[[nn-llm-linearized-learning|The linearized regime and the interpolation peak]]** — the neural tangent
-  kernel, and the risk of a minimum-norm interpolator on both sides of the
-  interpolation threshold. This is the natural sequel to Weeks 3 and 4: it
-  takes up the two questions Cover and Gardner leave open, which admissible
-  solution is selected and how it predicts, on the same load parameter
-  $\alpha = P/N$. It is optional independent study. Giving it lecture hours would require
-  a separate revision of the official syllabus.
-- **The detailed steps of the replica calculation**, which belong to the two
-  guided sessions of Weeks 3 and 4 rather than to the board.
-
----
-
-## 7. Laboratories
-
-| # | Week | Subject |
-|---|---|---|
-| 1 | 2 | Predictions, context and correlations: analytic two-outcome model, the two-token chain, and estimation noise in a finite text sample |
-| 2 | 5 | Retrieval under increasing load, with a stated overlap criterion and update schedule |
-| 3 | 6 | Mixture, retrieval, and the descent test for the continuous memory update |
-| 4 | 8–10 | A small decoder in three parts: predict and inspect; vary one ingredient and measure what survives; train and then sample |
-| 5 | 11 | Token clustering along depth: pair overlaps, mean direction, singular-value spectrum |
-| 6 | 12 | Inferring known interactions: generate from a small Potts model, fit conditionals, compare couplings in a common gauge |
-| 7 | 13 | Attention observables in a pretrained decoder, separating measurement from interpretation |
-| 8 | 14 | Learn a distribution, then diagnose the error: prior mismatch, score error and time discretization, kept apart |
-
-The laboratories are specified as protocols. Implementation, hardware sizing
-and teaching trials remain to be done, and this should not be presented as
-settled.
-
----
-
-## 8. Recurring threads across the course
-
-Four questions return in every unit, and the course is organized so that the
-student meets each of them several times in different clothing.
-
-- **What is varied and what is held fixed?** Fitting varies parameters with
-  the data fixed; Hopfield recall varies the state with the couplings fixed;
-  generation varies the sampled token with the trained model fixed; a
-  temperature change is a fourth, separate intervention.
-- **What kind of statement is this?** Exact identity, result in a stated
-  limit, replica-symmetric ansatz, controlled approximation, or empirical
-  observation. The text's status boxes carry the label; the weekly notes carry
-  the same discipline.
-- **Where does the analogy stop?** An energy that controls a specified
-  dynamics in a specified state space does not thereby supply an energy for a
-  whole architecture. This is the spine of Weeks 6 and 11.
-- **What would distinguish a collective phenomenon from a plotting effect?**
-  A sequence of systems, a control parameter, an order parameter, and a
-  measured crossover width. Week 13 uses Cover's threshold from Week 3 as the
-  standard of comparison.
-
----
-
-## 9. Relation to the other courses and to the group's research
-
-**To [[courses/generalized-symmetries-course/syllabus|the generalized-symmetries course]]
-(`generalized-symmetries-course`).** The strongest technical overlap. That
-course opens with compact variables, transfer matrices and the
-character-expansion treatment of a rotor chain; this one opens with a transfer
-matrix on a two-letter alphabet and reads the correlation length off the
-subleading eigenvalue. The Ising connection is made explicit in Week 2 of this
-course, and a student who has taken either will recognize the machinery
-immediately.
-
-**To [[courses/2026-algebraic-qft-course/syllabus|the algebraic-QFT course]] (`2026-algebraic-qft-course`).** A
-conceptual rather than technical overlap, and worth stating carefully.
-Relative entropy appears in both — here as the Kullback–Leibler divergence
-between a source and a fitted model in Week 1, and as the exact decay of
-$D(q_t\Vert\pi)$ along an Ornstein–Uhlenbeck flow in Week 14; there as the
-Araki–Uhlmann relative entropy of states on a von Neumann algebra. These are
-the same quantity in different settings, classical and algebraic, and the
-course does not claim more than that.
-
-**To the group's research.** The inverse Potts problem of Week 12 is the
-machinery of direct-coupling analysis, which students with a background in
-statistical or biological physics recognize on sight, and the gauge freedom of
-its couplings is a reparametrization of exactly the kind that recurs
-throughout field theory. The replica calculation of Week 4 is the disordered-
-systems technique the group's older confinement work sits beside.
-
----
-
-## 10. Connection to the wiki
-
-The wiki is a self-contained conceptual route with small calculations and
-answered checkpoints. The [[nn-llm-resources|printable notes]] provide longer
-proofs, exercises and protocols. When the formats disagree, inspect the
-argument and record the correction; the format itself does not establish
-correctness.
-
-The teaching standard implements this
-relationship. [[nn-llm-conventions]] records notation and
-[[nn-llm-glossary]] supports lookup. Cross-course reading is optional and
-assumes the whole `physics-wiki` repository is open as the vault, as explained
-in [[nn-llm-resources]]. The master's project is a
-separate optional research direction.
-
----
-
-## 11. Risks and contingencies
-
-- **The laboratories are protocols, not implementations.** Sizing a trainable
-  decoder to the available equipment has not been done. The contingency is the
-  one the syllabus already names: supply a pretrained model so that hardware
-  limits do not block the physical analysis.
-- **The replica calculation is the schedule risk.** It occupies two weeks of
-  lecture and two guided sessions, and it is the most likely thing to overrun.
-  The reduced 44-hour variant of the course collapses it into a single guided
-  session and treats the solution space qualitatively.
-- **No classroom trial has been run.** The lecture route through the book has
-  not been timed. Nothing in these pages should be read as a tested schedule.
-- **A topics course on a moving subject dates quickly.** The architectural
-  proposals discussed in Week 9 were read at a particular date, which the
-  notes record. Empirical claims from elsewhere in the literature are not
-  transferred to them.
-
----
-
-## 12. Outcomes
-
-A student who finishes should be able to explain the construction and training
-of a decoder language model from its mathematical ingredients, without a
-computer-science prerequisite. They should be able to calculate a small
-prediction, identify what each architectural component contributes and use
-physical intuition with the assumptions that make it reliable.
-
-Critical reading and small research projects build on that understanding:
-state the model, the control parameter, the measured range or limiting regime,
-and the evidence supporting a conclusion.
-
-The final projects are intended to be small and real: a measurement on a
-trained model with a stated protocol, a calculation in a solvable model, or a
-careful negative result.
+## The notes
+
+[[nn-llm-preface|Preface and conventions]]: how to study the chapters, the notation, and how the notes are being written.
+
+**Part 1. From language to the Transformer**
+
+1. [[nn-llm-chapter-1-prediction-and-loss|First prediction, loss and correlations]]
+2. [[nn-llm-chapter-2-memory-and-attention|Learning, memory and the attention rule]]
+3. [[nn-llm-chapter-3-transformer-block|The Transformer block: representations, attention and normalization]]
+
+**Part 2. What a network keeps and how it learns**
+
+4. [[nn-llm-chapter-4-weights-and-circuits|Memory in the weights and computation in context]]
+5. [[nn-llm-chapter-5-training-and-generation|Training, generation and preferences]]
+6. [[nn-llm-chapter-6-capacity-and-replicas|Capacity, replicas and associative retrieval]]
+
+**Part 3. Field theory of networks and problems of physics**
+
+7. [[nn-llm-chapter-7-wide-networks|Wide networks: Gaussian limits, learning and generalization]]
+8. [[nn-llm-chapter-8-spins-and-free-energy|Inverse inference, variational free energy and collective observables]]
+9. [[nn-llm-chapter-9-diffusion|Diffusion and nonequilibrium thermodynamics]]
+
+[[nn-llm-references|References]] · [[nn-llm-glossary|Glossary]]
+
+Each chapter begins with a note that separates three levels: what is done at the board, further reading, and questions for the seminars. The worked examples and the board calculations show each idea in a system with a few numbers, and the checkpoints and exercises have their answers at the end of the chapter. Boxes with the title *Status* say how much we can trust a result.
+
+## The meetings
+
+The semester has 33 meetings of 100 minutes, two a week: 24 lectures, 7 meetings for problem sets and discussion, and 2 for seminars. In the lectures we do the main derivations at the board. In the discussion meetings the students go to the board, solve exercises of the notes and discuss the hypotheses behind each result. At the end of the semester each group presents a project, which can start from an article or from a calculation of their own. The rules of the evaluation are presented in the first class.
+
+| # | Meeting | Subject | Notes |
+|---|---|---|---|
+| 1 | Lecture 1 | A complete prediction | [[nn-llm-chapter-1-prediction-and-loss#sec-1-1\|1.1]], [[nn-llm-chapter-1-prediction-and-loss#sec-1-2\|1.2]] |
+| 2 | Lecture 2 | What does the past tell us? | [[nn-llm-chapter-1-prediction-and-loss#sec-1-3\|1.3]], [[nn-llm-chapter-1-prediction-and-loss#sec-1-4\|1.4]], [[nn-llm-chapter-1-prediction-and-loss#sec-1-6\|1.6]] |
+| 3 | Discussion 1 | The open chain and the ring | [[nn-llm-chapter-1-prediction-and-loss#sec-1-9\|1.9]] |
+| 4 | Lecture 3 | Learning and recalling | [[nn-llm-chapter-2-memory-and-attention#sec-2-1\|2.1]], [[nn-llm-chapter-2-memory-and-attention#sec-2-2\|2.2]] |
+| 5 | Lecture 4 | From memory to attention | [[nn-llm-chapter-2-memory-and-attention#sec-2-3\|2.3]] to [[nn-llm-chapter-2-memory-and-attention#sec-2-5\|2.5]] |
+| 6 | Discussion 2 | When does attention come from an energy? | [[nn-llm-chapter-2-memory-and-attention#sec-2-6\|2.6]] |
+| 7 | Lecture 5 | From labels to vectors | [[nn-llm-chapter-3-transformer-block#sec-3-1\|3.1]], [[nn-llm-chapter-3-transformer-block#sec-3-2\|3.2]] |
+| 8 | Lecture 6 | From the context to the prediction | [[nn-llm-chapter-3-transformer-block#sec-3-3\|3.3]], [[nn-llm-chapter-3-transformer-block#sec-3-4\|3.4]] |
+| 9 | Lecture 7 | Where to look and what to write | [[nn-llm-chapter-3-transformer-block#sec-3-5\|3.5]], [[nn-llm-chapter-3-transformer-block#sec-3-6\|3.6]] |
+| 10 | Lecture 8 | What does the next layer receive? | [[nn-llm-chapter-3-transformer-block#sec-3-7\|3.7]] |
+| 11 | Discussion 3 | A decoder by hand | [[nn-llm-chapter-3-transformer-block#sec-3-9\|3.9]] |
+| 12 | Lecture 9 | What stays in the weights? | [[nn-llm-chapter-4-weights-and-circuits#sec-4-1\|4.1]] to [[nn-llm-chapter-4-weights-and-circuits#sec-4-3\|4.3]] |
+| 13 | Lecture 10 | How do the layers cooperate? | [[nn-llm-chapter-4-weights-and-circuits#sec-4-4\|4.4]] |
+| 14 | Lecture 11 | How does the error reach the weights? | [[nn-llm-chapter-5-training-and-generation#sec-5-1\|5.1]] |
+| 15 | Lecture 12 | One step of training | [[nn-llm-chapter-5-training-and-generation#sec-5-2\|5.2]] |
+| 16 | Lecture 13 | How is a text generated? | [[nn-llm-chapter-5-training-and-generation#sec-5-3\|5.3]] to [[nn-llm-chapter-5-training-and-generation#sec-5-5\|5.5]] |
+| 17 | Lecture 14 | How are preferences included? | [[nn-llm-chapter-5-training-and-generation#sec-5-6\|5.6]] |
+| 18 | Discussion 4 | From the circuit to the training; groups for the final projects | [[nn-llm-chapter-4-weights-and-circuits#sec-4-6\|4.6]], [[nn-llm-chapter-5-training-and-generation#sec-5-8\|5.8]] |
+| 19 | Lecture 15 | How many constraints fit in the weights? | [[nn-llm-chapter-6-capacity-and-replicas#sec-6-1\|6.1]] to [[nn-llm-chapter-6-capacity-and-replicas#sec-6-3\|6.3]] |
+| 20 | Lecture 16 | How does the margin change the capacity? | [[nn-llm-chapter-6-capacity-and-replicas#sec-6-3\|6.3]] |
+| 21 | Lecture 17 | Which patterns survive the interference? | [[nn-llm-chapter-6-capacity-and-replicas#sec-6-4\|6.4]] |
+| 22 | Lecture 18 | What does it mean to recover a pattern? | [[nn-llm-chapter-6-capacity-and-replicas#sec-6-5\|6.5]], [[nn-llm-chapter-6-capacity-and-replicas#sec-6-6\|6.6]] |
+| 23 | Discussion 5 | Two thresholds | [[nn-llm-chapter-6-capacity-and-replicas#sec-6-7\|6.7]] |
+| 24 | Lecture 19 | When is the network Gaussian? | [[nn-llm-chapter-7-wide-networks#sec-7-1\|7.1]] |
+| 25 | Lecture 20 | What is the large *N* of attention? | [[nn-llm-chapter-7-wide-networks#sec-7-2\|7.2]] |
+| 26 | Lecture 21 | How does the learned function evolve? | [[nn-llm-chapter-7-wide-networks#sec-7-3\|7.3]] |
+| 27 | Lecture 22 | Why can the error grow near interpolation? | [[nn-llm-chapter-7-wide-networks#sec-7-4\|7.4]] |
+| 28 | Discussion 6 | Fluctuations and noise | [[nn-llm-chapter-7-wide-networks#sec-7-5\|7.5]] |
+| 29 | Lecture 23 | From the data to the couplings | [[nn-llm-chapter-8-spins-and-free-energy#sec-8-1\|8.1]] |
+| 30 | Lecture 24 | From the Hamiltonian to the distribution | [[nn-llm-chapter-8-spins-and-free-energy#sec-8-2\|8.2]], [[nn-llm-chapter-8-spins-and-free-energy#sec-8-3\|8.3]] |
+| 31 | Discussion 7 | A head that writes the ring | [[nn-llm-chapter-8-spins-and-free-energy#sec-8-3-2\|8.3.2]] |
+| 32–33 | Seminars | Final projects | [[nn-llm-chapter-8-spins-and-free-energy#sec-8-4\|8.4]] to [[nn-llm-chapter-8-spins-and-free-energy#sec-8-7\|8.7]], [[nn-llm-chapter-9-diffusion\|9]] |
+
+## Relation to the other courses
+
+The [[courses/generalized-symmetries-course/syllabus|course on generalized symmetries]] also begins with a transfer matrix, for a chain of rotors, where this one begins with a chain of two letters. Relative entropy appears in Chapter 1 as the part of the loss that training can reduce, and in the [[courses/2026-algebraic-qft-course/syllabus|course on algebraic quantum field theory]] as the [[araki-uhlmann-relative-entropy|Araki–Uhlmann relative entropy]] of two states on an algebra of observables. It is the same quantity in a classical and in an algebraic setting.
