@@ -8,8 +8,10 @@ areas:
   - gauge-gravity-duality
 priority: high
 originated: 2026-05-26
-modified: 2026-10-15
+modified: 2026-12-22
 ---
+
+> **⚠ Correction (2026-12-22).** Earlier versions of this page took the rate $\log d/S_{\text{cap}}$ to be optimal, first as a hypothesis and then as a conjectured lower bound. **That is false.** Yian Wang found the error and sent a counterexample, and the optimal infidelity in the finite model falls as $(\log d/S_{\text{cap}})^2$. The achievability theorem remains valid. See [[embezzlement-capacity-lower-bound]].
 
 ## Statement
 
@@ -20,11 +22,11 @@ Maldacena established that the [[thermofield-double-state|thermofield double (TF
 3. **Q3 (Cost).** At strict large $N$ the boundary algebra is [[type-iii-von-neumann-algebras|Type III₁]] and every normal state embezzles, with an error that can be made arbitrarily small at no cost any entanglement monotone registers. At $\mathcal{O}(1/N^2) \sim \mathcal{O}(G_N)$ corrections the [[crossed-product-construction|crossed product]] turns it into a Type II∞ algebra, which is semifinite and hosts no embezzling state at all. What is the optimal embezzlement error rate as a function of $G_N$, and what is its geometric meaning?
 4. **Q4 (Bell × embezzlement).** Maximal Bell-CHSH violation across the TFD has a clean bulk picture (the wormhole). Both Bell saturation and universal embezzlement arise from the same Type III₁ structure. Is there a parallel bulk picture for maximal embezzlement, and how does it differ geometrically from the Bell case?
 
-The hypothesis being tested, in its corrected metric-aware form (see §Audit corrections below):
+The hypothesis originally tested, in its metric-aware form (see §Audit corrections below), was the linear law
 
 $$\delta_d^*(S_{\text{cap}}) \;\asymp\; \frac{\log d}{S_{\text{cap}}}, \qquad \kappa_d^*(S_{\text{cap}}) \;\asymp\; \sqrt{\frac{\log d}{S_{\text{cap}}}},$$
 
-where $\delta_d = 1-F_d$ is the infidelity, $\kappa_d = \sqrt{1-F_d}$ is the Hilbert-space vector / trace-distance error, and $S_{\text{cap}}$ is the logarithmic reservoir capacity of the catalyst — identified in semiclassical holographic code subspaces with the generalized entropy $S_{\text{gen}} = \langle\widehat{\text{Area}}\rangle/(4G_N) + S_{\text{bulk}}$.
+where $\delta_d = 1-F_d$ is the infidelity, $\kappa_d = \sqrt{1-F_d}$ is the Hilbert-space vector / trace-distance error, and $S_{\text{cap}}$ is the logarithmic reservoir capacity of the catalyst — identified in semiclassical holographic code subspaces with the generalized entropy $S_{\text{gen}} = \langle\widehat{\text{Area}}\rangle/(4G_N) + S_{\text{bulk}}$. This law holds for a flat catalyst profile. For the optimal one the finite model gives $\delta_d^* \simeq \pi^2(\log d/S_{\text{cap}})^2$ ([[embezzlement-capacity-lower-bound]]).
 
 ## Why It Matters
 
@@ -48,7 +50,7 @@ This page is the meta-document for the project. A full manuscript now exists.
 - **Working title:** *Generalized Entropy as the Capacity for Holographic Entanglement Embezzlement* (M. S. Guimarães, sole author; CNPq).
 - **Canonical draft (LaTeX, v7):** `/Users/marcelo/Documents/GPT Codex/Projects/holographic-embezzlement/2026-05-26-crossed-product-embezzlement-cost-standalone-v7.tex` (compiles clean, ~14 pp; target venue JHEP). Earlier versions v3–v6 and an audit note live in the same folder.
 - **What is settled:** Q1 (no unique dual geometry — the catalyst is a broad area/modular-clock wavepacket dressing an ordinary entanglement wedge, not a new spacetime) and Q2 (the protocol is a clock-sector translation, realized near a horizon/RT surface by soft modes) are answered in the paper. Q3 has a **conditional achievability theorem**: in a finite sector of the crossed product of logarithmic trace volume $\mathcal C$ with a left–right mirror realization, a $d$-dimensional maximally entangled target is extracted with $1-F_d \le C_d \log d/\mathcal C$; under $\mathcal C \simeq S_{\text{gen}}$ in a semiclassical code subspace this gives $1-F_d \lesssim \log d/S_{\text{gen}} \sim 4G_N\log d/\langle\widehat{\text{Area}}\rangle$.
-- **The one substantive gap (the live working question):** the **matching lower bound** is conjectural. As stands the paper proves a *bound* ("$S_{\text{gen}}$ suffices"), not a *capacity* ("$S_{\text{gen}}$ is necessary"). The title promises the latter. See [[embezzlement-capacity-lower-bound]] for the conjecture and the proof strategy. A second, smaller gap is deriving the mirror-window hypothesis (Assumption (c)) from bulk modular flow in an explicit example (TFD or CHM ball) rather than assuming it.
+- **The lower bound (corrected 2026-12-22):** the linear lower bound conjectured to match the theorem is false, and the optimal infidelity in the finite model is quadratic in $\log d/\mathcal C$ ([[embezzlement-capacity-lower-bound]]). The paper proves that $S_{\text{gen}}$ suffices, at a rate that is not optimal. The live question is whether a semiclassical sector restricts the admissible profiles. A second gap is deriving the mirror-window hypothesis (Assumption (c)) from bulk modular flow in an explicit example (TFD or CHM ball) rather than assuming it.
 - **Single error measure:** the manuscript states all bounds as infidelity $1-F$; the vector/trace distance is the square root and is not tracked separately.
 
 The remainder of this page records the original brainstorm, the literature scan, and the audit corrections that shaped the manuscript.
@@ -158,7 +160,7 @@ A 2026-05-26 audit (`/Users/marcelo/Documents/Antigravity/.../2026-05-26-correct
 
 A focused check confirms the gap is genuine.
 
-- **Finite-dim (Type I):** vDH 2002 ($\epsilon \sim \log d/\log n$); Leung–Wang 2014; *Complete Characterization of Entanglement Embezzlement* (Quantum 2024). All finite-dim, nothing about gravity.
+- **Finite-dim (Type I):** vDH 2002 ($\epsilon \sim \log d/\log n$); Leung–Toner–Watrous 2008 (quadratic rate for a fixed target, with sine weights due to Harrow and Shor); Leung–Wang 2014; *Complete Characterization of Entanglement Embezzlement* (Quantum 2024). All finite-dim, nothing about gravity.
 - **Type III₁:** van Luijk et al. 2024 — universal embezzlement, arbitrarily accurate.
 - **Type II case — qualitatively dismissed, quantitatively open.** Van Luijk et al. state $\kappa_{\min}(\mathcal{M}) = \kappa_{\max}(\mathcal{M}) = 2$ for semifinite factors (worst possible value of their universal embezzlement quality parameter) and do not refine. They mention "in the presence of gravity, local observable algebras may be of type II" only in passing.
 - **Crossed-product / Witten-CPW side:** computes entropy, not embezzlement.
@@ -248,7 +250,9 @@ a Bekenstein-style **operational capacity** statement: extracting a $d$-dimensio
 
 The theorem constructs a *family* of finite-capacity states. For each finite $S_{\text{cap}}$, the state is not a universal embezzler for all $d$ and all accuracies. The van Luijk et al. theorem rules out a *single* universal embezzling state on a semifinite factor; it does not rule out a family whose performance improves as the trace window approaches the Type III₁ limit.
 
-### Conjectural lower bound (the real research challenge)
+### The lower bound originally conjectured (false)
+
+> **⚠ Correction (2026-12-22).** The conjecture below is false, and step 3 of the strategy is where it fails: a catalyst with a sine profile, which vanishes at the ends of the window, loses only $\pi^2(\log d/S_{\text{cap}})^2$. The text is kept as a record. See [[embezzlement-capacity-lower-bound]].
 
 **Conjecture (Holographic embezzlement cost).** *In a semiclassical crossed-product code subspace of capacity $S_{\text{cap}}$, any protocol extracting a worst-case $d$-dimensional maximally entangled target while returning the catalyst with fidelity $F_d$ obeys*
 
@@ -275,15 +279,15 @@ This is the spirit of finite-dimensional universality results (Leung–Wang 2014
 | Pinsker / data processing | Petz; Hiai | — |
 | One-shot / smooth max entropy bounds | Renner; Tomamichel | **Application to Type II trace windows (Part B, conjectural)** |
 | Holographic dictionary | JLMS; FLM; CPW | **Code-subspace identification $S_{\text{cap}} \simeq S_{\text{gen}}$ (Part C)** |
-| Embezzlement-in-Type-II rate | Not in literature | **The whole conjecture** |
+| Embezzlement-in-Type-II rate | Quadratic optimum in the finite model | **Which profiles a semiclassical sector admits** |
 
-The achievability theorem is **proved**. The lower bound and the precise holographic dictionary identification are the open research challenges.
+The achievability theorem is **proved**. The linear lower bound is false. The admissible profiles and the precise holographic dictionary identification are the open research challenges.
 
 ### Honest hedges
 
 1. **Holographic dictionary $S_{\text{cap}} \simeq S_{\text{gen}}$.** Working identification, not a theorem. Needs to be derived in a specified code subspace; the bare vN entropy of every normal state on the Type II algebra is not automatically the operational capacity.
 2. **Bekenstein-style reading.** Operational, not classical-shockwave. The Bell-pair extraction consumes a fraction of the reservoir, not a literal $4 G_N \log d$ horizon area fluctuation, unless backreaction is computed separately.
-3. **Lower bound is conjectural.** Marked clearly as such until the one-shot entropy argument is actually written.
+3. **The achievability rate is not optimal.** The linear lower bound conjectured here is false ([[embezzlement-capacity-lower-bound]]).
 
 ## Q4: Bell × embezzlement (preview, distinctive angle)
 
@@ -304,7 +308,7 @@ This is naturally the follow-up paper after Q3, exploiting the group's distincti
 The achievability theorem is now essentially proved. The remaining work, in order:
 
 1. **Hand the achievability theorem to one of the PhD students now.** The Section-5-style write-up in the .tex draft is a clean publishable lemma even before the lower bound is settled. ~1 month to verify and polish.
-2. **Lower bound proof** — the main research challenge. Smooth max entropy / one-shot machinery for trace windows. ~2–3 months of focused work.
+2. **Admissible profiles** — the main research challenge, in place of the linear lower bound, which is false. Which catalyst profiles does a semiclassical sector contain? See [[embezzlement-capacity-lower-bound]].
 3. **Holographic dictionary** — derive $S_{\text{cap}} \simeq S_{\text{gen}}$ explicitly in TFD and CHM ball code subspaces. Apply Witten/CPW/Soni technology.
 4. **Explicit TFD example** — implement clock translation as near-horizon modular boost; verify that the protocol's bulk image is a soft-mode operation on Alice's side of the bifurcation surface (reconciles with Q2).
 5. **Gaussian no-go diagnostic** — formulate the precise statement that pure Weyl/coherent constructions cannot embezzle universally, identifying which non-Gaussian ingredient evades it.
@@ -320,7 +324,7 @@ The achievability theorem is now essentially proved. The remaining work, in orde
 
 **Risk-mitigation:**
 1. The achievability theorem is essentially done — write it up cleanly as Part 1 of the paper now.
-2. The lower bound is the natural Part 2; can be developed in parallel.
+2. The linear lower bound planned as Part 2 is false. The question of the admissible profiles takes its place.
 3. Move on Q4 (Bell × embezzlement) after Q3 is on arXiv; that's the group's distinctive follow-up.
 
 ## Annotated bibliography

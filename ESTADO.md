@@ -2,7 +2,7 @@
 titulo: wiki
 area: conhecimento
 fase: em uso
-revisado_em: 2026-12-17
+revisado_em: 2026-12-22
 ---
 
 ## Notas
@@ -14,10 +14,12 @@ Em 2026-10-14 a página do mecanismo de Julia–Toulouse, que descrevia o mecani
 
 Em 2026-10-15 saíram do site os nomes dos pesquisadores juniores e entrou o enunciado certo do embezzlement, os dois achados que a revisão de 14/10 tinha deixado abertos. Pela decisão do pesquisador as páginas públicas dão o papel e não a pessoa ("two PhD students", "a postdoc"), sem financiador nem vigência de bolsa, e ex-alunos com tese defendida mantêm o nome; o vazamento vinha da prosa escrita à mão e dos links culled, e o pior caso era `entities/uerj.md`. Em dez páginas, a afirmação de que o embezzlement em tipo III₁ é exato e grátis deu lugar ao teorema de van Luijk, Stottmeister, Werner e Wilming — embezzlers universais com precisão arbitrária, erro ótimo igual a zero como ínfimo, e nada em álgebras semifinitas. Vinte e duas páginas sincronizadas do vault a377422; a construção local não acusou erro novo e a checagem de privacidade em content/ e public/ não acha mais nenhum dos três nomes nem detalhe de bolsa de junior.
 
-Ainda em 2026-10-15 entrou a terceira passagem da revisão: 22 páginas de conceito de abril corrigidas, a duplicada do thermofield double absorvida pela outra, e a página `bf-theory` criada, que seis páginas citavam sem existir. Os consertos maiores são de Gribov–Zwanziger e RGZ, do programa de Bell e das álgebras. A construção local ficou **sem nenhum aviso**: o único que havia, um § dentro de `\text{}` na Semana 13 do curso de AQFT, foi corrigido. A checagem de privacidade segue limpa, e os links com pipe escapado não quebram no site.
+Ainda em 2026-10-15 entrou a terceira passagem da revisão: 22 páginas de conceito de abril corrigidas, a duplicada do thermofield double absorvida pela outra, e a página `bf-theory` criada, que seis páginas citavam sem existir. Os consertos maiores são de Gribov–Zwanziger e RGZ, do programa de Bell e das álgebras. A construção local ficou sem nenhum aviso, e a checagem de privacidade segue limpa.
 
 Em 2026-12-02 entrou, do vault 6651ee5, a ingestão do livro *Spectral Frontiers*, de Connes e Khalkhali (arXiv:2612.00194): dez páginas novas (o livro, Connes, cinco conceitos, duas perguntas e uma conexão) e dez atualizadas, entre elas as correções do produto cruzado e da definição de S(M). A construção local não acusou aviso nem erro de fórmula, e a checagem de privacidade em content/ e public/ segue limpa.
 
 Em 2026-12-03 entrou, do vault c801ed7, a conferência do argumento de Tsirelson: o resultado já estava provado (van Luijk, Schwonnek, Stottmeister e Werner, CMP 2024), e nove páginas passaram a citá-lo. A construção local e a checagem de privacidade seguem limpas.
 
 Em 2026-12-17 entrou, do vault bd43ad9, o curso de redes neurais refeito a partir das notas de aula em LaTeX: prefácio, nove capítulos com os números do PDF, referências, figuras, programa e glossário. As quinze notas semanais antigas saíram, e os endereços delas redirecionam para os capítulos. A construção local ficou sem erro de fórmula, e a checagem de privacidade, limpa.
+
+Em 2026-12-22 entrou, do vault c69688d, a correção da taxa ótima do embezzlement holográfico: a cota inferior linear, conjecturada em junho, é falsa, e dez páginas foram corrigidas. A da pergunta traz a nota de correção e o agradecimento a Yian Wang, que achou o erro. A construção local ficou sem aviso nem erro de fórmula, e a checagem de privacidade, limpa.

@@ -13,7 +13,7 @@ Problem 2.8 of [[2026-goto-rethinking-qi-gravity-fields|Goto et al.]]: what is t
 
 ## Why It Matters
 
-This is the holographic capstone of Theme 1 and the natural home of the group's most gravitational project: the [[embezzlement-capacity-project|generalized-entropy-as-capacity]] result is a *concrete fragment* of a holographic resource theory — a bulk-geometric monotone ([[quantum-extremal-surfaces|generalized entropy]]) governing an operational rate (holographic [[entanglement-embezzlement|embezzlement]]).
+This is the holographic capstone of Theme 1 and the natural home of the group's most gravitational project: the [[embezzlement-capacity-project|generalized-entropy-as-capacity]] program aims at a *concrete fragment* of a holographic resource theory — a bulk-geometric monotone ([[quantum-extremal-surfaces|generalized entropy]]) governing an operational rate (holographic [[entanglement-embezzlement|embezzlement]]).
 
 ## What We Know
 
@@ -23,7 +23,7 @@ This is the holographic capstone of Theme 1 and the natural home of the group's 
 
 ## Possible Approaches
 
-- Promote the embezzlement-capacity theorem to a monotone statement in a holographic resource theory.
+- Promote the embezzlement bound to a monotone statement in a holographic resource theory. Its linear rate is not optimal ([[embezzlement-capacity-lower-bound]]).
 - Identify the bulk operation dual to a boundary free operation (e.g. area-preserving / RT-preserving maps).
 
 ## Related Questions

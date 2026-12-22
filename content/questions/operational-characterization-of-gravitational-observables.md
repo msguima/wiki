@@ -13,7 +13,7 @@ Problem 2.1 of [[2026-goto-rethinking-qi-gravity-fields|Goto et al.]]: *can we c
 
 ## Why It Matters
 
-This is the umbrella problem of Theme 1 and the general form of a claim the group is already trying to prove in one case: that a geometric bulk quantity has an *operational* meaning. The [[embezzlement-capacity-project|generalized-entropy-as-capacity]] result is precisely an instance — [[quantum-extremal-surfaces|generalized entropy]] characterized as the capacity for holographic [[entanglement-embezzlement|embezzlement]] — so progress here is progress on the group's most holographic project.
+This is the umbrella problem of Theme 1 and the general form of a claim the group is already trying to prove in one case: that a geometric bulk quantity has an *operational* meaning. The [[embezzlement-capacity-project|generalized-entropy-as-capacity]] program aims at precisely such an instance — [[quantum-extremal-surfaces|generalized entropy]] characterized as the capacity for holographic [[entanglement-embezzlement|embezzlement]], still open after the linear lower bound was found to be false ([[embezzlement-capacity-lower-bound]]) — so progress here is progress on the group's most holographic project.
 
 ## What We Know
 

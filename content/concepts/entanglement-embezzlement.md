@@ -3,14 +3,14 @@ title: Entanglement Embezzlement
 type: concept
 areas: [bell-inequalities-qft, relative-entropy-qft]
 aliases: [embezzlement, quantum embezzlement, universal embezzler, embezzling state]
-modified: 2026-10-15
+modified: 2026-12-22
 ---
 
 ## Definition
 
 **Entanglement embezzlement** refers to the extraction of entanglement from a resource state while leaving that state almost unchanged. Concretely: given a resource state shared between Alice and Bob, embezzlement is a protocol by which they produce a target entangled state $|\psi\rangle_{A'B'}$ by local operations alone, with no communication, and return the resource in a state that differs from the original by arbitrarily little. The figure of merit is the **embezzlement error**, the worst case over target states of a fixed dimension, and a state is called **embezzling** when that error can be made arbitrarily small.
 
-**van Dam and Hayden (2003)** showed that in finite dimensions there are families of "universal embezzling states" from which any target state can be extracted with an error that goes to zero as the dimension of the resource grows. No finite member of the family does the job exactly.
+**van Dam and Hayden (2003)** showed that in finite dimensions there are families of "universal embezzling states" from which any target state can be extracted with an error that goes to zero as the dimension of the resource grows. No finite member of the family does the job exactly. Their infidelity falls as the inverse of the logarithm of the Schmidt rank. When the target is fixed in advance a better catalyst exists, whose infidelity falls as the inverse square of this logarithm (Leung, Toner and Watrous 2008), and this power is optimal; see [[embezzlement-capacity-lower-bound]].
 
 In **quantum field theory** the local algebras are [[type-iii-von-neumann-algebras|type III₁ factors]], and van Luijk, Stottmeister, Werner and Wilming (2024) proved that such factors are **universal embezzlers**: *every* normal state on a type III₁ factor is an embezzling state, the vacuum included. The precise statement is that the optimal worst-case error is zero as an **infimum** — for every $\varepsilon>0$ and every finite-dimensional target there is a protocol reaching it within $\varepsilon$ while disturbing the resource by less than $\varepsilon$ — and no single finite protocol attains it. Embezzlement in QFT is therefore arbitrarily accurate rather than exact, and the quantifier is where the physics sits.
 
@@ -44,7 +44,9 @@ Two PhD students in the group are working on this topic.
 
 - van Luijk, Stottmeister, Werner, Wilming, *Relativistic quantum fields are universal entanglement embezzlers* [arXiv:2401.07292], and *Embezzlement of entanglement, quantum fields, and the classification of von Neumann algebras* [arXiv:2401.07299] — the theorem and its operator-algebraic setting.
 - van Dam, Hayden, *Universal entanglement transformations without communication*, Phys. Rev. A 67 (2003) 060302 — the finite-dimensional families.
-- Leung, Wang, *Characteristics of universal embezzling families*, Phys. Rev. A 90 (2014) 042331 — optimality in finite dimensions.
+- Leung, Wang, *Characteristics of universal embezzling families*, Phys. Rev. A 90 (2014) 042331 — conditions for universal families, and families inequivalent to that of van Dam and Hayden.
+- Leung, Toner, Watrous, *Coherent state exchange in multi-prover quantum interactive proof systems*, Chicago J. Theor. Comput. Sci. 2013, 11 [arXiv:0804.4118] — the quadratic rate for a fixed target.
+- Wang, *Shared Entanglement in Quantum Networks: Communication, Secrecy, Conversion, and Borrowing*, preprint (2026) [doi:10.5281/zenodo.25471464] — the optimal constant $\pi^2$ and a universal family that reaches it (Theorems 120–122).
 - Derived in the AQFT course: [[week-12-type-III1-classification-of-qft-algebras]] §4.6, which states the quantifiers, and [[week-09-reeh-schlieder-and-local-algebras]].
 
 See [[bell-inequalities-qft]] for the group's paper list; explicit embezzlement papers are in preparation.
