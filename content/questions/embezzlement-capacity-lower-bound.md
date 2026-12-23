@@ -8,7 +8,7 @@ areas:
   - gauge-gravity-duality
 priority: high
 originated: 2026-06-05
-modified: 2026-12-22
+modified: 2026-12-23
 ---
 
 > **⚠ Correction (2026-12-22).** Earlier versions of this page conjectured that the infidelity cannot fall below order $\log d/\mathcal C$, and sketched a proof. **That was wrong.** Step 2 of the sketch took for granted that the probability in the region left unmatched by the translation is at least of the order of its relative width. Yian Wang found the error and sent a counterexample, a sine profile on the same window and with no tails, whose infidelity is of order $(\log d/\mathcal C)^2$. The page has been rewritten accordingly.
@@ -30,7 +30,7 @@ Two questions remain open, and both are about gravity: whether a semiclassical s
 ## Why It Matters
 
 - The upper bound says that $\mathcal C$ (hence, under $\mathcal C \simeq S_{\text{gen}}$, the generalized entropy) **suffices** to embezzle at a given accuracy. Only a lower bound says how much is **necessary**. With the quadratic law an infidelity $\varepsilon$ requires $\mathcal C \simeq \pi\log d/\sqrt{\varepsilon}$, while the flat profile needs $\mathcal C$ of order $\log d/\varepsilon$.
-- The generalized entropy may still play the role of a capacity, with a quadratic dependence on $\log d/S_{\text{gen}}$. This would be an **operational characterization of $S_{\text{gen}}$**, a meaning distinct from RT/FLM (entanglement entropy), Wall (the GSL), and CLPW/CPW (entropy of the dressed algebra). None of those tie $S_{\text{gen}}$ to the *rate of a task*. Whether it holds depends on the two open questions above.
+- The generalized entropy may still play the role of a capacity, with a quadratic dependence on $\log d/S_{\text{gen}}$. This would be an **operational characterization of $S_{\text{gen}}$**, a meaning distinct from RT/FLM (entanglement entropy), Wall (the GSL), and CLPW/CPW (entropy of the dressed algebra). None of those tie $S_{\text{gen}}$ to the *rate of a task*. Whether it holds depends on the two open questions above. In particular, the quadratic dependence requires a profile spread over the whole window of width $S_{\text{gen}}$, and the profile of a semiclassical state may be much narrower than that.
 
 ## What We Know
 
