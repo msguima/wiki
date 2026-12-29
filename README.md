@@ -65,7 +65,8 @@ with one export:
   `quartz.config.ts` it has to come after `Plugin.Latex`.
 - `quartz/styles/custom.scss` breaks the line only where the formula does not
   fit, and puts the number beside it if there is room and below if not. The same
-  file has the rules for wide tables.
+  file has the rules for wide tables, and those that keep the target of a link
+  visible, below the bar that stays at the top of a phone.
 - `quartz/components/scripts/fitmath.inline.ts` reduces a formula that is still
   too wide, such as an `aligned` block, down to 65% of its size. Below this it
   scrolls. Two or three short displays are better on a phone than one `aligned`

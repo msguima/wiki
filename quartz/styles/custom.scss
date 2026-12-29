@@ -142,3 +142,18 @@
     display: none;
   }
 }
+
+// on a phone the bar with the title stays at the top of the screen and covers
+// 100 pixels, more than the 4rem that Quartz reserves for it, and a link to an
+// equation, a figure or a section stopped with its target under the bar
+@media all and (max-width: 800px) {
+  html {
+    scroll-padding-top: 9rem;
+  }
+}
+
+// the empty anchor before an image goes above it; in the same line it would be
+// at the lower edge, and a link to a figure would show only the caption
+p > span[id]:empty:has(+ img) {
+  display: block;
+}
