@@ -5,7 +5,7 @@ course: nn-llm-syllabus
 aliases:
   - courses/neural-networks-llms-course/notes/week-03-perceptron-and-cover
   - courses/neural-networks-llms-course/notes/week-04-gardner-capacity
-modified: 2026-12-17
+modified: 2026-12-29
 ---
 
 [[nn-llm-chapter-5-training-and-generation|← Chapter 5]] · [[nn-llm-syllabus|Course]] · [PDF](https://msguima.github.io/cursos/redes-neurais-llms/notas/neural-networks-language-models-2027.pdf) · [[nn-llm-chapter-7-wide-networks|Chapter 7 →]]
@@ -17,8 +17,8 @@ modified: 2026-12-17
 > [!note] Study tracks for Lectures 15 to 18
 >
 > *At the board:* Lecture 15 covers sections [[nn-llm-chapter-6-capacity-and-replicas#sec-6-1|6.1]] and [[nn-llm-chapter-6-capacity-and-replicas#sec-6-2|6.2]] and the beginning of section [[nn-llm-chapter-6-capacity-and-replicas#sec-6-3|6.3]], up to the mean of the logarithm of the volume. Lecture 16 covers the rest of Gardner’s calculation, from the overlaps between replicas to the capacity. Lecture 17 covers section [[nn-llm-chapter-6-capacity-and-replicas#sec-6-4|6.4]], with the interference between patterns and the response of the network. Lecture 18 covers section [[nn-llm-chapter-6-capacity-and-replicas#sec-6-5|6.5]], on what it means to recover a pattern, and the memories of section [[nn-llm-chapter-6-capacity-and-replicas#sec-6-6|6.6]].\
-> *Further reading:* the recovery of a corrupted pattern as a problem of communication, at the end of section [[nn-llm-chapter-6-capacity-and-replicas#sec-6-6|6.6]].\
-> *Three thresholds:* the ratio $\alpha=P/N$ appears in three problems with different meanings. In this chapter $\alpha_c=2$ is the limit for the classification of random labels, and $\alpha_c^{\rm RS}\simeq0.138$ is the end of the retrieval branch of the Hopfield model. In chapter [[nn-llm-chapter-7-wide-networks|7]], $\alpha=1$ is the interpolation threshold of a linear regression.
+> *Further reading:* the example of section [[nn-llm-chapter-6-capacity-and-replicas#sec-6-3|6.3]] in which a small load is treated with replicas and without them, and the recovery of a corrupted pattern as a problem of communication, at the end of section [[nn-llm-chapter-6-capacity-and-replicas#sec-6-6|6.6]].\
+> *Three thresholds:* the ratio $\alpha=P/N$ appears in three problems with different meanings. In this chapter $\alpha_c=2$ is the limit for the classification of random labels, and $\alpha_c^{\rm RS}\simeq0.138$ is the end of the retrieval branch of the Hopfield model. In chapter [[nn-llm-chapter-7-wide-networks|7]], $\alpha=1$ is the interpolation threshold of a linear regression, above which the model can no longer pass exactly through all the data.
 
 > [!abstract] What you should be able to do
 >
@@ -97,7 +97,11 @@ $$
 C(P,N)=2\sum_{k=0}^{N-1}\binom{P-1}{k}. \tag{6.4}
 $$
 
-The argument requires the inputs to be in *general position*, that is, that any $N$ of them are linearly independent, which happens with probability one for our Gaussian inputs. For $N=2$ the result is $2P$, the number of arcs into which $P$ lines divide a circle. For $P\leq N$ the sum gives $2^P$, and all the classifications are possible.
+In fact, in the sum $C(P,N)+C(P,N-1)$ the binomials can be grouped in pairs $\binom{P-1}k+\binom{P-1}{k-1}=\binom Pk$, and the result is $C(P+1,N)$. The argument requires the inputs to be in *general position*, that is, that any $N$ of them are linearly independent, which happens with probability one for our Gaussian inputs. For $N=2$ the result is $2P$, the number of arcs into which $P$ lines divide a circle, as in figure [[nn-llm-chapter-6-capacity-and-replicas#fig-6-1|6.1]]. For $P\leq N$ the sum gives $2^P$, and all the classifications are possible.
+
+<span id="fig-6-1"></span>![[nn-llm-fig-6-1.svg|Figure 6.1]]
+
+**Figure 6.1.** The circle of the weights for $N=2$, with the three inputs $\bm\eta^1=(1,0)$, $\bm\eta^2=(0,1)$ and $\bm\eta^3=(1,-1)$ of the example of section [[nn-llm-chapter-6-capacity-and-replicas#sec-6-1|6.1]]. The first two divide the circle into four arcs. The line of the third, dashed, is divided by the others into two halves, and each half cuts one arc, so that $C(3,2)=C(2,2)+C(2,1)=4+2$. The classifications $(+,-,-)$ and $(-,+,+)$ do not have an arc. The shaded region satisfies the three conditions without margin. With the margin $\kappa=\frac12$ the first two inputs leave only the thick arc, between $30^\circ$ and $60^\circ$, and the third requires an angle smaller than $24.3^\circ$, so that nothing is left.
 
 If the labels are random, the probability that the classification can be realized is $C(P,N)/2^P$. By equation [[nn-llm-chapter-6-capacity-and-replicas#eq-6-4|(6.4)]] this is also the probability of obtaining at most $N-1$ heads when we toss a coin $P-1$ times, and from this we know how it behaves. The mean number of heads is $(P-1)/2$, with standard deviation $\frac12\sqrt{P-1}$. For $P=2N$ the number of tosses is $2N-1$, and by symmetry <span id="eq-6-5"></span>
 
@@ -112,11 +116,11 @@ $$
 \begin{cases}1,&\alpha<2,\\0,&\alpha>2,\end{cases}
 $$
 
-and the width of the transition decreases as $N^{-1/2}$, as we see in figure [[nn-llm-chapter-6-capacity-and-replicas#fig-6-1|6.1]]. The curves for different sizes cross at the same point, just as some quantities of the Ising model cross at the critical temperature.
+and the width of the transition decreases as $N^{-1/2}$, as we see in figure [[nn-llm-chapter-6-capacity-and-replicas#fig-6-2|6.2]]. The curves for different sizes cross at the same point, just as some quantities of the Ising model cross at the critical temperature.
 
-<span id="fig-6-1"></span>![[nn-llm-fig-6-1.svg|Figure 6.1]]
+<span id="fig-6-2"></span>![[nn-llm-fig-6-2.svg|Figure 6.2]]
 
-**Figure 6.1.** Probability that a random classification of $P$ inputs can be realized by a perceptron with $N$ weights, from equation [[nn-llm-chapter-6-capacity-and-replicas#eq-6-4|(6.4)]]. All the curves have the value $1/2$ at $\alpha=2$.
+**Figure 6.2.** Probability that a random classification of $P$ inputs can be realized by a perceptron with $N$ weights, from equation [[nn-llm-chapter-6-capacity-and-replicas#eq-6-4|(6.4)]]. All the curves have the value $1/2$ at $\alpha=2$.
 
 > [!info] Status: exact
 >
@@ -130,7 +134,7 @@ and the width of the transition decreases as $N^{-1/2}$, as we see in figure [[n
 
 ## 6.3 Gardner’s calculation
 
-When we require a margin, counting regions is no longer enough, because the answer depends on how large they are. We then go back to the volume $V(\kappa)$.
+When we require a margin, counting regions is no longer enough, because the answer depends on how large they are. In figure [[nn-llm-chapter-6-capacity-and-replicas#fig-6-1|6.1]], for instance, the region $(+,+,+)$ exists, but it is too small to contain a solution with $\kappa=\frac12$. We then go back to the volume $V(\kappa)$.
 
 <span id="sec-6-3-1"></span>
 
@@ -174,6 +178,17 @@ $$
 
 The advantage is that, when $n$ is a positive integer, $W^n$ is the product of $n$ copies of the same system with the same disorder, and its mean is something that we know how to calculate. These copies are called *replicas*. The method is to find the result for $n=1,2,3,\ldots$, to write it as a function of $n$, and to use this function close to $n=0$. There is no guarantee that the continuation is unique, and the result has to be verified in some other way.
 
+> [!example] Worked example: A volume that is a product of random factors
+>
+> Suppose that each new input leaves $\frac14$ or $\frac34$ of the volume that was there, with equal probabilities. Then, for any positive integer $n$,
+>
+> $$
+> \overline{V^n}
+>  =\left[\tfrac12\left(\tfrac14\right)^n+\tfrac12\left(\tfrac34\right)^n\right]^P .
+> $$
+>
+> For $n=1$ this is $2^{-P}$, as in the perceptron without margin. The formula makes sense for any $n$, and its derivative at $n=0$ is $\frac P2\log\frac3{16}\simeq-0.837P$, which is also what we find if we take directly the mean of $\log V$. The typical volume is then $\mathrm{e}^{-0.837P}$, and the mean volume, $\mathrm{e}^{-0.693P}$, is exponentially larger. Where does this difference come from? In a typical set one half of the factors are equal to $\frac34$. The mean comes from the sets in which three quarters of them have this value. The probability of these sets is only $\mathrm{e}^{-0.131P}$, but their volume is $\mathrm{e}^{-0.562P}$, and the product of the two is the mean volume.
+
 The identity requires $W>0$, and for this reason we do not apply it directly to $V$. We replace each step by a function that decreases when the condition is violated without being zero, <span id="eq-6-8"></span>
 
 $$
@@ -214,7 +229,7 @@ $$
 \rho_N(Q)\propto(\det Q)^{(N-n-1)/2} .
 $$
 
-For $n=2$ we can verify it. Two random directions in $N$ dimensions form an angle $\vartheta$ with a density proportional to $(\sin\vartheta)^{N-2}$, and in terms of $q=\cos\vartheta$ this is $(1-q^2)^{(N-3)/2}$, where $1-q^2$ is the determinant of $Q$. For any $n$, the square root of this determinant is the volume of the solid whose edges are the $n$ vectors, divided by the product of their lengths. Keeping only what is exponential in $N$, with $n$ fixed, we have <span id="eq-6-11"></span>
+For $n=2$ we can verify it. Two random directions in $N$ dimensions form an angle $\vartheta$ with a density proportional to $(\sin\vartheta)^{N-2}$, and in terms of $q=\cos\vartheta$ this is $(1-q^2)^{(N-3)/2}$, where $1-q^2$ is the determinant of $Q$. For any $n$, the square root of this determinant is the volume of the solid whose edges are the $n$ vectors, divided by the product of their lengths. To see why it appears with a power close to $N$, we add the vectors one at a time. When the first $a-1$ are given, their overlaps with $\bm w^a$ fix the projection of $\bm w^a$ on the space that they span. What is still free is the direction of the perpendicular part, whose length is $\sqrt N\sin\vartheta_a$, where $\vartheta_a$ is the angle between $\bm w^a$ and this space. These directions form a sphere of dimension $N-a$, with an area proportional to $(\sin\vartheta_a)^{N-a}$. But $\sin\vartheta_a$ is also the height of the new edge over the previous ones, so that the product of all of them is the volume of the solid, and the density behaves as $\bigl(\sqrt{\det Q}\bigr)^N$. Keeping only what is exponential in $N$, with $n$ fixed, we have <span id="eq-6-11"></span>
 
 $$
 \overline{V^n}
@@ -264,13 +279,43 @@ G_E(q)=\lim_{n\to0}\frac1n\log\Phi_n(q)
 =\int Dt\,\log H\left(\frac{\kappa-\sqrt q\,t}{\sqrt{1-q}}\right). \tag{6.14}
 $$
 
-The entropy of the solutions is the value of $G_S(q)+\alpha G_E(q)$ at the point where its derivative with respect to $q$ vanishes. This point is a minimum, although we started from a maximum. The usual explanation is that $Q$ has $n(n-1)/2$ independent elements, and that this number becomes negative when $n<1$. It is an indication and not a proof, but in this problem the choice of the minimum is confirmed by the theorem that we mention below.
+In the last step we used that $H^n=1+n\log H+\mathcal{O}(n^2)$ and that $\int Dt=1$.
 
-<span id="fig-6-2"></span>![[nn-llm-fig-6-2.svg|Figure 6.2]]
+We can now go back to the logarithm. For small $n$ the two terms of the exponent in equation [[nn-llm-chapter-6-capacity-and-replicas#eq-6-11|(6.11)]] are proportional to $n$, that is,
 
-**Figure 6.2.** The volume of the solutions without margin. The mean volume is $2^{-P}$, and it does not see the capacity. The logarithm of the typical volume, calculated with equations [[nn-llm-chapter-6-capacity-and-replicas#eq-6-13|(6.13)]] and [[nn-llm-chapter-6-capacity-and-replicas#eq-6-14|(6.14)]], goes to $-\infty$ at $\alpha=2$.
+$$
+\overline{V^n}\asymp
+ \exp\left\{nN\left[G_S(q)+\alpha G_E(q)\right]\right\},
+$$
 
-Figure [[nn-llm-chapter-6-capacity-and-replicas#fig-6-2|6.2]] shows the result for $\kappa=0$. For $\alpha=1$, for instance, the overlap between two typical solutions is $q\simeq0.585$, and the typical volume is $\mathrm{e}^{-0.856N}$, much smaller than the mean volume $\mathrm{e}^{-0.693N}$.
+and by equation [[nn-llm-chapter-6-capacity-and-replicas#eq-6-7|(6.7)]] the derivative at $n=0$ is $\overline{\log V}=N\left[G_S(q)+\alpha G_E(q)\right]$. The entropy of the solutions is therefore the value of $G_S(q)+\alpha G_E(q)$ at the point where its derivative with respect to $q$ vanishes.
+
+What does this $q$ describe? Suppose that we include in equation [[nn-llm-chapter-6-capacity-and-replicas#eq-6-9|(6.9)]] the overlap $\bm w^1\cdot\bm w^2/N$ of two of the replicas. For each set of inputs the integral then gives $V^n$ times the mean overlap of two solutions chosen at random. The value of $q$ for $n$ replicas is therefore an average of this mean overlap over the sets of inputs, in which each set has the weight $V^n$. For $n=2$ the sets with a large volume count more than the others, as they do in $\overline V$. When $n\to0$ all the sets count in the same way, and $q$ is the overlap between two solutions of a typical set.
+
+<span id="fig-6-3"></span>![[nn-llm-fig-6-3.svg|Figure 6.3]]
+
+**Figure 6.3.** The volume of the solutions without margin. The mean volume is $2^{-P}$, and it does not see the capacity. The logarithm of the typical volume, calculated with equations [[nn-llm-chapter-6-capacity-and-replicas#eq-6-13|(6.13)]] and [[nn-llm-chapter-6-capacity-and-replicas#eq-6-14|(6.14)]], goes to $-\infty$ at $\alpha=2$.
+
+Figure [[nn-llm-chapter-6-capacity-and-replicas#fig-6-3|6.3]] shows the result for $\kappa=0$. For $\alpha=1$, for instance, the overlap between two typical solutions is $q\simeq0.585$, and the typical volume is $\mathrm{e}^{-0.856N}$, much smaller than the mean volume $\mathrm{e}^{-0.693N}$.
+
+The point where the derivative vanishes is a minimum, although we started from a maximum. The usual explanation is that $Q$ has $n(n-1)/2$ independent elements, and that this number becomes negative when $n<1$. It is an indication and not a proof, but in this problem the choice of the minimum is confirmed by the theorem that we mention below. For a small load we can also verify it by hand.
+
+> [!example] Worked example: A small load, with replicas and without them
+>
+> Take $\kappa=0$ and small $\alpha$, so that the overlaps are also small. To lowest order $\frac12\log\det Q\simeq-\frac12\sum_{a<b}q_{ab}^2$ and $\log\Phi_n(Q)\simeq-n\log2+\frac2\pi\sum_{a<b}q_{ab}$. If all the overlaps are equal, the exponent in equation [[nn-llm-chapter-6-capacity-and-replicas#eq-6-11|(6.11)]] is
+>
+> $$
+> -n\alpha\log2
+>  +\frac{n(n-1)}2\left(\frac{2\alpha}\pi\,q-\frac{q^2}2\right).
+> $$
+>
+> The expression in parentheses has its maximum at $q=2\alpha/\pi$ for any $n$. What depends on $n$ is the factor in front of it. For $n=2$ it is equal to one, and we have a maximum. When we divide by $n$ and take $n\to0$ it becomes $-\frac12$, and the same point is a minimum, where
+>
+> $$
+> s\simeq-\alpha\log2-\frac{\alpha^2}{\pi^2} .
+> $$
+>
+> We now obtain this result without replicas. If two inputs form an angle with cosine $\rho$, the fraction of the sphere that satisfies both conditions is $\frac14\left(1+\frac2\pi\arcsin\rho\right)$. For random inputs $\rho$ has mean zero and variance $1/N$, and the mean of the logarithm of this fraction is $-2\log2-\frac2{\pi^2N}$. The first term is what we would have if the two conditions were independent, and the second is the correction of the pair. To this order the corrections of the $P^2/2$ pairs of inputs add, and together they give $-\frac{P^2}{\pi^2N}=-\frac{\alpha^2}{\pi^2}N$, as the replicas said. For $\alpha=0.2$ the two terms of $s$ add to $-0.1427$, and the complete equations give $-0.1430$.
 
 > [!question] Checkpoint 2: What does the overlap measure?
 >
@@ -280,26 +325,37 @@ Figure [[nn-llm-chapter-6-capacity-and-replicas#fig-6-2|6.2]] shows the result f
 
 ### 6.3.5 The capacity
 
-When the number of inputs increases the region of the solutions becomes smaller, and two solutions chosen at random are more and more similar. The square of the distance between them, divided by $N$, is $2(1-q)$, and at the capacity it goes to zero. We then let $\varepsilon=1-q$ be small. In equation [[nn-llm-chapter-6-capacity-and-replicas#eq-6-14|(6.14)]] the argument of $H$ is close to $(\kappa-t)/\sqrt\varepsilon$, which is a very large number, positive for $t<\kappa$ and negative for $t>\kappa$. In the second case $H\to1$ and the logarithm vanishes. In the first we use that $\log H(v)\simeq-v^2/2$ for large $v$, and obtain
+When the number of inputs increases the region of the solutions becomes smaller, and two solutions chosen at random are more and more similar. The square of the distance between them, divided by $N$, is $2(1-q)$, and at the capacity it goes to zero. We then let $\varepsilon=1-q$ be small. In equation [[nn-llm-chapter-6-capacity-and-replicas#eq-6-14|(6.14)]] the argument of $H$ is close to $v=(\kappa-t)/\sqrt\varepsilon$, which is a very large number, positive for $t<\kappa$ and negative for $t>\kappa$. In the second case $H\to1$ and the logarithm vanishes. In the first we use that, for large $v$, $\log H(v)\simeq-\frac{v^2}2-\log(v\sqrt{2\pi})$, where the second term contains $\frac12\log\varepsilon$. With
 
 $$
-G_E\simeq-\frac{A(\kappa)}{2\varepsilon},\qquad
-A(\kappa)=\int_{-\infty}^{\kappa}Dt\,(\kappa-t)^2 ,
+A(\kappa)=\int_{-\infty}^{\kappa}Dt\,(\kappa-t)^2 ,\qquad
+\Phi(\kappa)=\int_{-\infty}^\kappa Dt ,
+$$
+
+we obtain, apart from constants,
+
+$$
+G_E\simeq-\frac{A(\kappa)}{2\varepsilon}+\frac{\Phi(\kappa)}2\log\varepsilon ,
 \qquad
-G_S\simeq\frac1{2\varepsilon},
+G_S\simeq\frac1{2\varepsilon}+\frac12\log\varepsilon .
 $$
-
-where the terms that we neglected grow only as $\log\varepsilon$.
 
 > [!example] Board calculation: the limit in which typical solutions are equal
 >
 > The entropy of the solutions is the extremum of
 >
 > $$
-> G_S+\alpha G_E\simeq\frac{1-\alpha A(\kappa)}{2\varepsilon} ,
+> G_S+\alpha G_E\simeq\frac{1-\alpha A(\kappa)}{2\varepsilon}
+> +\frac{1+\alpha\Phi(\kappa)}2\log\varepsilon ,
 > $$
 >
-> and the derivative of this expression can only vanish for $\varepsilon\to0$ if the numerator vanishes. This gives <span id="eq-6-15"></span>
+> and its derivative vanishes for
+>
+> $$
+> \varepsilon=1-q\simeq\frac{1-\alpha A(\kappa)}{1+\alpha\Phi(\kappa)} .
+> $$
+>
+> This solution exists only for $\alpha A(\kappa)<1$. When $\alpha A(\kappa)\to1$ the overlap goes to one, the first term of the entropy stays finite, and the second goes to $-\infty$. That is, the volume of the solutions disappears at this point, and the capacity is given by <span id="eq-6-15"></span>
 >
 > $$
 > \frac1{\alpha_c(\kappa)}
@@ -315,7 +371,7 @@ where the terms that we neglected grow only as $\log\varepsilon$.
 >
 > This is the threshold that we found by counting regions.
 
-Equation [[nn-llm-chapter-6-capacity-and-replicas#eq-6-15|(6.15)]] is Gardner’s formula for the capacity ([[nn-llm-references#gardner1988|Gardner 1988]]; [[nn-llm-references#gardnerderrida1988|Gardner and Derrida 1988]]). The integral can be written as $A(\kappa)=(1+\kappa^2)\Phi(\kappa)+\kappa\varphi(\kappa)$, where $\varphi(\kappa)=\mathrm{e}^{-\kappa^2/2}/\sqrt{2\pi}$ and $\Phi(\kappa)=\int_{-\infty}^\kappa Dt$, and it gives the values
+Equation [[nn-llm-chapter-6-capacity-and-replicas#eq-6-15|(6.15)]] is Gardner’s formula for the capacity ([[nn-llm-references#gardner1988|Gardner 1988]]; [[nn-llm-references#gardnerderrida1988|Gardner and Derrida 1988]]). The integral can be written as $A(\kappa)=(1+\kappa^2)\Phi(\kappa)+\kappa\varphi(\kappa)$, where $\varphi(\kappa)=\mathrm{e}^{-\kappa^2/2}/\sqrt{2\pi}$, and it gives the values
 
 | Margin $\kappa$     | $0$ | $0.5$  |  $1$   |  $2$   |  $3$   |
 |:--------------------|:---:|:------:|:------:|:------:|:------:|
@@ -348,7 +404,7 @@ h_i=\xi_i^1m^1+
 \sum_{\mu=2}^{P}\xi_i^\mu m^\mu-\alpha\,s_i . \tag{6.18}
 $$
 
-The first term keeps the spin in its place. The second is the interference of the other patterns, known as *crosstalk*, and the last only says that a spin does not act on itself.
+The first term keeps the spin in its place. The second is the interference of the other patterns, known as *crosstalk*, and the last says that a spin does not act on itself. In fact, each $m^\mu$ contains the spin $i$ itself, in the term $\xi_i^\mu s_i/N$, and in the sum over the patterns these terms add to $\alpha s_i$ and are cancelled by the last one. What acts on the spin is the crosstalk produced by the others, and it is this sum that we will treat as a random number.
 
 Let us begin with the simplest estimate. For $\mu\geq2$ each $m^\mu$ is the sum of $N$ signs divided by $N$, and if these signs were independent its variance would be $1/N$. The crosstalk is a sum of $P$ of these numbers, with random signs, and it would be a Gaussian number with variance $\alpha$. A spin would point in the direction of the pattern when $m+\sqrt\alpha\,z>0$, where $m=m^1$ and $z$ has unit variance, and the overlap would have to satisfy $m=\operatorname{erf}(m/\sqrt{2\alpha})$. This equation has a solution different from zero up to $\alpha=2/\pi\simeq0.64$, as you can verify in exercise [[nn-llm-chapter-6-capacity-and-replicas#ex-6-5|6.5]]. But in the simulations of the model the patterns are lost when $\alpha$ is close to $0.14$ ([[nn-llm-references#ags1985|Amit et al. 1985]]; [[nn-llm-references#ags1987|Amit et al. 1987]]), and we have to find what is missing in our estimate.
 
@@ -364,7 +420,7 @@ $$
 \sum_{\mu\geq2}(m^\mu)^2=\alpha r ,
 $$
 
-where $r=1$ if the spins do not respond to the other patterns. The new spin also disturbs the network, which reacts with a field proportional to $s_0$. But this adds to the energy a term proportional to $s_0^2=1$, and does not change the direction that is chosen. The spin then points in the direction of $\xi_0^1m+\sqrt{\alpha r}\,z$, and taking the mean over $z$ we have <span id="eq-6-19"></span>
+where $r=1$ if the spins do not respond to the other patterns. The new spin also disturbs the network, which reacts to it. If $h$ is the field on the new site before the spin is added, the energy of the complete system is a constant plus $-hs_0-\frac\gamma2s_0^2$. The second term comes from the reaction, and it is like the energy that a charge gains when it polarizes the medium around it. Since $s_0^2=1$, this term is the same for the two directions of the spin, and in the state of lowest energy $s_0$ has the sign of $h$, that is, of $\xi_0^1m+\sqrt{\alpha r}\,z$. Taking the mean over $z$ we have <span id="eq-6-19"></span>
 
 $$
 m=\operatorname{erf}\left(\frac{m}{\sqrt{2\alpha r}}\right). \tag{6.19}
@@ -428,17 +484,34 @@ We have three equations for $m$, $r$ and $\chi$, and one parameter, the load $\a
 >
 > At this point $m\simeq0.967$, that is, $1.6\%$ of the spins are wrong.
 
-<span id="fig-6-3"></span>![[nn-llm-fig-6-3.svg|Figure 6.3]]
+<span id="fig-6-4"></span>![[nn-llm-fig-6-4.svg|Figure 6.4]]
 
-**Figure 6.3.** Solutions of the equations of the Hopfield model at zero temperature. The retrieval state and the second solution meet at $\alpha\simeq0.138$. If we ignore the response of the spins to the other patterns the overlap decreases smoothly and only vanishes at $2/\pi$.
+**Figure 6.4.** Solutions of the equations of the Hopfield model at zero temperature. The retrieval state and the second solution meet at $\alpha\simeq0.138$. If we ignore the response of the spins to the other patterns the overlap decreases smoothly and only vanishes at $2/\pi$.
 
-Figure [[nn-llm-chapter-6-capacity-and-replicas#fig-6-3|6.3]] shows the two solutions that exist for $\alpha<0.138$. The one with the larger overlap is the retrieval state, and the other is unstable. When $\alpha$ increases they come closer, and at $\alpha_c^{\rm RS}$ they meet and disappear. Beyond this point there is no state close to the pattern, and the overlap falls suddenly from $0.967$, as at the limit of metastability of a superheated liquid, which is known as a *spinodal*. Note how the response of the network changes the result. While the overlap is large almost no spin is close to a zero field, $\chi$ is small and $r$ is close to one. When the first errors appear $\chi$ grows, the crosstalk grows with it, and this produces more errors.
+Figure [[nn-llm-chapter-6-capacity-and-replicas#fig-6-4|6.4]] shows the two solutions that exist for $\alpha<0.138$. The one with the larger overlap is the retrieval state, and the other is unstable. When $\alpha$ increases they come closer, and at $\alpha_c^{\rm RS}$ they meet and disappear. Beyond this point there is no state close to the pattern, and the overlap falls suddenly from $0.967$, as at the limit of metastability of a superheated liquid, which is known as a *spinodal*. The only solution of our equations that remains has $m=0$, and we return to it in section [[nn-llm-chapter-6-capacity-and-replicas#sec-6-5|6.5]].
+
+Note how the response of the network changes the result. While the overlap is large almost no spin is close to a zero field, $\chi$ is small and $r$ is close to one. When the first errors appear $\chi$ grows, the crosstalk grows with it, and this produces more errors.
+
+| Load $\alpha$   |   $0.05$   |  $0.10$  |  $0.12$  |  $0.13$  | $0.138$ |
+|:----------------|:----------:|:--------:|:--------:|:--------:|:-------:|
+| Wrong spins     | $0.0004\%$ | $0.10\%$ | $0.34\%$ | $0.64\%$ | $1.6\%$ |
+| Response $\chi$ |  $0.0002$  | $0.021$  | $0.056$  | $0.091$  | $0.18$  |
+| Crosstalk $r$   |  $1.000$   |  $1.04$  |  $1.12$  |  $1.21$  | $1.49$  |
+| Feedback $g$    |  $0.003$   |  $0.19$  |  $0.40$  |  $0.58$  |   $1$   |
+
+At the end of the branch the crosstalk has only $1.5$ times the variance of the first estimate. Why does the state disappear there? Suppose that the variance, $v=\alpha r$, increases by a small amount $\delta v$. The spins respond, and equations [[nn-llm-chapter-6-capacity-and-replicas#eq-6-19|(6.19)]], [[nn-llm-chapter-6-capacity-and-replicas#eq-6-20|(6.20)]] and [[nn-llm-chapter-6-capacity-and-replicas#eq-6-21|(6.21)]] give back an increase $g\,\delta v$, with
+
+$$
+g=\frac{\chi\,(2y^2-1+\chi)}{(1-\chi)^2},\qquad y=\frac m{\sqrt{2\alpha r}} .
+$$
+
+This increase produces another one, equal to $g^2\,\delta v$, and so on. While $g<1$ the total is finite. The branch ends when $g=1$, where any small increase reproduces itself, and this happens although $\chi$ is only $0.18$.
 
 Our equations tell us whether the retrieval state exists. They do not tell us from which initial states the network reaches it, because for this we would have to follow the dynamics, in which the spins are updated one after the other and the crosstalk changes during the process.
 
 > [!info] Status: replica-symmetric ansatz
 >
-> The value $0.138$ refers to independent random patterns, to the Hebb rule, to the limit of large $N$ and to zero temperature, where the symmetric solution is not completely stable. Crisanti, Amit and Gutfreund broke the symmetry of the replicas once and found $0.144$ ([[nn-llm-references#crisanti1986|Crisanti et al. 1986]]). Steffan and Kühn repeated this calculation and did not confirm the value. They found $0.1382$, very close to the symmetric result ([[nn-llm-references#steffan1994|Steffan and Kühn 1994]]). The simulations of the first articles gave $0.145\pm0.009$.
+> The value $0.138$ refers to independent random patterns, to the Hebb rule, to the limit of large $N$ and to zero temperature, where the symmetric solution is not completely stable. Crisanti, Amit and Gutfreund broke the symmetry of the replicas once, that is, they let the overlap between two replicas have one value when they are in the same valley and another when they are in different valleys, and found $0.144$ ([[nn-llm-references#crisanti1986|Crisanti et al. 1986]]). Steffan and Kühn repeated this calculation and did not confirm the value. They found $0.1382$, very close to the symmetric result ([[nn-llm-references#steffan1994|Steffan and Kühn 1994]]). The simulations of the first articles gave $0.145\pm0.009$.
 
 <span id="sec-6-5"></span>
 
@@ -446,7 +519,16 @@ Our equations tell us whether the retrieval state exists. They do not tell us fr
 
 We have found that up to $\alpha\simeq0.138$ there is a state of the network close to each pattern. But to say that the pattern was recovered we could require stronger conditions, and they give very different answers.
 
-*Is it the state with the lowest energy?* Amit, Gutfreund and Sompolinsky compared the energies, and found that the retrieval states are the lowest only for $\alpha$ smaller than $0.05$ ([[nn-llm-references#ags1987|Amit et al. 1987]]). Between this value and $0.138$ they are metastable. The lowest states are then of a different type, in which the spins are frozen in directions that have nothing to do with any of the patterns, as in a spin glass. If we measure only how frozen the spins are, with $q_{\mathrm{EA}}=\frac1N\sum_i\left\langle s_i\right\rangle^2$, the two types of states look the same, and at zero temperature both have $q_{\mathrm{EA}}=1$. What distinguishes them is the overlap with the patterns.
+*Is it the state with the lowest energy?* Amit, Gutfreund and Sompolinsky compared the energies, and found that the retrieval states are the lowest only for $\alpha$ smaller than $0.05$ ([[nn-llm-references#ags1987|Amit et al. 1987]]). Between this value and $0.138$ they are metastable. The lowest states are then of a different type, in which the spins are frozen in directions that have nothing to do with any of the patterns, as in a spin glass. We can find this value in our equations, which have a solution with $m=0$ for any $\alpha$. (We lost it when we took $y>0$.) For $m=0$, equations [[nn-llm-chapter-6-capacity-and-replicas#eq-6-20|(6.20)]] and [[nn-llm-chapter-6-capacity-and-replicas#eq-6-21|(6.21)]] give $\sqrt{\alpha r}=\sqrt\alpha+\sqrt{2/\pi}$. The energy of section [[nn-llm-chapter-2-memory-and-attention#sec-2-3|2.3]], written with the overlaps, is
+
+$$
+\frac EN=-\frac12\sum_\mu(m^\mu)^2+\frac\alpha2
+ =-\frac{m^2}2-\frac{\alpha r}2+\frac\alpha2 .
+$$
+
+In the retrieval state with small $\alpha$, $m$ and $r$ are close to one and $E/N\simeq-\frac12$. In the state with $m=0$ the energy is $-\frac1\pi-\sqrt{2\alpha/\pi}$, which decreases when we add patterns. The two are equal when $\sqrt\alpha=\left(\frac12-\frac1\pi\right)\sqrt{\frac\pi2}\simeq0.228$, that is, at $\alpha\simeq0.052$.
+
+If we measure only how frozen the spins are, with $q_{\mathrm{EA}}=\frac1N\sum_i\left\langle s_i\right\rangle^2$, the two types of states look the same, and at zero temperature both have $q_{\mathrm{EA}}=1$. What distinguishes them is the overlap with the patterns.
 
 *Are there other states?* When $\alpha$ is very small, some mixtures of the patterns are also stable. Consider for instance the state $s_i=\operatorname{sgn}(\xi_i^1+\xi_i^2+\xi_i^3)$, in which each spin follows the majority of three patterns. The probability that the majority agrees with the first of them is $3/4$, and the overlaps with the three patterns are equal to $1/2$. Without the crosstalk, the field on each spin is $\frac12(\xi_i^1+\xi_i^2+\xi_i^3)$, which has the same sign as the spin, and the state is stable. The network then remembers something that was never shown to it, and these states are called *spurious*.
 
@@ -540,7 +622,7 @@ In this chapter we counted what a network can do. A perceptron can give random l
 
 > [!todo] <span id="ex-6-5"></span>Exercise 6.5 (Optional challenge)
 >
-> Ignore the response of the network, that is, take $r=1$ in equation [[nn-llm-chapter-6-capacity-and-replicas#eq-6-19|(6.19)]]. Show that the equation has a solution with $m>0$ only for $\alpha<2/\pi$, and find how $m$ vanishes close to this point. Compare with the end of the branch in figure [[nn-llm-chapter-6-capacity-and-replicas#fig-6-3|6.3]]. Which of the two equations, [[nn-llm-chapter-6-capacity-and-replicas#eq-6-20|(6.20)]] or [[nn-llm-chapter-6-capacity-and-replicas#eq-6-21|(6.21)]], is responsible for the difference?
+> Ignore the response of the network, that is, take $r=1$ in equation [[nn-llm-chapter-6-capacity-and-replicas#eq-6-19|(6.19)]]. Show that the equation has a solution with $m>0$ only for $\alpha<2/\pi$, and find how $m$ vanishes close to this point. Compare with the end of the branch in figure [[nn-llm-chapter-6-capacity-and-replicas#fig-6-4|6.4]]. Which of the two equations, [[nn-llm-chapter-6-capacity-and-replicas#eq-6-20|(6.20)]] or [[nn-llm-chapter-6-capacity-and-replicas#eq-6-21|(6.21)]], is responsible for the difference?
 
 > [!todo] <span id="ex-6-6"></span>Exercise 6.6 (Optional challenge)
 >

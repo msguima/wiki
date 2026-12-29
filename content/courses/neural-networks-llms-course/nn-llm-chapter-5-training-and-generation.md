@@ -5,7 +5,7 @@ course: nn-llm-syllabus
 aliases:
   - courses/neural-networks-llms-course/notes/week-09-four-indices
   - courses/neural-networks-llms-course/notes/week-10-gradients-and-generation
-modified: 2026-12-17
+modified: 2026-12-29
 ---
 
 [[nn-llm-chapter-4-weights-and-circuits|← Chapter 4]] · [[nn-llm-syllabus|Course]] · [PDF](https://msguima.github.io/cursos/redes-neurais-llms/notas/neural-networks-language-models-2027.pdf) · [[nn-llm-chapter-6-capacity-and-replicas|Chapter 6 →]]
@@ -60,7 +60,9 @@ $$
  =\left(\frac{\partial F_\ell}{\partial\theta_\ell}\right)^{\!\mathsf T}\bm\delta_{\ell+1} . \tag{5.2}
 $$
 
-We calculate $\bm\delta_L$ directly from the loss and go back layer by layer, and in each layer the product with $\bm\delta_{\ell+1}$ gives the derivatives with respect to its parameters. This structure is familiar from mechanics and from optimal control. If we impose the equations $\bm h_{\ell+1}=F_\ell(\bm h_\ell,\theta_\ell)$ as constraints in the minimization of the loss, the vectors $\bm\delta_{\ell+1}$ are the corresponding Lagrange multipliers.
+We calculate $\bm\delta_L$ directly from the loss and go back layer by layer, and in each layer the product with $\bm\delta_{\ell+1}$ gives the derivatives with respect to its parameters. For the product by a matrix, $\bm h_{\ell+1}=W\bm h_\ell$, the two relations are $\bm\delta_\ell=W^{\mathsf T}\bm\delta_{\ell+1}$ and $\partial\widehat{\mathcal L}/\partial W=\bm\delta_{\ell+1}\bm h_\ell^{\mathsf T}$. Each of them requires one multiplication for each element of $W$, like the product $W\bm h_\ell$ itself, and for this reason the loss with all its derivatives costs only about three times as much as the loss.
+
+This structure is familiar from mechanics and from optimal control. We impose the equations $\bm h_{\ell+1}=F_\ell(\bm h_\ell,\theta_\ell)$ as constraints, adding to the loss the terms $\sum_\ell\bm\lambda_{\ell+1}\cdot[F_\ell(\bm h_\ell,\theta_\ell)-\bm h_{\ell+1}]$. If the result does not change when we vary $\bm h_\ell$, then $\bm\lambda_\ell=(\partial F_\ell/\partial\bm h_\ell)^{\mathsf T}\bm\lambda_{\ell+1}$, which is the first of the two relations. That is, the vectors $\bm\delta_\ell$ are the Lagrange multipliers of the constraints.
 
 In a decoder the state of a layer is the set of the vectors of all the positions. By causality, the vector $\bm h_j^{(\ell)}$ influences only its own position and the later ones, and the first relation in equation [[nn-llm-chapter-5-training-and-generation#eq-5-2|(5.2)]] becomes
 
@@ -106,7 +108,16 @@ We can now teach the network of section [[nn-llm-chapter-3-transformer-block#sec
 >
 > - After $AAB$ comes $B$. Then $\partial_\lambda\ell=\log2\,(-\frac35+1)=+\frac25\log2\simeq+0.277$, and $\lambda$ decreases. This time the fourth spin disagreed with the first.
 >
-> Averaging over the $16$ configurations with the probabilities of the ring we find $-0.2356$ at $\lambda=0$. That is, on average the observations push $\lambda$ up, and the average derivative vanishes at $\lambda=1$.
+> To average over all the observations we need only two correlations of the ring. At $\lambda=0$ we have $\tanh(Ks_3)=us_3$, with $u=\tanh K=\frac35$, and the average of equation [[nn-llm-chapter-5-training-and-generation#eq-5-3|(5.3)]] is $K\left[u\left\langle s_1s_3\right\rangle-\left\langle s_1s_4\right\rangle\right]$. The spins $s_1$ and $s_4$ are neighbors, and we saw in section [[nn-llm-chapter-3-transformer-block#sec-3-6|3.6]] that two neighbors are equal with probability $304/353$, so that $\left\langle s_1s_4\right\rangle=2\times\frac{304}{353}-1=\frac{255}{353}$. Between $s_1$ and $s_3$ there are two paths with two bonds, and the same sum gives $\left\langle s_1s_3\right\rangle=2u^2/(1+u^4)=\frac{225}{353}$. The average is $-\frac{120}{353}\log2\simeq-0.2356$. That is, on average the observations push $\lambda$ up, and the average derivative vanishes at $\lambda=1$.
+
+In this example the error changed what the heads write. How does a head learn where to look? Its output is $\bm o=\sum_jA_j\bm v_j$, with $A=\mathop{\mathrm{softmax}}(s)$, and with the derivative of the softmax, equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-24|(1.24)]], we obtain <span id="eq-5-4"></span>
+
+$$
+\frac{\partial\ell}{\partial s_j}=A_j\,(\bm v_j-\bm o)\cdot\bm\delta,
+ \qquad \bm\delta=\frac{\partial\ell}{\partial\bm o} . \tag{5.4}
+$$
+
+That is, a step of gradient descent raises the score of the positions whose value would have reduced the loss more than the average that was brought. From the scores the error goes on to $W_{\!Q}$ and $W_{\!K}$. Take for instance the first head of the ring, with $\lambda=1$ and the context $AAB$. The weights are $(\frac12,\frac14,\frac14)$, the output is $o_1=\frac12$, and if the next letter is $A$ then $\delta=-4\log2$. The derivatives with respect to the three scores are $-\log2$, $-\frac12\log2$ and $\frac32\log2$, and the head learns to look more at the two positions with an $A$ and less at the position with $B$. Note the factor $A_j$. Almost no error reaches the score of a position that receives almost no weight, and this is one more reason to start with scores of order one, as we did in section [[nn-llm-chapter-3-transformer-block#sec-3-2-1|3.2.1]].
 
 > [!question] Checkpoint 1: Why does it keep moving?
 >
@@ -148,17 +159,13 @@ as you will show in exercise [[nn-llm-chapter-5-training-and-generation#ex-5-4|5
 
 ### 5.2.3 A learning rate for each parameter: AdamW
 
-In section [[nn-llm-chapter-1-prediction-and-loss#sec-1-2|1.2]] we saw that the largest curvature limits the size of the step. In a network the curvatures and the gradients are very different for different parameters. The vector of a rare token in the embedding table, for instance, only receives a gradient when this token appears. With a single learning rate, the limit is fixed by the most sensitive parameters, and the others move very slowly. In the method called *AdamW*, used to train most language models, the step of each parameter is adapted to the history of its own gradient ([[nn-llm-references#loshchilov2019|Loshchilov and Hutter 2019]]). For each parameter we keep two averages with a memory that decays exponentially, one of the gradient $\widehat g_n$ and the other of its square, <span id="eq-5-4"></span>
+In section [[nn-llm-chapter-1-prediction-and-loss#sec-1-2|1.2]] we saw that the largest curvature limits the size of the step. In a network the curvatures and the gradients are very different for different parameters. The vector of a rare token in the embedding table, for instance, only receives a gradient when this token appears. With a single learning rate, the limit is fixed by the most sensitive parameters, and the others move very slowly. In the method called *AdamW*, used to train most language models, the step of each parameter is adapted to the history of its own gradient ([[nn-llm-references#loshchilov2019|Loshchilov and Hutter 2019]]). For each parameter we keep two averages with a memory that decays exponentially, one of the gradient $\widehat g_n$ and the other of its square, <span id="eq-5-5"></span>
 
 $$
-\begin{aligned}
- m_n&=\rho_1 m_{n-1}+(1-\rho_1)\widehat g_n, &
- v_n&=\rho_2 v_{n-1}+(1-\rho_2)\widehat g_n^2,\\
- \widehat m_n&=\frac{m_n}{1-\rho_1^n}, &
- \widehat v_n&=\frac{v_n}{1-\rho_2^n},\\
- \theta_{n+1}&=(1-\eta\kappa)\theta_n
- -\eta\,\frac{\widehat m_n}{\sqrt{\widehat v_n}+\epsilon}, 
-\end{aligned}\tag{5.4}
+\begin{aligned}m_n&=\rho_1 m_{n-1}+(1-\rho_1)\widehat g_n, &
+ v_n&=\rho_2 v_{n-1}+(1-\rho_2)\widehat g_n^2,\\ \widehat m_n&=\frac{m_n}{1-\rho_1^n}, &
+ \widehat v_n&=\frac{v_n}{1-\rho_2^n},\\ \theta_{n+1}&=(1-\eta\kappa)\theta_n
+ -\eta\,\frac{\widehat m_n}{\sqrt{\widehat v_n}+\epsilon},\end{aligned} \tag{5.5}
 $$
 
 where $m_0=v_0=0$, and typical values are $\rho_1=0.9$ and $\rho_2$ between $0.95$ and $0.999$. In the literature these two numbers are called $\beta_1$ and $\beta_2$, and we use another letter because $\beta$ is here an inverse temperature. The divisions by $1-\rho_1^n$ and $1-\rho_2^n$ correct the beginning of the averages, when there are few terms, and the small number $\epsilon$ avoids a division by zero. The constant $\kappa$ is explained below.
@@ -169,7 +176,7 @@ where $m_0=v_0=0$, and typical values are $\rho_1=0.9$ and $\rho_2$ between $0.9
 >
 > Suppose now that the second gradient is $g_2=-\rho_1=-0.9$. The average becomes $m_2=\rho_1(1-\rho_1)-(1-\rho_1)\rho_1=0$, while $v_2>0$, and therefore the parameter does not move. In the same situation SGD would go back by $0.9\,\eta$. In AdamW the new gradient is compared with the memory of the previous ones, and here they cancel. A gradient that changes sign at every step produces small displacements, and one that keeps its sign produces displacements of size $\eta$.
 
-The factor $1-\eta\kappa$ makes the parameters decay to zero when the data do not act on them, which is called *weight decay*. We could try to obtain the same effect by adding $\frac12\kappa\theta^2$ to the loss. But then the term $\kappa\theta$ would enter $m_n$ and $v_n$, and after the division by $\sqrt{\widehat v_n}$ the decay would have a different strength for each parameter. In AdamW the decay acts directly on the parameters, with the same rate for all of them.
+The factor $1-\eta\kappa$ makes the parameters decay to zero when the data do not act on them, which is called *weight decay*. We want this because a parameter that grew to describe an accident of the sample, and that the next examples do not confirm, then goes back to zero, and this reduces the overfitting of section [[nn-llm-chapter-1-prediction-and-loss#sec-1-3|1.3]]. We could try to obtain the same effect by adding $\frac12\kappa\theta^2$ to the loss. But then the term $\kappa\theta$ would enter $m_n$ and $v_n$, and after the division by $\sqrt{\widehat v_n}$ the decay would have a different strength for each parameter. In AdamW the decay acts directly on the parameters, with the same rate for all of them.
 
 > [!question] Checkpoint 2: The size of a step
 >
@@ -196,11 +203,11 @@ When $\ell$ increases, each layer applies a different transformation, while an i
 
 A simple answer comes from the loss at each position. For an ideal model, which knows the probabilities of the source, the expected loss of a token predicted from the $k$ previous ones is the conditional entropy $h_k$ of section [[nn-llm-chapter-1-prediction-and-loss#sec-1-8|1.8]], which cannot increase with $k$. The difference between the loss with a short context and the one with a long context is then the information that the additional tokens carry about the next one. For a real model the same difference measures how much it takes advantage of them. This is the quantity used in the experiment of section [[nn-llm-chapter-4-weights-and-circuits#sec-4-4|4.4]], where the loss at token $500$ was smaller than the loss at token $50$ by about $0.4$ nats. This means that the probability given to the correct token was larger by a factor $\mathrm{e}^{0.4}\simeq1.5$, in geometric mean.
 
-We can also ask where each head looks. Each row $i$ of an attention matrix is a probability distribution over positions $j\leq i$, and its entropy <span id="eq-5-5"></span>
+We can also ask where each head looks. Each row $i$ of an attention matrix is a probability distribution over positions $j\leq i$, and its entropy <span id="eq-5-6"></span>
 
 $$
 H_i^A=-\sum_{j\leq i} A_{ij}\log A_{ij},\qquad
- 0\leq H_i^A\leq\log i , \tag{5.5}
+ 0\leq H_i^A\leq\log i , \tag{5.6}
 $$
 
 tells us how spread out the weights are. The upper limit corresponds to equal weights, and it follows from equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-14|(1.14)]] when we compare the row with the uniform distribution. The exponential $\mathrm{e}^{H_i^A}$ can be read as the number of positions that the head effectively consults. In the two heads of the ring, for instance, the one with weights $(\frac12,\frac14,\frac14)$ consults $2^{3/2}\simeq2.83$ positions and the uniform one consults $3$, while the induction head of section [[nn-llm-chapter-4-weights-and-circuits#sec-4-4|4.4]] consults $1.003$ positions among $6$. Since the limit $\log i$ grows with the position, rows at different positions should be compared through $H_i^A/\log i$. The first row always has zero entropy, because there is only one position to look at. In some experiments a very small entropy during training was associated with instabilities ([[nn-llm-references#zhai2023|Zhai et al. 2023]]).
@@ -229,11 +236,13 @@ Do we have to calculate everything again for each new token? Because of the caus
 
 With the cache, the cost of a new token grows in proportion to the length $T$ of the text, and without it the cost would grow with $T^2$. The price is the memory. With $L$ layers and $n_{kv}$ sets of keys and values in each layer, we store $Ln_{kv}T(d_k+d_v)$ numbers. For LLaMA-7B this is $32\times32\times256\simeq2.6\times10^5$ numbers for each token, and a text with $2048$ tokens occupies one gigabyte if each number uses two bytes. This is the motivation of the grouped queries of section [[nn-llm-chapter-3-transformer-block#sec-3-8|3.8]]. The reuse is exact as long as the parameters and the positions are the same. If the parameters change, the stored vectors are no longer those that the new model would calculate.
 
-To draw the token we can use the probabilities of the model, or modify them. Dividing the scores by a temperature $\tau$, as in equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-25|(1.25)]], makes the distribution more concentrated or more uniform, and no token is excluded. Another possibility is to exclude the tokens with small probability and to normalize the others again. In the *top-$k$* rule we keep the $k$ most probable tokens. In the *top-$p$* rule ([[nn-llm-references#holtzman2020|Holtzman et al. 2020]]) we order the tokens from the most to the least probable, and keep the first of them until the sum of their probabilities reaches a chosen value $p_{\mathrm{nuc}}$. In this way the number of candidates is small when the model is confident and large when it hesitates.
+To draw the token we can use the probabilities of the model, or modify them. Why should we modify probabilities that were fitted to the corpus? The tokens with very small probabilities are those for which the fit had the least data, and in a long text they have many opportunities to appear. Suppose that at each position there is a probability $0.028$ of drawing a token that does not make sense there. A text with $100$ tokens avoids them with probability $0.972^{100}\simeq0.06$, and each one that is drawn becomes part of the context of everything that comes next. We then want to reduce the weight of the tail of the distribution.
+
+Dividing the scores by a temperature $\tau$, as in equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-25|(1.25)]], makes the distribution more concentrated or more uniform, and no token is excluded. Another possibility is to exclude the tokens with small probability and to normalize the others again. In the *top-$k$* rule we keep the $k$ most probable tokens. In the *top-$p$* rule ([[nn-llm-references#holtzman2020|Holtzman et al. 2020]]) we order the tokens from the most to the least probable, and keep the first of them until the sum of their probabilities reaches a chosen value $p_{\mathrm{nuc}}$. In this way the number of candidates is small when the model is confident and large when it hesitates.
 
 > [!example] Worked example: Changing the temperature and cutting the tail
 >
-> Suppose that four tokens have the scores $(2,\,1.4,\,0.2,\,-1)$. The probabilities are $(0.567,0.311,0.094,0.028)$. With $\tau=1/2$ they become $(0.751,0.226,0.021,0.002)$, more concentrated, but the last token can still be drawn. With the top-$p$ rule and $p_{\mathrm{nuc}}=0.8$, the first token is not enough, and the first two add to $0.878$. We keep these two, with probabilities $(0.646,0.354)$, and the other two will never be drawn.
+> Suppose that four tokens have the scores $(2,\,1.4,\,0.2,\,-1)$. The probabilities are $(0.567,0.311,0.094,0.028)$. With $\tau=1/2$ they become $(0.751,0.226,0.021,0.002)$, more concentrated, but the last token can still be drawn. With the top-$p$ rule and $p_{\mathrm{nuc}}=0.8$, the first token is not enough, and the first two add to $0.878$. We keep these two, with probabilities $(0.646,0.354)$, and the other two will never be drawn. If the last token is the one that does not make sense, and there are $100$ positions like this one, a text avoids it in all of them with probability $0.06$ in the first case, $0.83$ in the second and $1$ in the third.
 
 <span id="sec-5-6"></span>
 
@@ -241,24 +250,24 @@ To draw the token we can use the probabilities of the model, or modify them. Div
 
 A model trained on a corpus continues texts. If we write a question, it may answer, but it may also write other questions, since this is what comes next in many documents. To obtain an assistant, training continues in two stages. In the first, called *supervised fine-tuning*, or SFT, the corpus is replaced by examples of questions with good answers, and the same loss [[nn-llm-chapter-5-training-and-generation#eq-5-1|(5.1)]] is minimized, counting only the tokens of the answers. In the second, which we study now, the model is changed according to preferences expressed by people.
 
-Let $x$ be the question and $y$ a complete answer. The model gives to each answer a probability $\pi(y\mid x)$, which is the product of the probabilities of its tokens, as in equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-10|(1.10)]]. In this context the distribution $\pi$ is called a *policy*, and we call $\pi_{\mathrm{ref}}$ the policy that results from the first stage. Suppose for the moment that we know a function $r(x,y)$, the *reward*, which says how good each answer is. If we just maximized the mean reward, the best policy would always give the answer with the largest $r$, and it would forget everything that it had learned about how to write. We then look for a compromise, in which the policy pays a price to move away from the reference, <span id="eq-5-6"></span>
+Let $x$ be the question and $y$ a complete answer. The model gives to each answer a probability $\pi(y\mid x)$, which is the product of the probabilities of its tokens, as in equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-10|(1.10)]]. In this context the distribution $\pi$ is called a *policy*, and we call $\pi_{\mathrm{ref}}$ the policy that results from the first stage. Suppose for the moment that we know a function $r(x,y)$, the *reward*, which says how good each answer is. If we just maximized the mean reward, the best policy would always give the answer with the largest $r$, and it would forget everything that it had learned about how to write. We then look for a compromise, in which the policy pays a price to move away from the reference, <span id="eq-5-7"></span>
 
 $$
 \max_{\pi(\cdot\mid x)}
  \Bigl\{\mathbb E_{y\sim\pi(\cdot\mid x)}[r(x,y)]
- -T_{\mathrm{KL}}\,D\!\left(\pi(\cdot\mid x)\,\middle\|\,\pi_{\mathrm{ref}}(\cdot\mid x)\right)\Bigr\}, \tag{5.6}
+ -T_{\mathrm{KL}}\,D\!\left(\pi(\cdot\mid x)\,\middle\|\,\pi_{\mathrm{ref}}(\cdot\mid x)\right)\Bigr\}, \tag{5.7}
 $$
 
-where $T_{\mathrm{KL}}>0$ fixes the price. We know this problem. With $-r$ in place of the energy and the relative entropy in place of minus the entropy, we are minimizing a free energy at the temperature $T_{\mathrm{KL}}$. (In the literature this number is called $\beta$, although for us it is a temperature.) The solution must then be a Gibbs distribution, <span id="eq-5-7"></span>
+where $T_{\mathrm{KL}}>0$ fixes the price. We know this problem. With $-r$ in place of the energy and the relative entropy in place of minus the entropy, we are minimizing a free energy at the temperature $T_{\mathrm{KL}}$. (In the literature this number is called $\beta$, although for us it is a temperature.) The solution must then be a Gibbs distribution, <span id="eq-5-8"></span>
 
 $$
 \pi^*(y\mid x)=\frac{1}{Z(x)}\,\pi_{\mathrm{ref}}(y\mid x)\,
  \mathrm{e}^{r(x,y)/T_{\mathrm{KL}}},
  \qquad
- Z(x)=\sum_y \pi_{\mathrm{ref}}(y\mid x)\,\mathrm{e}^{r(x,y)/T_{\mathrm{KL}}}, \tag{5.7}
+ Z(x)=\sum_y \pi_{\mathrm{ref}}(y\mid x)\,\mathrm{e}^{r(x,y)/T_{\mathrm{KL}}}, \tag{5.8}
 $$
 
-where the sum runs over all the possible answers. To prove it, we write the reward as $r=T_{\mathrm{KL}}\log(\pi^*/\pi_{\mathrm{ref}})+T_{\mathrm{KL}}\log Z$ and substitute it in equation [[nn-llm-chapter-5-training-and-generation#eq-5-6|(5.6)]]. The terms with $\pi_{\mathrm{ref}}$ cancel, and we obtain
+where the sum runs over all the possible answers. To prove it, we write the reward as $r=T_{\mathrm{KL}}\log(\pi^*/\pi_{\mathrm{ref}})+T_{\mathrm{KL}}\log Z$ and substitute it in equation [[nn-llm-chapter-5-training-and-generation#eq-5-7|(5.7)]]. The terms with $\pi_{\mathrm{ref}}$ cancel, and we obtain
 
 $$
 \mathbb E_\pi[r]-T_{\mathrm{KL}}\,D\!\left(\pi\,\middle\|\,\pi_{\mathrm{ref}}\right)
@@ -287,16 +296,18 @@ $$
 P(y_w\succ y_l\mid x)=\sigma\!\bigl(r(x,y_w)-r(x,y_l)\bigr),\qquad \sigma(u)=\frac1{1+\mathrm{e}^{-u}} .
 $$
 
-This is the probability that a spin points up in a field equal to half of the difference. In the method called *reinforcement learning from human feedback*, or RLHF, a network is trained to represent $r$ from many comparisons made by people, and then the policy is trained to solve equation [[nn-llm-chapter-5-training-and-generation#eq-5-6|(5.6)]]. For this one uses that $\nabla_\theta\mathbb E_{\pi_\theta}[r]=\mathbb E_{\pi_\theta}[r\,\nabla_\theta\log\pi_\theta]$, so that the derivative can be estimated with answers written by the model itself. The network that represents the reward was fitted to a finite number of comparisons, and far from the reference model there can be answers to which it gives a large reward and that people would not like. The relative entropy makes the policy stay where the reward is reliable, and this reduces the problem without eliminating it ([[nn-llm-references#gao2023|Gao et al. 2023]]).
+This is the probability that a spin points up in a field equal to half of the difference. In the method called *reinforcement learning from human feedback*, or RLHF, a network is trained to represent $r$ from many comparisons made by people, and then the policy is trained to solve equation [[nn-llm-chapter-5-training-and-generation#eq-5-7|(5.7)]]. Since $\nabla_\theta\pi_\theta=\pi_\theta\nabla_\theta\log\pi_\theta$, the derivative of the mean reward is also a mean value, $\nabla_\theta\mathbb E_{\pi_\theta}[r]=\mathbb E_{\pi_\theta}[r\,\nabla_\theta\log\pi_\theta]$, and it can be estimated with answers written by the model itself. The network that represents the reward was fitted to a finite number of comparisons, and far from the reference model there can be answers to which it gives a large reward and that people would not like. The relative entropy makes the policy stay where the reward is reliable, and this reduces the problem without eliminating it ([[nn-llm-references#gao2023|Gao et al. 2023]]).
 
-In *direct preference optimization*, or DPO ([[nn-llm-references#rafailov2023|Rafailov et al. 2023]]), the reward is eliminated from the calculation. Inverting equation [[nn-llm-chapter-5-training-and-generation#eq-5-7|(5.7)]] we have <span id="eq-5-8"></span>
+In *direct preference optimization*, or DPO ([[nn-llm-references#rafailov2023|Rafailov et al. 2023]]), the reward is eliminated from the calculation. Inverting equation [[nn-llm-chapter-5-training-and-generation#eq-5-8|(5.8)]] we have <span id="eq-5-9"></span>
 
 $$
 r(x,y)=T_{\mathrm{KL}}\log\frac{\pi^*(y\mid x)}{\pi_{\mathrm{ref}}(y\mid x)}
- +T_{\mathrm{KL}}\log Z(x). \tag{5.8}
+ +T_{\mathrm{KL}}\log Z(x). \tag{5.9}
 $$
 
-The normalization $Z(x)$ is a sum over all the possible answers, and we have no way to calculate it. But it is the same for the two answers that are compared, and it disappears from the difference of the rewards. Therefore we can write the probability of the observed preferences directly in terms of a policy $\pi_\theta$, and fit its parameters by maximum likelihood, <span id="eq-5-9"></span>
+The normalization $Z(x)$ is a sum over all the possible answers, and we have no way to calculate it. But it is the same for the two answers that are compared, and it disappears from the difference of the rewards.
+
+We can also read equation [[nn-llm-chapter-5-training-and-generation#eq-5-9|(5.9)]] in the opposite direction. Any policy $\pi_\theta$ with the same support as the reference is the solution of equation [[nn-llm-chapter-5-training-and-generation#eq-5-7|(5.7)]] for some reward, which is $r_\theta(x,y)=T_{\mathrm{KL}}\log[\pi_\theta(y\mid x)/\pi_{\mathrm{ref}}(y\mid x)]$, up to a function of $x$ that does not affect the comparisons. Therefore we can put this reward in the model of Bradley and Terry, and fit the parameters of $\pi_\theta$ to the observed preferences by maximum likelihood, <span id="eq-5-10"></span>
 
 $$
 \mathcal L_{\mathrm{DPO}}(\theta)
@@ -304,8 +315,10 @@ $$
    \log\sigma\!\left(
     T_{\mathrm{KL}}\log\frac{\pi_\theta(y_w\mid x)}{\pi_{\mathrm{ref}}(y_w\mid x)}
    -T_{\mathrm{KL}}\log\frac{\pi_\theta(y_l\mid x)}{\pi_{\mathrm{ref}}(y_l\mid x)}
-   \right). \tag{5.9}
+   \right). \tag{5.10}
 $$
+
+This is still the fit of a reward to comparisons, as in RLHF. The difference appears at the end of the fit, when we do not have to look for the best policy for the reward that we found, because it is $\pi_\theta$ itself.
 
 > [!example] Worked example: We have already solved this problem
 >
@@ -319,7 +332,7 @@ $$
 
 > [!info] Status: exact
 >
-> When the reward is known and the policy can be any distribution with the same support as the reference, equation [[nn-llm-chapter-5-training-and-generation#eq-5-7|(5.7)]] is the exact solution of equation [[nn-llm-chapter-5-training-and-generation#eq-5-6|(5.6)]], and the only one. DPO starts from this relation, but there the preferences are assumed to follow the model of Bradley and Terry, and the policy is only the best that the network can represent, fitted to a finite number of comparisons.
+> When the reward is known and the policy can be any distribution with the same support as the reference, equation [[nn-llm-chapter-5-training-and-generation#eq-5-8|(5.8)]] is the exact solution of equation [[nn-llm-chapter-5-training-and-generation#eq-5-7|(5.7)]], and the only one. DPO starts from this relation, but there the preferences are assumed to follow the model of Bradley and Terry, and the policy is only the best that the network can represent, fitted to a finite number of comparisons.
 
 > [!question] Checkpoint 3: What is summed over?
 >
@@ -335,28 +348,28 @@ We now know where the numbers in the matrices come from. The error of a predicti
 
 ### 5.7.1 When is the depth a continuous variable?
 
-A residual layer adds a correction to the vector, and this resembles a step in the numerical solution of a differential equation. To see when this is more than a resemblance, consider a family of networks with a depth $L$ that can grow, <span id="eq-5-10"></span>
+A residual layer adds a correction to the vector, and this resembles a step in the numerical solution of a differential equation. To see when this is more than a resemblance, consider a family of networks with a depth $L$ that can grow, <span id="eq-5-11"></span>
 
 $$
 \bm h_{\ell+1}=\bm h_\ell+\Delta s\,
  F(\bm h_\ell,s_\ell),\qquad
- \Delta s=S/L,\quad s_\ell=\ell\Delta s , \tag{5.10}
+ \Delta s=S/L,\quad s_\ell=\ell\Delta s , \tag{5.11}
 $$
 
-where $S$ is fixed. This is the Euler method for $\mathop{}\!\mathrm{d}\bm h/\mathop{}\!\mathrm{d}s=F(\bm h,s)$. Suppose that $F$ is regular, that $\left\lVert F(\bm h,s)-F(\bm h',s)\right\rVert\leq K\left\lVert\bm h-\bm h'\right\rVert$ with the same constant $K$ for all the networks, and that the vectors stay in a bounded region. In each step the method makes a new error, of order $\Delta s^2$, and the error that was already there is multiplied by at most $1+K\Delta s$. If $e_\ell$ is the accumulated error, <span id="eq-5-11"></span>
+where $S$ is fixed. This is the Euler method for $\mathop{}\!\mathrm{d}\bm h/\mathop{}\!\mathrm{d}s=F(\bm h,s)$. Suppose that $F$ is regular, that $\left\lVert F(\bm h,s)-F(\bm h',s)\right\rVert\leq K\left\lVert\bm h-\bm h'\right\rVert$ with the same constant $K$ for all the networks, and that the vectors stay in a bounded region. In each step the method makes a new error, of order $\Delta s^2$, and the error that was already there is multiplied by at most $1+K\Delta s$. If $e_\ell$ is the accumulated error, <span id="eq-5-12"></span>
 
 $$
 e_{\ell+1}\leq(1+K\Delta s)e_\ell+C\Delta s^2
  \quad\Longrightarrow\quad
- e_L\leq\frac{C\Delta s}{K}(\mathrm{e}^{KS}-1) , \tag{5.11}
+ e_L\leq\frac{C\Delta s}{K}(\mathrm{e}^{KS}-1) , \tag{5.12}
 $$
 
-where the implication follows from the geometric sum $C\Delta s^2\sum_{j<L}(1+K\Delta s)^j$ and from $(1+K\Delta s)^L\leq\mathrm{e}^{KS}$. The error is proportional to $\Delta s$ and goes to zero when the number of layers grows. Some models use the differential equation directly ([[nn-llm-references#chen2018|Chen et al. 2019]]). With $\bm h_{\ell+1}=\bm h_\ell+\Delta s F$ the recursion [[nn-llm-chapter-5-training-and-generation#eq-5-2|(5.2)]] becomes <span id="eq-5-12"></span>
+where the implication follows from the geometric sum $C\Delta s^2\sum_{j<L}(1+K\Delta s)^j$ and from $(1+K\Delta s)^L\leq\mathrm{e}^{KS}$. The error is proportional to $\Delta s$ and goes to zero when the number of layers grows. Some models use the differential equation directly ([[nn-llm-references#chen2018|Chen et al. 2019]]). With $\bm h_{\ell+1}=\bm h_\ell+\Delta s F$ the recursion [[nn-llm-chapter-5-training-and-generation#eq-5-2|(5.2)]] becomes <span id="eq-5-13"></span>
 
 $$
 \frac{\mathop{}\!\mathrm{d}\bm\delta}{\mathop{}\!\mathrm{d}s}
  =-[\partial_{\bm h}F(\bm h,s)]^{\mathsf T}\bm\delta,\qquad
- \bm\delta(S)=\nabla_{\bm h(S)}\widehat{\mathcal L} , \tag{5.12}
+ \bm\delta(S)=\nabla_{\bm h(S)}\widehat{\mathcal L} , \tag{5.13}
 $$
 
 which is integrated backwards from its value at the end.
@@ -369,45 +382,45 @@ But a trained network is a single network, with a certain number of layers, and 
 
 > [!info] Status: controlled approximation
 >
-> Equation [[nn-llm-chapter-5-training-and-generation#eq-5-11|(5.11)]] is a controlled approximation for a family of networks with corrections of order $1/L$, a common constant $K$ and bounded vectors. A single trained network satisfies none of these hypotheses automatically. Also, differentiating the discrete calculation and discretizing equation [[nn-llm-chapter-5-training-and-generation#eq-5-12|(5.12)]] are different procedures, and for a finite step they can give different gradients.
+> Equation [[nn-llm-chapter-5-training-and-generation#eq-5-12|(5.12)]] is a controlled approximation for a family of networks with corrections of order $1/L$, a common constant $K$ and bounded vectors. A single trained network satisfies none of these hypotheses automatically. Also, differentiating the discrete calculation and discretizing equation [[nn-llm-chapter-5-training-and-generation#eq-5-13|(5.13)]] are different procedures, and for a finite step they can give different gradients.
 
 <span id="sec-5-7-2"></span>
 
 ### 5.7.2 SGD as a diffusion
 
-The fluctuations of SGD suggest a comparison with Brownian motion. One step changes the parameters by $-\eta\nabla\widehat{\mathcal L}-\eta\bm\xi_n$, which, given $\theta_n$, has mean $-\eta\nabla\widehat{\mathcal L}$ and covariance $\eta^2C/B$. We look for a stochastic differential equation that, in an interval $\mathop{}\!\mathrm{d}s=\eta$, produces the same mean and the same covariance. It is <span id="eq-5-13"></span>
+The fluctuations of SGD suggest a comparison with Brownian motion. One step changes the parameters by $-\eta\nabla\widehat{\mathcal L}-\eta\bm\xi_n$, which, given $\theta_n$, has mean $-\eta\nabla\widehat{\mathcal L}$ and covariance $\eta^2C/B$. We look for a stochastic differential equation that, in an interval $\mathop{}\!\mathrm{d}s=\eta$, produces the same mean and the same covariance. It is <span id="eq-5-14"></span>
 
 $$
 \mathop{}\!\mathrm{d}\theta=-\nabla\widehat{\mathcal L}\,\mathop{}\!\mathrm{d}s+
-       \sqrt{\frac{\eta}{B}}\,C(\theta)^{1/2}\mathop{}\!\mathrm{d}W_s , \tag{5.13}
+       \sqrt{\frac{\eta}{B}}\,C(\theta)^{1/2}\mathop{}\!\mathrm{d}W_s , \tag{5.14}
 $$
 
 where $W_s$ is a Wiener process, whose increments are independent and have covariance $I\,\mathop{}\!\mathrm{d}s$. In fact, a step of size $\eta$ of this equation has mean $-\eta\nabla\widehat{\mathcal L}$ and covariance $(\eta/B)C\,\eta$, and these two moments are all that we imposed ([[nn-llm-references#mandt2017|Mandt et al. 2018]]).
 
-Near a minimum with $\widehat{\mathcal L}\simeq\frac12\theta^{\mathsf T}H\theta$ and constant $C$, the force is linear. It contracts the covariance $\Sigma$ of the parameters from both sides, while the noise feeds it at a constant rate, <span id="eq-5-14"></span>
+Near a minimum with $\widehat{\mathcal L}\simeq\frac12\theta^{\mathsf T}H\theta$ and constant $C$, the force is linear. It contracts the covariance $\Sigma$ of the parameters from both sides, while the noise feeds it at a constant rate, <span id="eq-5-15"></span>
 
 $$
 \frac{\mathop{}\!\mathrm{d}\Sigma}{\mathop{}\!\mathrm{d}s}
  =-H\Sigma-\Sigma H+\frac{\eta}{B}C,\qquad
- H\Sigma_*+\Sigma_*H=\frac{\eta}{B}C . \tag{5.14}
+ H\Sigma_*+\Sigma_*H=\frac{\eta}{B}C . \tag{5.15}
 $$
 
-Is there a temperature? For the Langevin equation $\mathop{}\!\mathrm{d}\theta=-\nabla\widehat{\mathcal L}\,\mathop{}\!\mathrm{d}s+\sqrt{2T_{\rm eff}}\,\mathop{}\!\mathrm{d}W_s$ the density of the parameters obeys the Fokker–Planck equation <span id="eq-5-15"></span>
+Is there a temperature? For the Langevin equation $\mathop{}\!\mathrm{d}\theta=-\nabla\widehat{\mathcal L}\,\mathop{}\!\mathrm{d}s+\sqrt{2T_{\rm eff}}\,\mathop{}\!\mathrm{d}W_s$ the density of the parameters obeys the Fokker–Planck equation <span id="eq-5-16"></span>
 
 $$
 \partial_s\rho
- =\nabla\cdot(\rho\nabla\widehat{\mathcal L})+T_{\rm eff}\nabla^2\rho , \tag{5.15}
+ =\nabla\cdot(\rho\nabla\widehat{\mathcal L})+T_{\rm eff}\nabla^2\rho , \tag{5.16}
 $$
 
 whose stationary solution is $\rho\propto\mathrm{e}^{-\widehat{\mathcal L}/T_{\rm eff}}$, when this can be normalized. Comparing the two equations, we see that SGD has an effective temperature $T_{\rm eff}=\eta c/(2B)$ only if the noise is the same in all the directions, $C=cI$. In general different directions fluctuate with different temperatures, and in AdamW, where each parameter has its own step, the comparison is even less direct.
 
 > [!info] Status: controlled approximation
 >
-> Equation [[nn-llm-chapter-5-training-and-generation#eq-5-13|(5.13)]] reproduces the mean and the covariance of one step of SGD when it is also solved with steps of size $\eta$. Solved exactly, it gives different results for a finite step. In a parabola with curvature $h$, the mean of the parameter is multiplied by $\mathrm{e}^{-\eta h}$ in an interval $\eta$, while in SGD it is multiplied by $1-\eta h$. The stationary variances also differ by corrections of relative order $\eta h$, as in exercise [[nn-llm-chapter-5-training-and-generation#ex-5-4|5.4]]. The approximation requires a small step, a covariance that varies slowly, and a regular loss.
+> Equation [[nn-llm-chapter-5-training-and-generation#eq-5-14|(5.14)]] reproduces the mean and the covariance of one step of SGD when it is also solved with steps of size $\eta$. Solved exactly, it gives different results for a finite step. In a parabola with curvature $h$, the mean of the parameter is multiplied by $\mathrm{e}^{-\eta h}$ in an interval $\eta$, while in SGD it is multiplied by $1-\eta h$. The stationary variances also differ by corrections of relative order $\eta h$, as in exercise [[nn-llm-chapter-5-training-and-generation#ex-5-4|5.4]]. The approximation requires a small step, a covariance that varies slowly, and a regular loss.
 
 > [!question] Checkpoint 4: What is fluctuating?
 >
-> We have met three probability distributions. In [[nn-llm-chapter-5-training-and-generation#eq-5-13|(5.13)]] there is a distribution of the positions of the parameters after many steps, in [[nn-llm-chapter-5-training-and-generation#eq-5-15|(5.15)]] a stationary density of the Gibbs form, and in Equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-18|(1.18)]] a distribution of tokens. In each case, say what is random, where the randomness comes from, and what is fixed.
+> We have met three probability distributions. In [[nn-llm-chapter-5-training-and-generation#eq-5-14|(5.14)]] there is a distribution of the positions of the parameters after many steps, in [[nn-llm-chapter-5-training-and-generation#eq-5-16|(5.16)]] a stationary density of the Gibbs form, and in Equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-18|(1.18)]] a distribution of tokens. In each case, say what is random, where the randomness comes from, and what is fixed.
 
 <span id="sec-5-7-3"></span>
 
@@ -419,23 +432,23 @@ Training a large model is expensive, and one would like to choose the learning r
 
 ### 5.7.4 Recurrence and what survives of the past
 
-In a transformer the past is kept in the context, which grows. Another possibility is to keep it in a state of fixed size that is updated with each new input. How much of the past survives in this state? Consider a single variable that receives an input $u_i$ at each step, <span id="eq-5-16"></span>
+In a transformer the past is kept in the context, which grows. Another possibility is to keep it in a state of fixed size that is updated with each new input. How much of the past survives in this state? Consider a single variable that receives an input $u_i$ at each step, <span id="eq-5-17"></span>
 
 $$
-a_{i+1}=\tanh(\beta a_i+u_i),\qquad \beta>0 , \tag{5.16}
+a_{i+1}=\tanh(\beta a_i+u_i),\qquad \beta>0 , \tag{5.17}
 $$
 
-which is the rule of the two memories, equation [[nn-llm-chapter-2-memory-and-attention#eq-2-15|(2.15)]], driven by a field. Compare two histories with the same inputs and different initial states. Since $|\tanh'|\leq1$, the mean value theorem gives <span id="eq-5-17"></span>
+which is the rule of the two memories, equation [[nn-llm-chapter-2-memory-and-attention#eq-2-15|(2.15)]], driven by a field. Compare two histories with the same inputs and different initial states. Since $|\tanh'|\leq1$, the mean value theorem gives <span id="eq-5-18"></span>
 
 $$
-|a_i-\widetilde a_i|\leq\beta^i|a_0-\widetilde a_0| , \tag{5.17}
+|a_i-\widetilde a_i|\leq\beta^i|a_0-\widetilde a_0| , \tag{5.18}
 $$
 
-and for $\beta<1$ the initial difference is forgotten exponentially. The sensitivity along a given history is <span id="eq-5-18"></span>
+and for $\beta<1$ the initial difference is forgotten exponentially. The sensitivity along a given history is <span id="eq-5-19"></span>
 
 $$
 \frac{\partial a_i}{\partial a_j}
- =\prod_{k=j}^{i-1}\beta(1-a_{k+1}^2),\qquad i>j , \tag{5.18}
+ =\prod_{k=j}^{i-1}\beta(1-a_{k+1}^2),\qquad i>j , \tag{5.19}
 $$
 
 and it can be small even for $\beta>1$, if the variable is saturated, with $|a|$ close to one. The existence of a path from the past to the present does not mean that something survives along it.
@@ -444,17 +457,17 @@ and it can be small even for $\beta>1$, if the variable is saturated, with $|a|$
 >
 > Start at $a_0=0$, apply $u_0=0.1$ in the first step, and set all the other inputs to zero. Then $a_1=\tanh(0.1)\simeq0.0997$. For $\beta=1/2$ we have $a_2\simeq0.0498$, and ten steps after the first $|a_{11}|\leq2^{-10}a_1<10^{-4}$. The input still has a path to the present, and its effect has almost disappeared.
 
-With a constant input $u$ and $\beta<1$ there is a single fixed point, $a_*=\tanh(\beta a_*+u)$. Differentiating this equation we find its response to the input, <span id="eq-5-19"></span>
+With a constant input $u$ and $\beta<1$ there is a single fixed point, $a_*=\tanh(\beta a_*+u)$. Differentiating this equation we find its response to the input, <span id="eq-5-20"></span>
 
 $$
 \frac{\mathop{}\!\mathrm{d}a_*}{\mathop{}\!\mathrm{d}u}
- =\frac{1-a_*^2}{1-\beta(1-a_*^2)} , \tag{5.19}
+ =\frac{1-a_*^2}{1-\beta(1-a_*^2)} , \tag{5.20}
 $$
 
-which at $u=0$ is $1/(1-\beta)$. This is the mean-field susceptibility, which diverges when $\beta\to1$. For a constant input there is also an energy, $E_u(a)=\frac12a^2-f_u(a)$, with $f_u(a)=\frac1\beta\log[2\cosh(\beta a+u)]$. Since $f_u$ is convex and $f_u'(a)=\tanh(\beta a+u)$, the argument that led to equation [[nn-llm-chapter-2-memory-and-attention#eq-2-14|(2.14)]] gives <span id="eq-5-20"></span>
+which at $u=0$ is $1/(1-\beta)$. This is the mean-field susceptibility, which diverges when $\beta\to1$. For a constant input there is also an energy, $E_u(a)=\frac12a^2-f_u(a)$, with $f_u(a)=\frac1\beta\log[2\cosh(\beta a+u)]$. Since $f_u$ is convex and $f_u'(a)=\tanh(\beta a+u)$, the argument that led to equation [[nn-llm-chapter-2-memory-and-attention#eq-2-14|(2.14)]] gives <span id="eq-5-21"></span>
 
 $$
-E_u(b)\leq E_u(a)-\frac12(b-a)^2,\qquad b=\tanh(\beta a+u) . \tag{5.20}
+E_u(b)\leq E_u(a)-\frac12(b-a)^2,\qquad b=\tanh(\beta a+u) . \tag{5.21}
 $$
 
 But if the input changes, the energy also changes from one step to the next, and $E_{u_{i+1}}(a_{i+1})-E_{u_i}(a_{i+1})$ can have any sign. A system that receives new information all the time does not have to go down in any fixed energy.
@@ -467,46 +480,46 @@ But if the input changes, the energy also changes from one step to the next, and
 
 ### 5.7.5 Recurrent transformers
 
-There are several ways to combine recurrence and attention. Universal Transformers repeat the same layer several times ([[nn-llm-references#dehghani2019|Dehghani et al. 2019]]), other models carry a memory of past states along the text ([[nn-llm-references#fan2020|Fan et al. 2021]]), and others repeat an internal calculation a variable number of times for each token ([[nn-llm-references#geiping2025|Geiping et al. 2025]]). In the language of section [[nn-llm-chapter-5-training-and-generation#sec-5-3|5.3]], these proposals differ in the index along which the recurrence acts. In the *Recurrent Looped Transformer* proposed by Zhang ([[nn-llm-references#zhang2026rlt|Zhang 2026]]), an encoder calculates a vector $\bm e_i$ for each token and accumulates them in a memory $M_{\leq i}$, while a decoder combines the current vector with its own previous state $\bm s_{i-1}$ and with the stored keys and values $C^D_{i-1}$, <span id="eq-5-21"></span>
+There are several ways to combine recurrence and attention. Universal Transformers repeat the same layer several times ([[nn-llm-references#dehghani2019|Dehghani et al. 2019]]), other models carry a memory of past states along the text ([[nn-llm-references#fan2020|Fan et al. 2021]]), and others repeat an internal calculation a variable number of times for each token ([[nn-llm-references#geiping2025|Geiping et al. 2025]]). In the language of section [[nn-llm-chapter-5-training-and-generation#sec-5-3|5.3]], these proposals differ in the index along which the recurrence acts. In the *Recurrent Looped Transformer* proposed by Zhang ([[nn-llm-references#zhang2026rlt|Zhang 2026]]), an encoder calculates a vector $\bm e_i$ for each token and accumulates them in a memory $M_{\leq i}$, while a decoder combines the current vector with its own previous state $\bm s_{i-1}$ and with the stored keys and values $C^D_{i-1}$, <span id="eq-5-22"></span>
 
 $$
 (\bm s_i,C_i^D)
  =D_\phi\bigl(\operatorname{Merge}(\bm e_i,\bm s_{i-1});
-              M_{\leq i},C_{i-1}^D,i\bigr). \tag{5.21}
+              M_{\leq i},C_{i-1}^D,i\bigr). \tag{5.22}
 $$
 
 The memory and the cache grow with the text, so the evolution of $\bm s_i$ is not the iteration of one map on a space of fixed dimension.
 
 > [!info] Status: a proposal, consulted on 13 September 2026
 >
-> The text that presents this architecture describes it and discusses its dependencies, and it does not report measurements of its performance. We include it as an exercise of reading. The model [[nn-llm-chapter-5-training-and-generation#eq-5-16|(5.16)]] is an independent example, which we chose because we can solve it, and it was not derived from this architecture.
+> The text that presents this architecture describes it and discusses its dependencies, and it does not report measurements of its performance. We include it as an exercise of reading. The model [[nn-llm-chapter-5-training-and-generation#eq-5-17|(5.17)]] is an independent example, which we chose because we can solve it, and it was not derived from this architecture.
 
 <span id="sec-5-7-6"></span>
 
 ### 5.7.6 The chain defined by an attention matrix
 
-Each row of an attention matrix adds to one, and we can think of it as the transition probabilities of a random walk over the positions, $\pi_{n+1}=\pi_nA$. This walk is an auxiliary construction, which the model does not perform. With the causal mask and positive weights it can only go back or stay, so that sooner or later it reaches the first position and stops. Separating this position from the others, <span id="eq-5-22"></span>
+Each row of an attention matrix adds to one, and we can think of it as the transition probabilities of a random walk over the positions, $\pi_{n+1}=\pi_nA$. This walk is an auxiliary construction, which the model does not perform. With the causal mask and positive weights it can only go back or stay, so that sooner or later it reaches the first position and stops. Separating this position from the others, <span id="eq-5-23"></span>
 
 $$
 A=\begin{pmatrix}1&0\\\bm r&Q\end{pmatrix},\qquad
  \bm t=\bm1+Q\bm t
  \quad\Longrightarrow\quad
- \bm t=(I-Q)^{-1}\bm1 , \tag{5.22}
+ \bm t=(I-Q)^{-1}\bm1 , \tag{5.23}
 $$
 
-where $t_i$ is the mean number of steps until the walk that starts at $i$ is absorbed. For a stationary chain in which every transition has a reverse, the quantity <span id="eq-5-23"></span>
+where $t_i$ is the mean number of steps until the walk that starts at $i$ is absorbed. For a stationary chain in which every transition has a reverse, the quantity <span id="eq-5-24"></span>
 
 $$
-\sigma=\sum_{ij}\pi_i A_{ij}\log\frac{\pi_i A_{ij}}{\pi_j A_{ji}} \tag{5.23}
+\sigma=\sum_{ij}\pi_i A_{ij}\log\frac{\pi_i A_{ij}}{\pi_j A_{ji}} \tag{5.24}
 $$
 
 measures the irreversibility. Here it does not help us, since it vanishes in the stationary state, where the walk is stopped at the first position, and it is infinite for the transitions that lead there, which have no reverse.
 
-We can also associate a number with each generated text, minus the logarithm of its probability, <span id="eq-5-24"></span>
+We can also associate a number with each generated text, minus the logarithm of its probability, <span id="eq-5-25"></span>
 
 $$
 \mathcal A[y_{0:T}]
- =-\log P(y_0)-\sum_{i=0}^{T-1}\log P(y_{i+1}\mid y_{\leq i}) , \tag{5.24}
+ =-\log P(y_0)-\sum_{i=0}^{T-1}\log P(y_{i+1}\mid y_{\leq i}) , \tag{5.25}
 $$
 
 which has the form of an action for the path. It tells us how improbable the text is for the model, but to interpret it as work or as entropy production we would need a reversed process and a relation between the transition probabilities and an exchange of energy, as we discuss in section [[nn-llm-chapter-9-diffusion#sec-9-6|9.6]]. In the same way, the repetition of a map is not by itself a renormalization transformation. For this we have to say which degrees of freedom are eliminated, what is rescaled, and which observables are preserved.
@@ -531,13 +544,13 @@ which has the form of an action for the path. It tells us how improbable the tex
 >
 > Consider two answers with $\pi_{\mathrm{ref}}=(1/4,3/4)$, rewards $(r_1,r_2)$ and $T_{\mathrm{KL}}>0$.
 >
-> 1.  Find the solution of [[nn-llm-chapter-5-training-and-generation#eq-5-6|(5.6)]] with a Lagrange multiplier for the condition $\pi_1+\pi_2=1$, and compare with [[nn-llm-chapter-5-training-and-generation#eq-5-7|(5.7)]].
+> 1.  Find the solution of [[nn-llm-chapter-5-training-and-generation#eq-5-7|(5.7)]] with a Lagrange multiplier for the condition $\pi_1+\pi_2=1$, and compare with [[nn-llm-chapter-5-training-and-generation#eq-5-8|(5.8)]].
 >
 > 2.  Show that $T_{\mathrm{KL}}\log(\pi^*_1/\pi_{\mathrm{ref},1})-T_{\mathrm{KL}}\log(\pi^*_2/\pi_{\mathrm{ref},2})=r_1-r_2$, whatever the value of $Z(x)$ is.
 
 > [!todo] <span id="ex-5-4"></span>Exercise 5.4 (Core)
 >
-> Consider SGD in one dimension with the loss $h\theta^2/2$ and independent noise of variance $c/B$ in each gradient. Calculate the stationary variance of $\theta$ for $0<\eta h<2$, and compare with the result of [[nn-llm-chapter-5-training-and-generation#eq-5-14|(5.14)]]. What happens when $\eta h\to2$?
+> Consider SGD in one dimension with the loss $h\theta^2/2$ and independent noise of variance $c/B$ in each gradient. Calculate the stationary variance of $\theta$ for $0<\eta h<2$, and compare with the result of [[nn-llm-chapter-5-training-and-generation#eq-5-15|(5.15)]]. What happens when $\eta h\to2$?
 
 > [!todo] <span id="ex-5-5"></span>Exercise 5.5 (Core)
 >
@@ -545,11 +558,11 @@ which has the form of an action for the path. It tells us how improbable the tex
 
 > [!todo] <span id="ex-5-6"></span>Exercise 5.6
 >
-> A chain with two states starts in each of them with probability $1/2$, keeps its state with probability $3/4$ and changes it with probability $1/4$. Calculate the probability and the cost [[nn-llm-chapter-5-training-and-generation#eq-5-24|(5.24)]] of the path $(+,+,-)$, and those of the reversed path. Does a positive cost say that the process is irreversible?
+> A chain with two states starts in each of them with probability $1/2$, keeps its state with probability $3/4$ and changes it with probability $1/4$. Calculate the probability and the cost [[nn-llm-chapter-5-training-and-generation#eq-5-25|(5.25)]] of the path $(+,+,-)$, and those of the reversed path. Does a positive cost say that the process is irreversible?
 
 > [!todo] <span id="ex-5-7"></span>Exercise 5.7 (Further investigation)
 >
-> For [[nn-llm-chapter-5-training-and-generation#eq-5-16|(5.16)]] with $0<\beta<1$, find a bound for the difference between two histories in which both the initial states and the inputs are different. If $|u_i-\widetilde u_i|\leq\delta$ at every step, what remains after a long time?
+> For [[nn-llm-chapter-5-training-and-generation#eq-5-17|(5.17)]] with $0<\beta<1$, find a bound for the difference between two histories in which both the initial states and the inputs are different. If $|u_i-\widetilde u_i|\leq\delta$ at every step, what remains after a long time?
 
 <span id="sec-5-9"></span>
 
@@ -559,11 +572,11 @@ which has the form of an action for the path. It tells us how improbable the tex
 
 **Checkpoint 2.** For a constant gradient $\widehat m_n\to g$ and $\widehat v_n\to g^2$, and the displacement is $-\eta g/|g|=-\eta\operatorname{sgn}(g)$, of size $\eta$ for any $g$. In SGD it is $-\eta g$. If the loss is multiplied by $10$, the steps of SGD are multiplied by $10$ and those of AdamW do not change.
 
-**Checkpoint 3.** No. In [[nn-llm-chapter-5-training-and-generation#eq-5-7|(5.7)]] the reward multiplies $\pi_{\mathrm{ref}}$ by a finite number, and zero remains zero. The sum in $Z(x)$ runs over all the complete answers, whose number grows exponentially with their length. In the loss of DPO this sum cancels, but to calculate $\pi_\theta(y\mid x)$ we still need the probability of each token of $y$, and each of them contains the normalization over the vocabulary, which has only $V$ terms.
+**Checkpoint 3.** No. In [[nn-llm-chapter-5-training-and-generation#eq-5-8|(5.8)]] the reward multiplies $\pi_{\mathrm{ref}}$ by a finite number, and zero remains zero. The sum in $Z(x)$ runs over all the complete answers, whose number grows exponentially with their length. In the loss of DPO this sum cancels, but to calculate $\pi_\theta(y\mid x)$ we still need the probability of each token of $y$, and each of them contains the normalization over the vocabulary, which has only $V$ terms.
 
 **Checkpoint 4.** In SGD the parameters are random because the mini-batches are chosen at random, and the corpus is fixed. In the Langevin equation the parameters are random because of an external noise of strength $T_{\rm eff}$, and the loss is fixed. In the softmax the token is random because we draw it, and the context and the parameters are fixed.
 
-**Checkpoint 5.** The one with a constant input. With a new token at each step the map changes from one step to the next. A longer history does not guarantee a better memory, because by [[nn-llm-chapter-5-training-and-generation#eq-5-17|(5.17)]] the differences between past states can be forgotten exponentially.
+**Checkpoint 5.** The one with a constant input. With a new token at each step the map changes from one step to the next. A longer history does not guarantee a better memory, because by [[nn-llm-chapter-5-training-and-generation#eq-5-18|(5.18)]] the differences between past states can be forgotten exponentially.
 
 **Exercise [[nn-llm-chapter-5-training-and-generation#ex-5-1|5.1]].** With $h_1=\tanh w$ and $h_2=\tanh(wh_1)$ we have $\delta_2=h_2-y$ and $\delta_1=w(1-h_2^2)\delta_2$. The second use of $w$ contributes $\delta_2(1-h_2^2)h_1$ and the first contributes $\delta_1(1-h_1^2)h_0$. The sum is
 
@@ -574,7 +587,7 @@ $$
 
 **Exercise [[nn-llm-chapter-5-training-and-generation#ex-5-2|5.2]].** Fix the first three spins. In the ring the mean value of $s_4$ is then $\tanh[K(s_3+s_1)]$, by [[nn-llm-chapter-1-prediction-and-loss#eq-1-32|(1.32)]]. Therefore at $\lambda=1$ the average of [[nn-llm-chapter-5-training-and-generation#eq-5-3|(5.3)]] over $s_4$ is zero for each context, and the average over the contexts is also zero. The second derivative of the loss is $K^2\operatorname{sech}^2[K(s_3+\lambda s_1)]>0$, so the average loss is convex and has no other minimum.
 
-**Exercise [[nn-llm-chapter-5-training-and-generation#ex-5-3|5.3]].** (a) The derivative of $\sum_a\pi_ar_a-T_{\mathrm{KL}}\sum_a\pi_a\log(\pi_a/\pi_{\mathrm{ref},a})-\mu(\sum_a\pi_a-1)$ with respect to $\pi_a$ is $r_a-T_{\mathrm{KL}}[\log(\pi_a/\pi_{\mathrm{ref},a})+1]-\mu$. It vanishes for $\pi_a\propto\pi_{\mathrm{ref},a}\mathrm{e}^{r_a/T_{\mathrm{KL}}}$, and the multiplier fixes the normalization. (b) From [[nn-llm-chapter-5-training-and-generation#eq-5-7|(5.7)]], $T_{\mathrm{KL}}\log(\pi^*_a/\pi_{\mathrm{ref},a})=r_a-T_{\mathrm{KL}}\log Z(x)$. The last term is the same for the two answers and cancels in the difference.
+**Exercise [[nn-llm-chapter-5-training-and-generation#ex-5-3|5.3]].** (a) The derivative of $\sum_a\pi_ar_a-T_{\mathrm{KL}}\sum_a\pi_a\log(\pi_a/\pi_{\mathrm{ref},a})-\mu(\sum_a\pi_a-1)$ with respect to $\pi_a$ is $r_a-T_{\mathrm{KL}}[\log(\pi_a/\pi_{\mathrm{ref},a})+1]-\mu$. It vanishes for $\pi_a\propto\pi_{\mathrm{ref},a}\mathrm{e}^{r_a/T_{\mathrm{KL}}}$, and the multiplier fixes the normalization. (b) From [[nn-llm-chapter-5-training-and-generation#eq-5-8|(5.8)]], $T_{\mathrm{KL}}\log(\pi^*_a/\pi_{\mathrm{ref},a})=r_a-T_{\mathrm{KL}}\log Z(x)$. The last term is the same for the two answers and cancels in the difference.
 
 **Exercise [[nn-llm-chapter-5-training-and-generation#ex-5-4|5.4]].** The rule is $\theta_{n+1}=(1-\eta h)\theta_n-\eta\xi_n$, and the noise is independent of $\theta_n$. In the stationary state $\Sigma=(1-\eta h)^2\Sigma+\eta^2c/B$, and
 
@@ -583,7 +596,7 @@ $$
  =\frac{\eta c}{2Bh}\left[1+\frac{\eta h}2+\cdots\right].
 $$
 
-The first term is the one given by [[nn-llm-chapter-5-training-and-generation#eq-5-14|(5.14)]]. The variance diverges when $\eta h\to2$, which is the limit of stability that we found in section [[nn-llm-chapter-1-prediction-and-loss#sec-1-2|1.2]].
+The first term is the one given by [[nn-llm-chapter-5-training-and-generation#eq-5-15|(5.15)]]. The variance diverges when $\eta h\to2$, which is the limit of stability that we found in section [[nn-llm-chapter-1-prediction-and-loss#sec-1-2|1.2]].
 
 **Exercise [[nn-llm-chapter-5-training-and-generation#ex-5-5|5.5]].** For $T=4$, $S_1=\frac14(1+\frac12+\frac13+\frac14)=\frac{25}{48}\simeq0.521$, $S_2=\frac{13}{48}$, $S_3=\frac7{48}$ and $S_4=\frac3{48}$. Since $S_j-S_{j+1}=1/(jT)>0$, the sequence always decreases. The first position already receives $52\%$ of the weight in a uniform attention, so $50\%$ is not a sign of a sink.
 

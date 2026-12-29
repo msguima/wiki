@@ -102,9 +102,9 @@ the dossier preserves, has no authorship record.
 
 The neural-networks course is carried from Marcelo's `courses` repository since
 2026-12-17. Its pages are generated from the LaTeX source of the lecture notes by
-`scripts/carry-neural-networks-course.py`, written by Claude Opus 5.5, so that
-the wiki and the PDF have the same text and the same numbers; only the syllabus
-and the glossary are written here. The notes were written and revised by
+`scripts/carry-neural-networks-course.py`, written by Claude Opus 5.5 and revised
+by Claude Opus 5.6, so that the wiki and the PDF have the same text and the same
+numbers; only the syllabus and the glossary are written here. The notes were written and revised by
 **Codex (OpenAI)**, **Claude (Anthropic)** and **Gemini (Google)** under the
 same supervision, with their disclosure on the title page and in the preface,
 and the revision records in that repository say which model carried out each

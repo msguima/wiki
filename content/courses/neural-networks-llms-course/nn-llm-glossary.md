@@ -2,7 +2,7 @@
 title: "Neural networks and language models — Glossary"
 type: glossary
 course: nn-llm-syllabus
-modified: 2026-12-17
+modified: 2026-12-29
 ---
 
 # Glossary
@@ -41,5 +41,7 @@ A page for looking up the words of machine learning that the notes use. Each ter
 | Overlap | The scalar product of two configurations divided by their size, between two replicas or between a state and a pattern. | [[nn-llm-chapter-6-capacity-and-replicas#sec-6-3-3\|6.3.3]] |
 | Connected four-point function | The part of the four-point function of a random network that the Gaussian approximation misses; it decreases with the width of a layer. | [[nn-llm-chapter-7-wide-networks#sec-7-1-2\|7.1.2]] |
 | Neural tangent kernel | The kernel that gives how the function of a network changes during training by gradient descent. | [[nn-llm-chapter-7-wide-networks#sec-7-3\|7.3]] |
+| Lazy regime | The regime of very wide networks in which this kernel stays constant during training, and the network learns the data with the functions that its neurons already had at the start. | [[nn-llm-chapter-7-wide-networks#sec-7-3\|7.3]] |
+| Interpolation threshold | The number of examples above which a model can no longer pass exactly through all the data. In a linear regression it is the number of parameters. | [[nn-llm-chapter-7-wide-networks#sec-7-4\|7.4]] |
 | Variational autoregressive network | A network that writes the spins of a configuration one at a time, and gives a bound for the free energy. | [[nn-llm-chapter-8-spins-and-free-energy#sec-8-2\|8.2]] |
 | Score of a diffusion model | The gradient of the logarithm of a probability density, which a diffusion model learns. It should not be confused with the score of a token. | [[nn-llm-chapter-9-diffusion#sec-9-4\|9.4]] |

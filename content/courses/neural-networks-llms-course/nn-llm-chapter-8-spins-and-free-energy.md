@@ -6,7 +6,7 @@ aliases:
   - courses/neural-networks-llms-course/notes/week-11-particles-on-a-sphere
   - courses/neural-networks-llms-course/notes/week-12-inverse-potts-and-attention
   - courses/neural-networks-llms-course/notes/week-13-scaling-and-the-standard
-modified: 2026-12-17
+modified: 2026-12-29
 ---
 
 [[nn-llm-chapter-7-wide-networks|← Chapter 7]] · [[nn-llm-syllabus|Course]] · [PDF](https://msguima.github.io/cursos/redes-neurais-llms/notas/neural-networks-language-models-2027.pdf) · [[nn-llm-chapter-9-diffusion|Chapter 9 →]]
@@ -85,13 +85,10 @@ This is minus the logarithm of the *pseudolikelihood*. Each term has only a sum 
 For this we use the decomposition [[nn-llm-chapter-1-prediction-and-loss#eq-1-16|(1.16)]]. Let $Q$ be the distribution that produces the configurations, with $Q(\bm s)>0$ for all of them. The context of each site is the set of the other spins, and the expected loss is <span id="eq-8-4"></span>
 
 $$
-\begin{aligned}
- \mathcal L_{\rm PL}(\theta)
- &=\frac1T\sum_i\operatorname{H}_Q(S_i\mid S_{\setminus i})\\
- &\quad+\frac1T\sum_i
+\begin{aligned}\mathcal L_{\rm PL}(\theta)
+ &=\frac1T\sum_i\operatorname{H}_Q(S_i\mid S_{\setminus i})\\ &\quad+\frac1T\sum_i
  \mathbb E_{\bm S_{\setminus i}\sim Q}
- D\!\left(Q(\cdot\mid\bm S_{\setminus i})\,\middle\|\,P_\theta(\cdot\mid\bm S_{\setminus i})\right). 
-\end{aligned}\tag{8.4}
+ D\!\left(Q(\cdot\mid\bm S_{\setminus i})\,\middle\|\,P_\theta(\cdot\mid\bm S_{\setminus i})\right).\end{aligned} \tag{8.4}
 $$
 
 The first term does not depend on the parameters, and the second vanishes when the model has the same conditional probabilities as the source. If the source is a Potts model this happens at the correct couplings, and therefore they are at the minimum of the expected loss. With a finite number of configurations the likelihood and the pseudolikelihood choose different couplings, which agree when this number grows. In exercise [[nn-llm-chapter-8-spins-and-free-energy#ex-8-3|8.3]] we compare them for three spins.
@@ -128,7 +125,7 @@ That is, $A$ says how strongly each pair of sites interacts, and $U$ says which 
 >
 > *All the sites are equivalent.* Take now $A_{ij}=1/(T-1)$ for $j\neq i$ and $U=KI_q$. Then $z_i(a)=Kn_a/(T-1)$, where $n_a$ is the number of the other spins that have the color $a$. Each spin prefers the most frequent colors, and the distance between the sites has no importance. This is the Potts model with infinite range, which mean-field theory solves when $T\to\infty$. For $T=2$, $q=2$ and $K=\log3$, a spin is equal to the other with probability $3/4$.
 
-Not every set of couplings can be written in this way. The weights of a softmax are positive and add to one, and $U$ is the same for all the pairs. A coupling equal to zero requires a mask, and in a spin glass, where some of the bonds are ferromagnetic and others are antiferromagnetic, we need at least one head for each sign. Also, the conditional probabilities of the different sites come from the same distribution only if $J_{ij}(a,b)=J_{ji}(b,a)$, for instance when $A$ and $U$ are symmetric.
+Not every set of couplings can be written in this way. The weights of a softmax are positive and add to one, and $U$ is the same for all the pairs. A coupling equal to zero requires a mask, and in a spin glass, where some of the bonds are ferromagnetic and others are antiferromagnetic, we need at least one head for each sign. Also, the conditional probabilities of the different sites come from the same distribution only if $J_{ij}(a,b)$ and $J_{ji}(b,a)$ are equal, apart from terms that depend on only one of the two colors. (We will see in section [[nn-llm-chapter-8-spins-and-free-energy#sec-8-1-3|8.1.3]] that these terms do not describe an interaction.) This is the case, for instance, when $A$ and $U$ are symmetric.
 
 In an ordinary head the weights depend on the vectors, and therefore on the colors. The product $A_{ij}U$ is then a function of all the spins, and the scores contain interactions among many of them. Rende and collaborators trained several networks with configurations of a Potts model. One ordinary layer did not reach the smallest possible loss, three layers came closer to it, and a single layer of factored attention recovered the couplings. They also calculated the error of this layer with the replica method, and found the peak at the interpolation threshold that we studied in section [[nn-llm-chapter-7-wide-networks#sec-7-4|7.4]].
 
@@ -251,7 +248,16 @@ $$
  =\left\langle \left[\log w(\bm s)-b\right]\nabla_\theta\log p_\theta(\bm s)\right\rangle_\theta . \tag{8.14}
 $$
 
-The average is taken over configurations written by the network itself. To read the formula we note that $\log w-\log Z=\log(\pi/p_\theta)$, so that a configuration received a probability that is too small when $\log w>\log Z$. With $b=\log Z$ the bracket would have exactly this meaning, and a step of gradient descent would favor the configurations that deserve more probability. But we do not know $Z$, and in its place we use the mean value of $\log w$. This does not change the average, only its fluctuations, and the price is that the sign of the bracket no longer tells us the fate of each configuration. Take for instance three configurations with $Z=1$, $p_\theta=(0.60,0.30,0.10)$ and $\pi=(0.30,0.28,0.42)$. The second has $\log w\simeq-0.07$, so that its probability is already too large, but this is above the mean value of $\log w$, which is $-0.29$. What has a meaning is the sum over many configurations. When a language model is trained with a reward, this is also the derivative that is used.
+The average is taken over configurations written by the network itself. To read the formula we note that $\log w-\log Z=\log(\pi/p_\theta)$, so that a configuration received a probability that is too small when $\log w>\log Z$. With $b=\log Z$ the bracket would have this meaning for each configuration. But we do not know $Z$, and in its place we use the mean value of $\log w$. This does not change the average, only its fluctuations.
+
+What does the average do with each configuration? Suppose that every configuration $c$ has its own score $z_c$, with $p_c=\mathrm{e}^{z_c}/\sum_a\mathrm{e}^{z_a}$. Since $\partial\log p_c/\partial z_a=\delta_{ca}-p_a$, for any value of $b$ equation [[nn-llm-chapter-8-spins-and-free-energy#eq-8-14|(8.14)]] gives
+
+$$
+-\beta\,\frac{\partial F_\theta}{\partial z_a}
+ =p_a\left[\log w_a-\left\langle \log w\right\rangle_\theta\right] .
+$$
+
+That is, each configuration is compared with the mean value of $\log w$, which is smaller than $\log Z$ until the network is exact. Take for instance three configurations with $Z=1$, $p_\theta=(0.60,0.30,0.10)$ and $\pi=(0.30,0.28,0.42)$. The mean value of $\log w$ is $-0.29$, and the scores change in proportion to $(-0.240,0.067,0.173)$. The probability of the second configuration is already too large, and nevertheless it first increases, from $0.30$ to $0.36$, because what the first loses is divided between the other two. Only later does it decrease to $0.28$. When a language model is trained with a reward, this is also the derivative that is used.
 
 It is interesting to compare this with training on data. In section [[nn-llm-chapter-5-training-and-generation#sec-5-1|5.1]] we saw that each new observation changes the parameters even when the model is already correct, and that only the average of the derivative vanishes. Here, if the network is exact, $\log w=\log Z$ in all the configurations, and with $b=\log Z$ each of them gives zero. The data only tell us which configurations appeared, while now we know the energy of each configuration and can compare it with the probability that it received.
 
@@ -548,11 +554,11 @@ The particles move like overdamped particles in the potential $-\Phi$, and $1/Z_
 
 ### 8.5.1 Two particles
 
-When $\beta\to0$ all the weights are equal to $1/T$. For two particles, with $c=\bm x_1\cdot\bm x_2$, the equations are
+When $\beta\to0$ all the weights are equal to $1/T$. For two particles, with $c=\bm x_1\cdot\bm x_2$, the equations are <span id="eq-8-26"></span>
 
 $$
 \dot{\bm x}_1=\frac12(\bm x_2-c\bm x_1),\qquad
- \dot{\bm x}_2=\frac12(\bm x_1-c\bm x_2).
+ \dot{\bm x}_2=\frac12(\bm x_1-c\bm x_2). \tag{8.26}
 $$
 
 Then $\dot c=\dot{\bm x}_1\cdot\bm x_2+\bm x_1\cdot\dot{\bm x}_2=\frac12(1-c^2)+\frac12(1-c^2)$, that is, <span id="eq-8-27"></span>
@@ -585,19 +591,19 @@ For equal weights these are the Kuramoto equations for oscillators with the same
 
 ### 8.5.2 Many particles
 
-When there are many particles we can describe them by a density on the sphere. For $\mu_T=\frac1T\sum_i\delta_{\bm x_i}$ the velocity of a particle at the point $x$ is
+When there are many particles we can describe them by a density on the sphere. For $\mu_T=\frac1T\sum_i\delta_{\bm x_i}$ the velocity of a particle at the point $x$ is <span id="eq-8-29"></span>
 
 $$
 v[\mu](x)=(I-xx^{\mathsf T})
        \frac{\int\mathrm{e}^{\beta x\cdot y}y\,\mu(\mathop{}\!\mathrm{d}y)}
-            {\int\mathrm{e}^{\beta x\cdot y}\,\mu(\mathop{}\!\mathrm{d}y)},
+            {\int\mathrm{e}^{\beta x\cdot y}\,\mu(\mathop{}\!\mathrm{d}y)}, \tag{8.29}
 $$
 
-and the conservation of the number of particles gives the continuity equation
+and the conservation of the number of particles gives the continuity equation <span id="eq-8-30"></span>
 
 $$
 \partial_s\mu+\operatorname{div}_{\mathbb S^{d-1}}
-                     (\mu v[\mu])=0.
+                     (\mu v[\mu])=0. \tag{8.30}
 $$
 
 With a sum of delta functions these equations are exact. To replace it by a smooth density we have to take the limit of a large number of tokens, and to know up to which depth the approximation is valid.
@@ -614,15 +620,15 @@ Dong, Cordonnier and Loukas studied a network that has only layers of attention,
 
 To predict a token a model can use the position of the previous ones or their content. A rule that always copies the previous token uses the position. The induction head of section [[nn-llm-chapter-4-weights-and-circuits#sec-4-4|4.4]] looks for an equal token, wherever it is, and uses the content. Suppose that both strategies work for a certain set of data. Which one does the model learn, and can it change from one to the other when the number of examples increases?
 
-To answer we need a situation in which the two can be distinguished. One possibility is to produce the data with a rule that uses the content of the tokens in a known direction $\bm w_*$, and to compare it with the direction $\bm w$ that the model learned,
+To answer we need a situation in which the two can be distinguished. One possibility is to produce the data with a rule that uses the content of the tokens in a known direction $\bm w_*$, and to compare it with the direction $\bm w$ that the model learned, <span id="eq-8-31"></span>
 
 $$
 m_{\rm content}
  =\frac{\left|\bm w\cdot\bm w_*\right|}
-        {\left\lVert\bm w\right\rVert\left\lVert\bm w_*\right\rVert}.
+        {\left\lVert\bm w\right\rVert\left\lVert\bm w_*\right\rVert}. \tag{8.31}
 $$
 
-This is an order parameter of the same type as the overlap with a pattern in the Hopfield model. Cui and collaborators studied a model of attention in which this calculation can be done ([[nn-llm-references#cui2024|Cui et al. 2024]]). The queries and the keys use the same matrix, with a small rank, and the dimension and the number of examples go to infinity with a fixed ratio $\alpha$. When $\alpha$ increases, the minimum of the loss goes from a solution that uses the position to a solution that uses the content, and in this limit the change is a phase transition.
+This is an order parameter of the same type as the overlap with a pattern in the Hopfield model. Cui and collaborators studied a model of attention in which this calculation can be done ([[nn-llm-references#cui2024|Cui et al. 2024]]). The queries and the keys use the same matrix, with a small rank, and the dimension and the number of examples go to infinity with a fixed ratio $\alpha$. In the simplest case the rank is one, and the score of a pair of tokens is proportional to $(\bm w\cdot\bm h_i)(\bm w\cdot\bm h_j)$. Each vector is the sum of the content of the token and a fixed mark of its position, $\bm h_j=\bm c_j+\bm p_j$. If $\bm w$ is aligned with the marks the head looks at the positions, and if it is aligned with $\bm w_*$ it looks at the content. There are then two overlaps to follow, and the rule that produces the data mixes the two types of information. The loss has two minima, and in each of them one of the overlaps vanishes. When $\alpha$ increases, the lowest of the two goes from the solution that uses the position to the solution that uses the content, and in this limit the change is a phase transition.
 
 To see what an effective theory of this change would look like, consider <span id="eq-8-32"></span>
 
@@ -781,10 +787,10 @@ so that the probability is $\frac{304}{353}$, as before. (c) For small values $K
 
 **Exercise [[nn-llm-chapter-8-spins-and-free-energy#ex-8-6|8.6]].** The matrix of the scalar products, $\left(\begin{smallmatrix}1&c\\c&1\end{smallmatrix}\right)$, has eigenvalues $1\pm c$, which are the squared singular values, and the formula follows from [[nn-llm-chapter-8-spins-and-free-energy#eq-8-22|(8.22)]]. At $c=-1$ the rank is one and the mean direction vanishes, while in the consensus the rank is also one and $\left\lVert\bm m\right\rVert=1$.
 
-**Exercise [[nn-llm-chapter-8-spins-and-free-energy#ex-8-7|8.7]].** The weight that each particle gives to the other is $1/[1+\mathrm{e}^{\beta(1-c)}]$, and
+**Exercise [[nn-llm-chapter-8-spins-and-free-energy#ex-8-7|8.7]].** The weight that each particle gives to the other is $1/[1+\mathrm{e}^{\beta(1-c)}]$, and <span id="eq-8-36"></span>
 
 $$
-\dot c=\frac{2(1-c^2)}{1+\mathrm{e}^{\beta(1-c)}} .
+\dot c=\frac{2(1-c^2)}{1+\mathrm{e}^{\beta(1-c)}} . \tag{8.36}
 $$
 
 For $\beta=0$ this is equation [[nn-llm-chapter-8-spins-and-free-energy#eq-8-27|(8.27)]]. When $\beta$ increases the velocity decreases for any $c$ between $-1$ and $1$, because each particle gives more weight to itself. The final state is the same, and it takes longer to reach it.

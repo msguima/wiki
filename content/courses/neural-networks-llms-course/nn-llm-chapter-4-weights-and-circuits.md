@@ -2,7 +2,7 @@
 title: "4. Memory in the weights and computation in context"
 type: course-note
 course: nn-llm-syllabus
-modified: 2026-12-17
+modified: 2026-12-29
 ---
 
 [[nn-llm-chapter-3-transformer-block|← Chapter 3]] · [[nn-llm-syllabus|Course]] · [PDF](https://msguima.github.io/cursos/redes-neurais-llms/notas/neural-networks-language-models-2027.pdf) · [[nn-llm-chapter-5-training-and-generation|Chapter 5 →]]
@@ -60,6 +60,10 @@ There are two differences with respect to attention. In attention the keys and t
 >
 > Take $d=d_f=2$, no bias, and the response $f(z)=\mathop{\mathrm{ReLU}}(z)=\max(0,z)$, known as the rectified linear unit. The keys are $\bm k_1=(1,0)$ and $\bm k_2=(0,1)$, and the values are $\bm v_1=(0,3)$ and $\bm v_2=(-2,0)$. For $\bm h=(2,-1)$ the first neuron receives $\bm k_1\cdot\bm h=2$ and responds with $2$, while the second receives $-1$ and does not respond. The layer writes $2\bm v_1=(0,6)$. Note that what is written does not have to resemble what was recognized, since the neuron looked at the first component and wrote in the second.
 
+> [!example] Worked example: A neuron that answers a question
+>
+> We can now build a neuron for the question of the beginning of the chapter. Suppose that attention has already brought to the last position two orthogonal unit vectors, $\bm e_1$, which says that the text asks for a capital, and $\bm e_2$, which says that the country is Brazil. A neuron with the ReLU, the key $\bm k=\bm e_1+\bm e_2$ and the bias $-1$ responds with $1+1-1=1$ when both are present, and with zero when only one of them is, as in a question about the capital of another country. Its value is $\bm v=4\bm u$, where $\bm u$ is a vector that the readout converts into one unit of score for *Brasília* and zero for the other tokens. When the neuron is active this score increases by $4$, and the ratio between the probability of *Brasília* and that of any other token is multiplied by $\mathrm{e}^4\simeq55$. The fact is kept in one row of $W_1$ and one column of $W_2$. This is our construction, and how a trained model keeps a fact is a question for experiments.
+
 Equation [[nn-llm-chapter-4-weights-and-circuits#eq-4-1|(4.1)]] is an identity, but to say that a trained network uses it as a memory is a statement about the network, and it has to be tested. Geva and collaborators studied a model with $16$ layers, trained on texts of Wikipedia ([[nn-llm-references#geva2021|Geva et al. 2021]]). They chose $160$ hidden neurons at random, found for each one the $25$ passages of the training texts that activated it most strongly, and asked people to look for something in common in these passages. At least one pattern was found for every neuron, $3.6$ on average, and between $65\%$ and $80\%$ of the passages contained one of the patterns. In the first layers the patterns were related to the last words of the passage, and in the last layers to its subject. This is evidence that the neurons respond to things that we can recognize, and it leaves open how the model combines hundreds of active neurons to produce an answer.
 
 <span id="sec-4-1-1"></span>
@@ -108,9 +112,9 @@ In a space with $d$ dimensions there are at most $d$ orthogonal directions. If e
 
 **Figure 4.1.** Three properties represented in a plane. When only one is present, its projections on the other two directions are negative and the ReLU eliminates them. When two are present, each one reduces the reading of the other.
 
-This way of keeping more properties than dimensions is called *superposition* ([[nn-llm-references#elhage2022|Elhage et al. 2022]]), and in our example it works because the wrong signals are negative. But this cannot take us very far, since in $d$ dimensions there are at most $2d$ directions whose products with each other are all negative or zero. To have many more properties than dimensions we need another mechanism, and it appears when $d$ is large.
+This way of keeping more properties than dimensions is called *superposition* ([[nn-llm-references#elhage2022|Elhage et al. 2022]]), and in our example it works because the wrong signals are negative. But this cannot take us very far, since in $d$ dimensions there are at most $2d$ directions whose products with each other are all negative or zero. To see why, we take one of these directions, $\bm w_c$, and project the others on the space orthogonal to it. The products of the projections, $\bm w_a\cdot\bm w_b-(\bm w_a\cdot\bm w_c)(\bm w_b\cdot\bm w_c)$, are still negative or zero, and the only projection that can vanish is that of the direction opposite to $\bm w_c$. Therefore for each dimension that we remove we lose at most two directions, and in one dimension there are only two. To have many more properties than dimensions we need another mechanism, and it appears when $d$ is large.
 
-Two random directions in a space with many dimensions are almost orthogonal. The product of two independent random unit vectors has zero mean and variance $1/d$, and for large $d$ its distribution is close to a Gaussian, so that the probability that it is larger than $\epsilon$ in absolute value is at most of order $\mathrm{e}^{-d\epsilon^2/2}$. Among $m$ directions there are about $m^2/2$ pairs, and we expect no pair above $\epsilon$ as long as $m^2\mathrm{e}^{-d\epsilon^2/2}$ is small, that is, up to
+Two random directions in a space with many dimensions are almost orthogonal. The squares of the $d$ components of a unit vector add to one, so that the product of two independent random unit vectors has zero mean and variance $1/d$. For large $d$ its distribution is close to a Gaussian, so that the probability that it is larger than $\epsilon$ in absolute value is at most of order $\mathrm{e}^{-d\epsilon^2/2}$. Among $m$ directions there are about $m^2/2$ pairs, and we expect no pair above $\epsilon$ as long as $m^2\mathrm{e}^{-d\epsilon^2/2}$ is small, that is, up to
 
 $$
 m\sim\mathrm{e}^{d\epsilon^2/4} .
@@ -182,7 +186,11 @@ $$
 \end{array} \tag{4.3}
 $$
 
-The last position holds an $A$, it finds an $A$ in the third row only at position $2$, and the token at this position is $B$.
+The last position holds an $A$, it finds an $A$ in the third row only at position $2$, and the token at this position is $B$. Figure [[nn-llm-chapter-4-weights-and-circuits#fig-4-2|4.2]] shows the two steps.
+
+<span id="fig-4-2"></span>![[nn-llm-fig-4-2.svg|Figure 4.2]]
+
+**Figure 4.2.** The two layers that complete the pattern. The lower row has the tokens. In the first layer each position looks at the previous one and records its token (blue arrows). In the second layer the last $A$ looks for the position that came after an $A$, and brings the token that is there (red arrow).
 
 > [!example] Board calculation: the circuit with its matrices
 >

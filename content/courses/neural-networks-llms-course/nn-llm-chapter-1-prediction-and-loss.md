@@ -6,7 +6,7 @@ aliases:
   - courses/neural-networks-llms-course/notes/week-01-inferring-a-distribution
   - courses/neural-networks-llms-course/notes/week-02-transfer-matrix-and-finite-text
   - courses/neural-networks-llms-course/nn-llm-start-here
-modified: 2026-12-17
+modified: 2026-12-29
 ---
 
 [[nn-llm-preface|← Preface]] · [[nn-llm-syllabus|Course]] · [PDF](https://msguima.github.io/cursos/redes-neurais-llms/notas/neural-networks-language-models-2027.pdf) · [[nn-llm-chapter-2-memory-and-attention|Chapter 2 →]]
@@ -17,7 +17,7 @@ modified: 2026-12-17
 
 > [!note] Study tracks for Lectures 1 and 2
 >
-> *At the board:* Lecture 1 follows section [[nn-llm-chapter-1-prediction-and-loss#sec-1-1|1.1]] and section [[nn-llm-chapter-1-prediction-and-loss#sec-1-2|1.2]], up to the loss of a whole text in equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-11|(1.11)]]. The bound on the size of a step, equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-9|(1.9)]], can be left for reading. Lecture 2 covers section [[nn-llm-chapter-1-prediction-and-loss#sec-1-3|1.3]], the Gibbs form of the probabilities in section [[nn-llm-chapter-1-prediction-and-loss#sec-1-4|1.4]] as far as equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-24|(1.24)]], the chain with two letters of section [[nn-llm-chapter-1-prediction-and-loss#sec-1-6|1.6]] and the four spins of section [[nn-llm-chapter-1-prediction-and-loss#sec-1-6-2|1.6.2]].\
+> *At the board:* Lecture 1 follows section [[nn-llm-chapter-1-prediction-and-loss#sec-1-1|1.1]] and section [[nn-llm-chapter-1-prediction-and-loss#sec-1-2|1.2]], up to the loss of a whole text in equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-11|(1.11)]]. The bound on the size of a step, equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-9|(1.9)]], can be left for reading. Lecture 2 covers section [[nn-llm-chapter-1-prediction-and-loss#sec-1-3|1.3]], the Gibbs form of the probabilities in section [[nn-llm-chapter-1-prediction-and-loss#sec-1-4|1.4]], up to the end of the subsection on learning a set of scores, the chain with two letters of section [[nn-llm-chapter-1-prediction-and-loss#sec-1-6|1.6]] and the four spins of section [[nn-llm-chapter-1-prediction-and-loss#sec-1-6-2|1.6.2]].\
 > *Further reading in this chapter:* the decoding temperature (section [[nn-llm-chapter-1-prediction-and-loss#sec-1-4-2|1.4.2]]), to which we return in chapter [[nn-llm-chapter-5-training-and-generation|5]]; perplexity and mutual information (section [[nn-llm-chapter-1-prediction-and-loss#sec-1-5|1.5]]); the transfer matrix for an arbitrary finite memory (section [[nn-llm-chapter-1-prediction-and-loss#sec-1-6-3|1.6.3]]); the correlations measured in real texts (section [[nn-llm-chapter-1-prediction-and-loss#sec-1-7|1.7]]); the entropy rate and the construction of the tokens (section [[nn-llm-chapter-1-prediction-and-loss#sec-1-8|1.8]]).\
 > *Optional browser demonstrations:* Experiments 1 and 2 of the [page of demonstrations](https://msguima.github.io/redes-neurais-llms/) show the fit of a model with two outcomes and the chain with two letters.
 
@@ -82,12 +82,9 @@ We now carry out this calculation in the smallest example that is still interest
 > *From the vector to the probabilities.* We take the two components of $\bm h_2^{(1)}$ as the scores of the two letters, $z_A=w$ and $z_B=2-w$. A score can be any real number and the scores do not add to one, so to obtain probabilities we take their exponentials, which are positive, and divide by the sum,
 >
 > $$
-> \begin{aligned}
->  p_\theta(B\mid AB)
+> \begin{aligned}p_\theta(B\mid AB)
 >  &=\frac{\mathrm{e}^{2-w}}{\mathrm{e}^w+\mathrm{e}^{2-w}}
->  =\frac{1}{1+\mathrm{e}^{-2(1-w)}}\simeq0.792412,\\
->  p_\theta(A\mid AB)&=1-p_\theta(B\mid AB)\simeq0.207588.
-> \end{aligned}
+>  =\frac{1}{1+\mathrm{e}^{-2(1-w)}}\simeq0.792412,\\ p_\theta(A\mid AB)&=1-p_\theta(B\mid AB)\simeq0.207588.\end{aligned}
 > $$
 >
 > *Changing the first letter.* If the context is $BB$, the two positions hold the same vector, and their average is this same vector for any value of the weights. The last position ends with $(0,2)^{\mathsf T}$, and $p_\theta(B\mid BB)=\mathrm{e}^2/(1+\mathrm{e}^2)\simeq0.880797$. The last letter is the same in the two contexts, and therefore the difference between the two predictions comes from the first one, which reached the last position through the average.
@@ -159,17 +156,18 @@ $$
 
 where $\widehat m$ is the mean of the observed signs. This function is called the *training loss*. It is the average over the observations of the number $-\log p$ that we used to evaluate the prediction of the previous section, and now we see where the logarithm comes from. Note also that the observations enter only through their mean.
 
-To find the minimum we differentiate with respect to $\theta$, <span id="eq-1-6"></span><span id="eq-1-7"></span>
+To find the minimum we differentiate with respect to $\theta$, <span id="eq-1-6"></span>
 
 $$
-\begin{align}
-\frac{\mathop{}\!\mathrm{d}\widehat{\mathcal L}}{\mathop{}\!\mathrm{d}\theta}
- &=\tanh\theta-\widehat m
- =\left\langle s\right\rangle_\theta-\widehat m, \tag{1.6}\\
-\frac{\mathop{}\!\mathrm{d}^2\widehat{\mathcal L}}{\mathop{}\!\mathrm{d}\theta^2}
- &=\operatorname{sech}^2\theta
+\frac{\mathop{}\!\mathrm{d}\widehat{\mathcal L}}{\mathop{}\!\mathrm{d}\theta}=\tanh\theta-\widehat m
+ =\left\langle s\right\rangle_\theta-\widehat m, \tag{1.6}
+$$
+
+<span id="eq-1-7"></span>
+
+$$
+\frac{\mathop{}\!\mathrm{d}^2\widehat{\mathcal L}}{\mathop{}\!\mathrm{d}\theta^2}=\operatorname{sech}^2\theta
  =\operatorname{Var}_\theta(s)>0. \tag{1.7}
-\end{align}
 $$
 
 The first derivative is the difference between the mean predicted by the model and the mean observed in the data, and therefore at the minimum the two means are equal. The second derivative is the variance of $s$ in the model, which is positive for every finite $\theta$, so the loss has at most one minimum, and it exists whenever $|\widehat m|<1$. Both relations are familiar from statistical mechanics, where the derivatives of $\log Z$ with respect to the field give the magnetization and its fluctuations.
@@ -251,7 +249,7 @@ A small training loss tells us that the model describes well the observations th
 
 ### 1.3.1 The loss we would like to control
 
-To write the loss on texts that we have not seen, we need a name for whatever produces the texts, and we call it the *source*. This is an idealization, in which we imagine a mechanism that produces pairs formed by a context $c$ and the next token $x$ with fixed probabilities $q(c,x)$, and regard our corpus as a finite sample of it. We never observe the source itself. From $q(c,x)$ we obtain the probability of each context and the probability of the next token given the context,
+To write the loss on texts that we have not seen, we need a name for whatever produces the texts, and we call it the *source*. This is an idealization, in which we imagine a mechanism that produces pairs formed by a context $c$ and the next token $x$ with fixed probabilities $q(c,x)$, and regard our corpus as a finite sample of it. We never observe the source itself. A text with $T$ tokens gives $T$ of these pairs, one for each position, and we can imagine that a pair is produced by drawing a text and then one of its positions at random. The context $c$ is then the beginning of a text, with any length from $0$ to $T-1$, and $q(c,x)$ is $1/T$ times the probability that a text begins with $c$ followed by $x$. From $q(c,x)$ we obtain the probability of each context and the probability of the next token given the context,
 
 $$
 q(c)=\sum_xq(c,x),
@@ -266,9 +264,9 @@ $$
 =-\sum_c q(c)\sum_xq(x\mid c)\log p_\theta(x\mid c). \tag{1.12}
 $$
 
-This is the *expected loss*, also called the conditional cross-entropy between the source and the model. For a given context $c$, the inner sum is the average of $-\log p_\theta(x\mid c)$ over the tokens that the source produces after $c$, and the outer sum averages the result over the contexts. That is, Equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-12|(1.12)]] is the loss that the model would have on an unlimited amount of new text from the same source, while Equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-11|(1.11)]] is its loss on the text that we have.
+This is the *expected loss*, also called the conditional cross-entropy between the source and the model. For a given context $c$, the inner sum is the average of $-\log p_\theta(x\mid c)$ over the tokens that the source produces after $c$, and the outer sum averages the result over the contexts. That is, Equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-12|(1.12)]] is the average of Equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-11|(1.11)]] over all the texts that the source can produce. It is the loss that the model would have on an unlimited amount of new text, while Equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-11|(1.11)]] is its loss on the text that we have.
 
-For a fixed model, the loss calculated on a sample approaches the expected loss as the sample grows, under suitable conditions, for instance if the sequence of pairs is stationary and ergodic. But this argument does not apply to the training loss, because the model was chosen with the help of the same sample on which it is evaluated. This is why we keep an evaluation set.
+For a fixed model, the loss calculated on a sample approaches the expected loss as the sample grows. If the sample has many independent texts, this is the law of large numbers. With a single long text we need more hypotheses, because the contexts keep growing and never repeat, and it is enough that the model has a maximum length of context and that the source is stationary and ergodic. But none of this applies to the training loss, because the model was chosen with the help of the same sample on which it is evaluated. This is why we keep an evaluation set.
 
 <span id="sec-1-3-2"></span>
 
@@ -296,11 +294,8 @@ where in the last step we used that $p$ is normalized over a set at least as lar
 Now fix a context $c$, and add and subtract $\log q(x\mid c)$ in the inner average of Equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-12|(1.12)]], <span id="eq-1-15"></span>
 
 $$
-\begin{aligned}
--\sum_xq(x\mid c)\log p_\theta(x\mid c)
-&=-\sum_xq(x\mid c)\log q(x\mid c)\\
-&\quad+\sum_xq(x\mid c)\log\frac{q(x\mid c)}{p_\theta(x\mid c)}. 
-\end{aligned}\tag{1.15}
+\begin{aligned}-\sum_xq(x\mid c)\log p_\theta(x\mid c)
+&=-\sum_xq(x\mid c)\log q(x\mid c)\\ &\quad+\sum_xq(x\mid c)\log\frac{q(x\mid c)}{p_\theta(x\mid c)}.\end{aligned} \tag{1.15}
 $$
 
 The first term depends only on the source, and it is the entropy of the token that follows $c$. The second term is the relative entropy [[nn-llm-chapter-1-prediction-and-loss#eq-1-13|(1.13)]] between the probabilities of the source and those of the model in this context. Averaging over the contexts we obtain <span id="eq-1-16"></span>
@@ -554,7 +549,9 @@ $$
 a=\frac{\mathrm{e}^{-K}}{2\cosh K},\qquad 1-2a=\tanh K ,
 $$
 
-and the correlation length is $\xi=-1/\log\tanh K$, the known result for the chain. Note that it was easy to go from one matrix to the other because all the columns of $\mathsf V$ have the same sum. In a magnetic field this is no longer true, and to obtain the transition probabilities we also need the eigenvector associated with the largest eigenvalue.
+and the correlation length is $\xi=-1/\log\tanh K$, the known result for the chain.
+
+Why does this division give the probability of the next spin? The Boltzmann weight of the chain also contains the spins that come after $s'$, and we have to sum over them. We start from the last one. Its only neighbor is the spin before it, and the sum gives $2\cosh K$ for the two values of this neighbor. The same happens with the spin before the last, and so on until we arrive at $s'$. Therefore the spins that come later contribute the same factor for $s'=+1$ and for $s'=-1$, this factor cancels in the normalization, and what remains is $p(s'\mid s)=\mathrm{e}^{Ks's}/(2\cosh K)$. Note that we used that all the columns of $\mathsf V$ have the same sum. In a magnetic field this is no longer true, and to obtain the transition probabilities we also need the eigenvector associated with the largest eigenvalue.
 
 <span id="sec-1-6-2"></span>
 
@@ -604,13 +601,16 @@ A bigram model knows only $s_3$ and cannot distinguish the two contexts, and a t
 
 ### 1.6.3 The general case of a finite memory
 
-*(Further reading.)* We now consider an arbitrary vocabulary and a model that remembers the last $n-1$ tokens. As in a spin chain with interactions beyond the nearest neighbors, we group these tokens into a single state, <span id="eq-1-33"></span><span id="eq-1-34"></span>
+*(Further reading.)* We now consider an arbitrary vocabulary and a model that remembers the last $n-1$ tokens. As in a spin chain with interactions beyond the nearest neighbors, we group these tokens into a single state, <span id="eq-1-33"></span>
 
 $$
-\begin{align}
-s_t&=(x_{t-n+2},\ldots,x_t)\in\mathcal{V}^{n-1}, \tag{1.33}\\
-\mathsf T_{s's}&=\mathbb{P}(s_{t+1}=s'\mid s_t=s), \tag{1.34}
-\end{align}
+s_t=(x_{t-n+2},\ldots,x_t)\in\mathcal{V}^{n-1}, \tag{1.33}
+$$
+
+<span id="eq-1-34"></span>
+
+$$
+\mathsf T_{s's}=\mathbb{P}(s_{t+1}=s'\mid s_t=s), \tag{1.34}
 $$
 
 for $n\geq2$. At each step the oldest token leaves the state and the new one enters. There are $V^{n-1}$ states, and from each one only $V$ of them can be reached in one step. The matrix $\mathsf T$ is in general not symmetric, and it may even fail to be diagonalizable.
@@ -651,13 +651,10 @@ where $p_d(a,b)$ is the probability of finding $a$ at one position and $b$ at a 
 To relate $I(d)$ to the correlations that we calculated before, we suppose that the dependence is weak, write $p_d(a,b)=p(a)p(b)[1+\varepsilon_{ab}(d)]$ and expand the logarithm, <span id="eq-1-38"></span>
 
 $$
-\begin{aligned}
-I(d)&=\sum_{a,b}p(a)p(b)
+\begin{aligned}I(d)&=\sum_{a,b}p(a)p(b)
  \left[\varepsilon_{ab}+\frac12\varepsilon_{ab}^2
- +\mathcal{O}(\varepsilon_{ab}^3)\right]\\
-&=\frac12\sum_{a,b}p(a)p(b)\varepsilon_{ab}^2
- +\mathcal{O}(\|\varepsilon\|^3), 
-\end{aligned}\tag{1.38}
+ +\mathcal{O}(\varepsilon_{ab}^3)\right]\\ &=\frac12\sum_{a,b}p(a)p(b)\varepsilon_{ab}^2
+ +\mathcal{O}(\|\varepsilon\|^3),\end{aligned} \tag{1.38}
 $$
 
 where the linear term vanishes because $p_d(a,b)$ and $p(a)p(b)$ are both normalized. If at large distances a single mode dominates, $\varepsilon\propto\lambda_2^d$, we obtain <span id="eq-1-39"></span>
@@ -707,7 +704,7 @@ $$
 
 where $\operatorname{H}(X_1,\ldots,X_T)$ is the entropy of a block of $T$ symbols, given by Equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-27|(1.27)]] with the single token replaced by the whole block. To see that the two limits are equal we use the chain rule, which writes the entropy of the block as the sum $\sum_{t=1}^{T}h_{t-1}$ of the conditional entropies that we have just defined. The second expression is therefore the average of the first $T$ terms of a sequence that converges, and this average converges to the same limit. We used that the source is stationary when we identified each term of the sum with one of the $h_k$. To estimate $h$ from a single long text we also need ergodicity, and a real text, in which the subject changes, may not satisfy these conditions.
 
-Shannon estimated this quantity for printed English by asking people to guess the next letter of a text ([[nn-llm-references#shannon1951|Shannon 1951]]), using the theory that he had developed a few years earlier ([[nn-llm-references#shannon1948|Shannon 1948]]). The number of attempts needed to find each letter tells us how predictable the text is. Today a language model can take the place of the person who guesses. By Equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-16|(1.16)]] its expected loss is an upper bound for the conditional entropy of the source, and a better model gives a better bound.
+Shannon estimated this quantity for printed English by asking people to guess the next letter of a text ([[nn-llm-references#shannon1951|Shannon 1951]]), using the theory that he had developed a few years earlier ([[nn-llm-references#shannon1948|Shannon 1948]]). The number of attempts needed to find each letter tells us how predictable the text is. If the $27$ symbols of his alphabet, the letters and the space, were equally probable, we would have $\log_227\simeq4.75$ bits per letter. When the $100$ previous letters are known, he found that the uncertainty that remains is between $0.6$ and $1.3$ bits. Today a language model can take the place of the person who guesses. By Equation [[nn-llm-chapter-1-prediction-and-loss#eq-1-16|(1.16)]] its expected loss is an upper bound for the conditional entropy of the source, and a better model gives a better bound.
 
 <span id="sec-1-8-1"></span>
 
@@ -721,15 +718,15 @@ The most common way to build such a vocabulary is called *byte-pair encoding*, o
 >
 > Suppose that the corpus contains the words *spin* and *spins*, three times each, *chain*, twice, and *space*, once. At the beginning each letter is a symbol. The pair `i` `n` appears in all the words except *space*, a total of eight times, and it is the first to be merged. In the table, the dots separate the symbols with which each word is written after each merge.
 >
-> | Merge | Pair | Count | *spin* (3) | *spins* (3) | *chain* (2) | *space* (1) |
-> |:--:|:---|:--:|:---|:---|:---|:---|
-> |  |  |  | `s`$\cdot$`p`$\cdot$`i`$\cdot$`n` | `s`$\cdot$`p`$\cdot$`i`$\cdot$`n`$\cdot$`s` | `c`$\cdot$`h`$\cdot$`a`$\cdot$`i`$\cdot$`n` | `s`$\cdot$`p`$\cdot$`a`$\cdot$`c`$\cdot$`e` |
-> | 1 | `i` + `n` | 8 | `s`$\cdot$`p`$\cdot$`in` | `s`$\cdot$`p`$\cdot$`in`$\cdot$`s` | `c`$\cdot$`h`$\cdot$`a`$\cdot$`in` | `s`$\cdot$`p`$\cdot$`a`$\cdot$`c`$\cdot$`e` |
-> | 2 | `s` + `p` | 7 | `sp`$\cdot$`in` | `sp`$\cdot$`in`$\cdot$`s` | `c`$\cdot$`h`$\cdot$`a`$\cdot$`in` | `sp`$\cdot$`a`$\cdot$`c`$\cdot$`e` |
-> | 3 | `sp` + `in` | 6 | `spin` | `spin`$\cdot$`s` | `c`$\cdot$`h`$\cdot$`a`$\cdot$`in` | `sp`$\cdot$`a`$\cdot$`c`$\cdot$`e` |
-> | 4 | `spin` + `s` | 3 | `spin` | `spins` | `c`$\cdot$`h`$\cdot$`a`$\cdot$`in` | `sp`$\cdot$`a`$\cdot$`c`$\cdot$`e` |
+> | Merge | Pair         | Count | *spin* (3) | *spins* (3) | *chain* (2) | *space* (1) |
+> |:-----:|:-------------|:-----:|:-----------|:------------|:------------|:------------|
+> |       |              |       | `s·p·i·n`  | `s·p·i·n·s` | `c·h·a·i·n` | `s·p·a·c·e` |
+> |   1   | `i` + `n`    |   8   | `s·p·in`   | `s·p·in·s`  | `c·h·a·in`  | `s·p·a·c·e` |
+> |   2   | `s` + `p`    |   7   | `sp·in`    | `sp·in·s`   | `c·h·a·in`  | `sp·a·c·e`  |
+> |   3   | `sp` + `in`  |   6   | `spin`     | `spin·s`    | `c·h·a·in`  | `sp·a·c·e`  |
+> |   4   | `spin` + `s` |   3   | `spin`     | `spins`     | `c·h·a·in`  | `sp·a·c·e`  |
 >
-> After four merges the two most frequent words are whole tokens, while *chain* and *space* are still written with four. A new word is cut by applying the merges in the order in which they were found. Thus *spinach*, which is not in the corpus, becomes `spin`$\cdot$`a`$\cdot$`c`$\cdot$`h`.
+> After four merges the two most frequent words are whole tokens, while *chain* and *space* are still written with four. A new word is cut by applying the merges in the order in which they were found. Thus *spinach*, which is not in the corpus, becomes `spin·a·c·h`.
 
 In a real case the corpus is enormous and the merge is repeated tens of thousands of times. The procedure also starts from a level below the letters. In a computer each character is stored as one or more integers from $0$ to $255$, called *bytes*, and if the vocabulary begins with these $256$ symbols any text can be written with it, in any language. GPT-2, for instance, made $50{,}000$ merges and added one special symbol, so that its vocabulary has $V=256+50{,}000+1=50{,}257$ tokens ([[nn-llm-references#radford2019|Radford et al. 2019]]).
 
