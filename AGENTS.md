@@ -30,6 +30,13 @@ content.
 - Second patch: `quartz/components/scripts/graph.inline.ts` forces pixi to
   WebGL (upstream hardcodes WebGPU, which renders a blank graph on some
   Chrome/macOS machines).
+- Third patch, in `ofm.ts`: the caption of an embedded image may end in a number
+  (`|Figure 2.1`), which upstream reads as a width of one pixel.
+- Line breaks of the display formulas are local: `quartz/util/breakMath.ts`,
+  `quartz/plugins/transformers/displaymath.ts`,
+  `quartz/components/scripts/fitmath.inline.ts` and `quartz/styles/custom.scss`.
+  See README "Formulas on a narrow screen". After changing them, run `npm test`
+  and look at a page with many formulas at 390 and 1280 pixels.
 ## Project status in the hub
 At the end of every session that changes this project, review `ESTADO.md` before the
 last commit: fase, versão, próximo passo and produtos. Update `revisado_em` even if

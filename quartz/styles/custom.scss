@@ -1,3 +1,144 @@
 @use "./base.scss";
 
 // put your custom CSS here!
+
+// Display formulas, grouped by quartz/util/breakMath.ts. A formula that fits
+// looks as KaTeX sets it; one that does not breaks into lines, and its number
+// goes beside it if there is room and below if not.
+.katex-display.eq-flow {
+  $indent: 1.2em;
+
+  & > .katex {
+    // the size of KaTeX, reduced by fitmath.inline.ts when a formula cannot break
+    font-size: calc(1.21em * var(--fit, 1));
+    white-space: normal;
+
+    & > .katex-html {
+      justify-content: flex-end;
+
+      & > .tag {
+        position: static;
+        margin-left: 0.8em;
+
+        & > .strut {
+          display: none;
+        }
+      }
+    }
+  }
+
+  & > .katex > .katex-html,
+  .eq-body,
+  .eq-part,
+  .eq-rhs,
+  .eq-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    row-gap: 0.3em;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  // each formula of the display on its own line, when they do not fit together
+  .eq-body {
+    justify-content: center;
+    margin: 0 auto;
+  }
+
+  // The right side stays beside the left one while it keeps most of the column,
+  // and its lines are aligned at the relation; otherwise it goes below, indented.
+  .eq-part {
+    box-sizing: border-box;
+    padding-left: $indent;
+  }
+
+  .eq-lhs,
+  .eq-part > .base,
+  .eq-part > .eq-line {
+    margin-left: -$indent;
+    max-width: calc(100% + #{$indent});
+  }
+
+  .eq-rhs {
+    flex: 1 1 62%;
+    max-width: max-content;
+  }
+
+  .eq-deep {
+    flex-wrap: nowrap;
+  }
+
+  &.eq-tight .eq-deep {
+    flex-wrap: wrap;
+  }
+
+  .base {
+    flex: none;
+  }
+
+  // with room on both sides the formula is centered in the column, as in KaTeX
+  @media all and (min-width: 800px) {
+    &.eq-numbered > .katex > .katex-html::before {
+      content: "";
+      width: 2.6em;
+    }
+  }
+}
+
+// a comma after a formula in the text, kept in its box but in the font of the text
+.katex .eq-glue {
+  font-family: var(--bodyFont);
+  font-size: 0.8265em;
+}
+
+// a wide formula scrolls inside a box; it does not widen it
+.callout > .callout-content > * {
+  min-width: 0;
+}
+
+// closed on a phone, the explorer hides its open folders too
+@media all and (max-width: 800px) {
+  .explorer.collapsed .folder-outer.open {
+    visibility: hidden;
+  }
+}
+
+// Quartz gives every cell at least 75 pixels, and with six columns or more a
+// table no longer fits in the text, not even on a wide screen
+.table-container > table:has(th:nth-child(6)) {
+  margin: 1rem 0;
+
+  th,
+  td {
+    min-width: 0;
+    padding-inline: 0.5rem;
+  }
+}
+
+// on a phone the width of a table goes to its cells, instead of its margins
+@media all and (max-width: 800px) {
+  .table-container > table {
+    margin: 1rem 0;
+    padding: 0;
+    font-size: 0.9em;
+
+    th,
+    td {
+      min-width: 0;
+      padding: 0.3rem 0.5rem;
+    }
+
+    & > * {
+      line-height: 1.6rem;
+    }
+  }
+}
+
+// the narrowest phones have no room for the button of the reader mode, which
+// hides the side columns, and with it the whole page became wider than the screen
+@media all and (max-width: 350px) {
+  .readermode {
+    display: none;
+  }
+}
