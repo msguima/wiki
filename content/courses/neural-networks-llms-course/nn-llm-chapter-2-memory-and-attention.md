@@ -5,7 +5,7 @@ course: nn-llm-syllabus
 aliases:
   - courses/neural-networks-llms-course/notes/week-05-hopfield-and-capacity
   - courses/neural-networks-llms-course/notes/week-06-attention-from-an-energy
-modified: 2026-12-29
+modified: 2026-12-31
 ---
 
 [[nn-llm-chapter-1-prediction-and-loss|← Chapter 1]] · [[nn-llm-syllabus|Course]] · [PDF](https://msguima.github.io/cursos/redes-neurais-llms/notas/neural-networks-language-models-2027.pdf) · [[nn-llm-chapter-3-transformer-block|Chapter 3 →]]
@@ -137,7 +137,7 @@ $$
 h_i=\sum_{j\neq i}J_{ij}s_j . \tag{2.7}
 $$
 
-In the dynamics proposed by Hopfield ([[nn-llm-references#hopfield1982|Hopfield 1982]]), one site is chosen at a time and its spin is aligned with the field, $s_i\to\operatorname{sgn}h_i$, or left as it is when $h_i=0$. The order of the sites is not important, as long as all of them are visited again and again.
+In the dynamics proposed by Hopfield ([[nn-llm-references#hopfield1982|Hopfield 1982]]), one site is chosen at a time and its spin is aligned with the field, $s_i\to\operatorname{sgn}h_i$, or left as it is when $h_i=0$. The sites can be visited in any order, as long as all of them are visited again and again.
 
 > [!example] Worked example: Recovering one wrong spin
 >
@@ -159,7 +159,7 @@ In the dynamics proposed by Hopfield ([[nn-llm-references#hopfield1982|Hopfield 
 
 ### 2.2.1 Why the energy decreases
 
-Does this process always stop? Since $J_{ij}=J_{ji}$, the terms of the energy that contain spin $i$ add to $-s_ih_i$. If we flip this spin and keep all the others fixed, the energy changes by <span id="eq-2-8"></span>
+Does this process always stop? Since $J_{ij}=J_{ji}$, the terms of the energy that contain spin $i$ add to $-s_ih_i$, and since $J_{ii}=0$ the field $h_i$ does not depend on $s_i$. If we flip this spin and keep all the others fixed, the energy changes by <span id="eq-2-8"></span>
 
 $$
 \Delta E=2s_i h_i. \tag{2.8}
@@ -173,11 +173,13 @@ $$
 
 Since the number of configurations is finite and the energy decreases at every flip, the network never returns to a configuration that it has left, and the process has to stop, in a state in which no spin is opposed to its field. Note the role of the convention for $h_i=0$. If a spin could flip in a zero field, the energy would not change, and the network could move forever among configurations with the same energy.
 
-A function that never increases along a dynamics is called a *Lyapunov function*. The final state is stable when we flip any single spin, but it does not have to be the state of lowest energy. The set of initial states that end in a given final state is called its *basin of attraction*, and for a memory to be useful it is not enough that the pattern is a stable state, since the corrupted versions that we want to correct must also be in its basin.
+This argument is valid for any order of the visits, but the state in which the network stops can depend on the order. Take the example above, now with two wrong spins, starting from the state $(1,1,1,1)$, where $m=0$. The four fields are equal to $-1/4$, and the first spin that we visit flips. If it is one of the two wrong spins, only one error remains, and the network goes to the pattern. But if it is one of the other two, there are now three errors, and the network goes to $-\bm\xi$, which has the same energy as the pattern.
+
+A function that never increases along a dynamics is called a *Lyapunov function*. In the final state no flip of a single spin decreases the energy, but this does not have to be a state of lowest energy. For a fixed order of the visits, the set of initial states that end in a given final state is called its *basin of attraction*, and for a memory to be useful it is not enough that the pattern is a stable state, since the corrupted versions that we want to correct must also be in its basin.
 
 > [!info] Status: exact
 >
-> The proof uses that the couplings are symmetric, that one spin is updated at a time, and that a spin in a zero field does not flip. If we update all the spins at the same time the result is different. For two spins with $J_{12}=J_{21}>0$, for instance, the state $(1,-1)$ goes to $(-1,1)$ and then back to $(1,-1)$, forever. If the couplings are not symmetric, the energy [[nn-llm-chapter-2-memory-and-attention#eq-2-6|(2.6)]] contains only their symmetric part, while the field contains all of $J$, and equation [[nn-llm-chapter-2-memory-and-attention#eq-2-8|(2.8)]] is no longer true. The network may then have cycles, as in exercise [[nn-llm-chapter-2-memory-and-attention#ex-2-6|2.6]].
+> The proof uses that the couplings are symmetric, that no spin acts on itself ($J_{ii}=0$), that one spin is updated at a time, and that a spin in a zero field does not flip. If we update all the spins at the same time the result is different. For two spins with $J_{12}=J_{21}>0$, for instance, the state $(1,-1)$ goes to $(-1,1)$ and then back to $(1,-1)$, forever. If the couplings are not symmetric, the energy [[nn-llm-chapter-2-memory-and-attention#eq-2-6|(2.6)]] contains only their symmetric part, while the field contains all of $J$, and equation [[nn-llm-chapter-2-memory-and-attention#eq-2-8|(2.8)]] is no longer true. The network may then have cycles, as in exercise [[nn-llm-chapter-2-memory-and-attention#ex-2-6|2.6]].
 
 With a single pattern, the energy depends only on the overlap $m$. In fact, using $\xi_i^2=1$ and completing the sums with the terms $j=i$, we obtain
 
@@ -300,7 +302,9 @@ $$
 E(\xi_{\rm new})\leq E(\xi)-\frac12\|\xi_{\rm new}-\xi\|^2 . \tag{2.14}
 $$
 
-Therefore the energy decreases at every step, for any $\beta>0$ and any fixed $X$, unless the state is already in equilibrium. Since the energy is bounded from below, the steps become smaller and smaller, and the equilibrium that the state approaches depends on where it starts. This type of argument, in which we minimize a simple function that lies above the one that interests us, is known as majorization. Figure [[nn-llm-chapter-2-memory-and-attention#fig-2-2|2.2]] shows it for a state in one dimension.
+Therefore the energy decreases at every step, for any $\beta>0$ and any fixed $X$, unless the state is already in equilibrium. This type of argument, in which we minimize a simple function that lies above the one that interests us, is known as majorization. Figure [[nn-llm-chapter-2-memory-and-attention#fig-2-2|2.2]] shows it for a state in one dimension.
+
+Where does the state go after many steps? Since the energy is bounded from below, the sum of all these decreases is finite, and by equation [[nn-llm-chapter-2-memory-and-attention#eq-2-14|(2.14)]] the steps have to tend to zero. On the way they can still grow, for instance when the state moves away from an unstable equilibrium. But after the first step the state is always an average of the memories, so that it stays in a bounded region. The step is a continuous function of the state that vanishes only at the equilibria, and in this region it can be very small only close to one of them. Therefore in the end the state approaches an equilibrium, and when there are several, the one that it approaches depends on where it starts.
 
 <span id="fig-2-2"></span>![[nn-llm-fig-2-2.svg|Figure 2.2]]
 
@@ -431,7 +435,7 @@ We began with a table of scores that is too large to be written, and we now have
 
 > [!todo] <span id="ex-2-5"></span>Exercise 2.5 (Optional challenge)
 >
-> Verify with Equation [[nn-llm-chapter-2-memory-and-attention#eq-2-17|(2.17)]] that the field with $M=cX+\bm1 b^{\mathsf T}$ is a gradient, and write its potential. If a field has a potential, can we conclude that the iteration $\xi_{\rm new}=g(\xi)$ increases or decreases it at each step?
+> Verify with Equation [[nn-llm-chapter-2-memory-and-attention#eq-2-17|(2.17)]] that the field with $M=cX+\bm1 b^{\mathsf T}$ is a gradient, and write its potential $\psi$. If a field has a potential, can we conclude that each step of the iteration $\xi_{\rm new}=g(\xi)$ decreases the energy $\frac12\left\lVert\xi\right\rVert^2-\psi(\xi)$?
 
 > [!todo] <span id="ex-2-6"></span>Exercise 2.6 (Further investigation)
 >
@@ -459,7 +463,7 @@ We began with a table of scores that is too large to be written, and we now have
 
 **Exercise [[nn-llm-chapter-2-memory-and-attention#ex-2-4|2.4]].** Half of the squared distances are $0.26$ and $1.16$, so the first memory is closer, and its probability in the free energy of the wells is $1/(1+\mathrm{e}^{-0.9})\simeq0.711$. The scalar products are $0.6$ and $1.2$, and the rule gives this memory the weight $1/(1+\mathrm{e}^{0.6})\simeq0.354$. The scalar product favors the memory with the larger norm. With equal norms the two criteria coincide.
 
-**Exercise [[nn-llm-chapter-2-memory-and-attention#ex-2-5|2.5]].** Since $D\bm1=0$, $J_g=c\beta X^{\mathsf T}DX$, which is symmetric, and $g=\nabla[c\,\mathop{\mathrm{lse}}_\beta(X\xi)+b\cdot\xi]$. The existence of a potential only says that the field is a gradient. To know what happens in a step of finite size we need another argument, such as the one that led to Equation [[nn-llm-chapter-2-memory-and-attention#eq-2-14|(2.14)]]. For $c<0$ this argument fails, because the potential is no longer convex. With $M=-X$ and the two opposite memories of equation [[nn-llm-chapter-2-memory-and-attention#eq-2-15|(2.15)]], for instance, the energy is $\frac12a^2+\frac1\beta\log(2\cosh\beta a)$, with its only minimum at $a=0$, and the rule is $a_{\rm new}=-\tanh(\beta a)$. For $\beta=2$ a state that starts close to the minimum moves away from it, and ends up jumping between $a\simeq\pm0.958$.
+**Exercise [[nn-llm-chapter-2-memory-and-attention#ex-2-5|2.5]].** Since $D\bm1=0$, $J_g=c\beta X^{\mathsf T}DX$, which is symmetric, and $g=\nabla[c\,\mathop{\mathrm{lse}}_\beta(X\xi)+b\cdot\xi]$. The existence of a potential only says that the field is a gradient. To know what happens in a step of finite size we need another argument, such as the one that led to Equation [[nn-llm-chapter-2-memory-and-attention#eq-2-14|(2.14)]]. For $c<0$ this argument fails, because the potential is no longer convex. With $M=-X$ and the two opposite memories of equation [[nn-llm-chapter-2-memory-and-attention#eq-2-15|(2.15)]], for instance, the energy is $\frac12a^2+\frac1\beta\log(2\cosh\beta a)$, with its only minimum at $a=0$, and the rule is $a_{\rm new}=-\tanh(\beta a)$. For $\beta=2$ a state that starts close to the minimum moves away from it, with the energy increasing at each step, and ends up jumping between $a\simeq\pm0.958$.
 
 **Exercise [[nn-llm-chapter-2-memory-and-attention#ex-2-6|2.6]].** One sweep takes $(a,b,c)$ to $(b,c,-b)$. Starting from $(1,1,1)$ we find $(1,1,-1)$, $(1,-1,-1)$, $(-1,-1,1)$, $(-1,1,1)$ and again $(1,1,-1)$. A function of the state that decreased at every flip would be smaller after one turn of the cycle, but the state is the same.
 

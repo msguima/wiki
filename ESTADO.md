@@ -2,7 +2,7 @@
 titulo: wiki
 area: conhecimento
 fase: em uso
-revisado_em: 2026-12-29
+revisado_em: 2026-12-31
 ---
 
 ## Notas
@@ -24,4 +24,4 @@ Em 2026-12-17 entrou, do vault bd43ad9, o curso de redes neurais refeito a parti
 
 Em 2026-12-22 entrou, do vault c69688d, a correção da taxa ótima do embezzlement holográfico: a cota inferior linear, conjecturada em junho, é falsa, e dez páginas foram corrigidas. A da pergunta traz a nota de correção e o agradecimento a Yian Wang, que achou o erro, e desde 2026-12-23 uma ressalva sobre S_gen (vault 1439aa8). Construção local sem aviso nem erro de fórmula; checagem de privacidade limpa.
 
-Em 2026-12-29 o site passou a quebrar em linhas as fórmulas que não cabem na coluna, com o número ao lado ou embaixo, e a apertar as tabelas largas. Num celular de 390 pixels 1.511 fórmulas passavam da coluna, e restam 51, que rolam para o lado, nenhuma no curso de redes neurais. As figuras deste curso, e oito do de simetrias generalizadas, tinham poucos pixels de largura e voltaram a aparecer. Os capítulos do primeiro vieram do vault b5e4661, com a revisão didática das notas. O que mudou no Quartz está no README.
+Em 2026-12-29 o site passou a quebrar em linhas as fórmulas que não cabem na coluna, com o número ao lado ou embaixo, e a apertar as tabelas largas. Num celular de 390 pixels 1.511 fórmulas passavam da coluna, e restam 51, que rolam para o lado, nenhuma no curso de redes neurais. As figuras deste curso, e oito do de simetrias generalizadas, voltaram a aparecer. Os capítulos do primeiro vieram do vault b5e4661, e em 2026-12-31 o capítulo 2 recebeu quatro correções (eb6a42d). O que mudou no Quartz está no README.
